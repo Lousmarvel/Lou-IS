@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#F4F2ED"/>
+  <rect x="110" y="130" width="160" height="320" rx="6" fill="#141413"/>
+  <rect x="130" y="156" width="120" height="8" fill="#F4F2ED" opacity="0.7"/>
+  <rect x="130" y="176" width="76" height="6" fill="#F4F2ED" opacity="0.45"/>
+  <ellipse cx="400" cy="402" rx="108" ry="26" fill="#DDD9CE"/>
+  <path d="M312 246H488V358C488 396 449 418 400 418C351 418 312 396 312 358V246Z" fill="#DFDDD6" stroke="#141413" stroke-width="1.5"/>
+  <path d="M488 274H514C530 274 540 286 540 302C540 318 530 330 514 330H488" stroke="#141413" stroke-width="1.5"/>
+  <ellipse cx="400" cy="246" rx="88" ry="18" fill="#1B4D3E"/>
+  <path d="M364 210C354 190 374 176 364 156" stroke="#8C918A" stroke-width="2" stroke-linecap="round"/>
+  <path d="M402 204C392 184 412 168 402 146" stroke="#8C918A" stroke-width="2" stroke-linecap="round"/>
+  <path d="M438 212C428 192 448 178 438 158" stroke="#8C918A" stroke-width="2" stroke-linecap="round"/>
+  <text x="110" y="512" font-family="Georgia, serif" font-size="26" fill="#141413">Morning Rituals</text>
+  <text x="110" y="542" font-family="sans-serif" font-size="13" letter-spacing="1.8" fill="#63625D">NOTEBOOK  ·  STONEWARE  ·  MATCHA</text>
+</svg>

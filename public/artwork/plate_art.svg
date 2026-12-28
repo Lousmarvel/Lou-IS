@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" fill="none">
+  <rect width="600" height="900" fill="#F5F3EE"/>
+  <rect x="74" y="96" width="452" height="602" fill="#ECE9E1"/>
+  <path d="M126 698V358C126 258 204 178 300 178C396 178 474 258 474 358V698H126Z" fill="#1B4D3E"/>
+  <path d="M214 698V428C214 374 252 330 300 330C348 330 386 374 386 428V698H214Z" fill="#F5F3EE"/>
+  <circle cx="300" cy="456" r="64" fill="#141413"/>
+  <rect x="214" y="544" width="172" height="154" fill="#C9C3B4"/>
+  <path d="M214 698C214 624 274 564 348 564H386V698H214Z" fill="#141413" opacity="0.88"/>
+  <line x1="74" y1="746" x2="526" y2="746" stroke="#141413" stroke-width="1"/>
+  <text x="74" y="794" font-family="Georgia, serif" font-size="34" fill="#141413">Quiet Geometry</text>
+  <text x="74" y="830" font-family="sans-serif" font-size="13" letter-spacing="2.2" fill="#5D5B55">EDITION IV  ·  ARCH &amp; MASS STUDY</text>
+</svg>

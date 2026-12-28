@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <rect width="600" height="800" fill="#F4F1EA"/>
+  <rect x="0" y="526" width="600" height="274" fill="#E6E1D6"/>
+  <path d="M180 280C180 246 206 220 240 220H244C278 220 304 246 304 280V340C304 420 330 470 330 530H154C154 470 180 420 180 340V280Z" fill="#DCE4DE" stroke="#1B4D3E" stroke-width="1.8"/>
+  <path d="M242 220L270 132L320 96" stroke="#1B4D3E" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="290" cy="146" rx="22" ry="9" transform="rotate(-38 290 146)" fill="#1B4D3E" opacity="0.72"/>
+  <ellipse cx="272" cy="196" rx="24" ry="9" transform="rotate(28 272 196)" fill="#2D6654" opacity="0.7"/>
+  <path d="M350 474H494C494 522 462 558 422 558C382 558 350 522 350 474Z" fill="#141413"/>
+  <circle cx="402" cy="456" r="24" fill="#7D4F50"/>
+  <circle cx="446" cy="462" r="20" fill="#614B3E"/>
+  <text x="80" y="654" font-family="Georgia, serif" font-size="30" fill="#141413">Autumn Table</text>
+  <text x="80" y="690" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#5D5B54">OLIVE  ·  FIGS  ·  STONEWARE CARAFE</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <rect width="600" height="800" fill="#EAEBE7"/>
+  <path d="M-40 160C80 120 180 240 310 190C440 140 520 80 650 130" stroke="#A6AEA5" stroke-width="1.5"/>
+  <path d="M-40 210C90 165 190 295 330 235C460 180 530 130 650 180" stroke="#8C978B" stroke-width="1.5"/>
+  <path d="M-40 265C110 215 200 350 350 285C470 235 540 190 650 235" stroke="#6E7D6F" stroke-width="1.5"/>
+  <path d="M-40 325C120 270 215 410 365 340C485 285 555 250 650 290" stroke="#4D6153" stroke-width="1.5"/>
+  <path d="M-40 390C130 330 230 470 380 398C495 344 565 315 650 355" stroke="#1B4D3E" stroke-width="1.8"/>
+  <path d="M-40 455C145 390 245 535 395 458C505 402 575 385 650 420" stroke="#4D6153" stroke-width="1.5"/>
+  <path d="M-40 520C155 455 255 595 408 518C520 462 585 450 650 485" stroke="#8C978B" stroke-width="1.5"/>
+  <path d="M-40 585C165 520 265 655 420 580C530 525 595 520 650 550" stroke="#A6AEA5" stroke-width="1.5"/>
+  <ellipse cx="320" cy="340" rx="110" ry="64" transform="rotate(-14 320 340)" stroke="#1B4D3E" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="318" cy="336" r="8" fill="#1B4D3E"/>
+  <circle cx="318" cy="336" r="20" stroke="#1B4D3E" stroke-width="1"/>
+  <path d="M120 690L318 336L460 510" stroke="#141413" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <rect x="48" y="48" width="504" height="704" stroke="#141413" stroke-width="0.75" opacity="0.25"/>
+  <text x="80" y="108" font-family="Georgia, serif" font-size="32" fill="#141413">Kyoto Ridge Trail</text>
+  <text x="80" y="138" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#465249">35.0116° N  ·  135.7681° E</text>
+  <text x="80" y="716" font-family="sans-serif" font-size="13" letter-spacing="1.8" fill="#465249">ELEVATION 465M  ·  BAMBOO PATHWAY</text>
+</svg>

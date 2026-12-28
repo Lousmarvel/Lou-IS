@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#FAF9F6"/>
+  <rect x="80" y="76" width="640" height="448" stroke="#141413" stroke-width="2"/>
+  <line x1="80" y1="264" x2="480" y2="264" stroke="#141413" stroke-width="1.8"/>
+  <line x1="480" y1="76" x2="480" y2="392" stroke="#141413" stroke-width="1.8"/>
+  <line x1="280" y1="264" x2="280" y2="524" stroke="#141413" stroke-width="1.8"/>
+  <rect x="480" y="308" width="180" height="160" fill="#E8EEEA" stroke="#1B4D3E" stroke-width="1.5"/>
+  <circle cx="570" cy="388" r="46" stroke="#1B4D3E" stroke-width="1.5"/>
+  <path d="M570 342V434M524 388H616" stroke="#1B4D3E" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <path d="M280 264A72 72 0 0 1 352 192" stroke="#575753" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="280" y1="264" x2="352" y2="264" stroke="#141413" stroke-width="1"/>
+  <path d="M480 264A64 64 0 0 0 416 200" stroke="#575753" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="116" y="112" width="144" height="58" stroke="#8C8B84" stroke-width="1"/>
+  <rect x="116" y="182" width="38" height="38" stroke="#8C8B84" stroke-width="1"/>
+  <rect x="166" y="182" width="38" height="38" stroke="#8C8B84" stroke-width="1"/>
+  <rect x="116" y="328" width="124" height="156" stroke="#8C8B84" stroke-width="1"/>
+  <text x="80" y="562" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#4E4E4A">COURTYARD PAVILION  ·  FLOOR PLAN 1:100</text>
+  <text x="536" y="562" font-family="sans-serif" font-size="13" letter-spacing="1.8" fill="#1B4D3E">NORTH GARDEN</text>
+</svg>

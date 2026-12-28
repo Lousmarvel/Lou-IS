@@ -1,0 +1,6 @@
+{
+  "name": "VISTARA",
+  "description": "A minimalist visual discovery and image-sharing platform for creators to upload photography, curate collections, and explore global inspiration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

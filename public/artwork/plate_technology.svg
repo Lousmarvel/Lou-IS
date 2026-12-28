@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#E9EAE6"/>
+  <rect x="72" y="96" width="656" height="408" rx="18" fill="#191B1A"/>
+  <rect x="104" y="132" width="236" height="148" rx="6" fill="#232725" stroke="#39403C" stroke-width="1"/>
+  <path d="M128 212C156 156 184 268 212 204C240 140 268 242 296 196L318 206" stroke="#75B59E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="430" cy="206" r="56" fill="#252827" stroke="#454B48" stroke-width="1.5"/>
+  <circle cx="430" cy="206" r="40" fill="#1B1E1D"/>
+  <line x1="430" y1="206" x2="454" y2="178" stroke="#E9EAE6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="578" cy="206" r="56" fill="#252827" stroke="#454B48" stroke-width="1.5"/>
+  <circle cx="578" cy="206" r="40" fill="#1B4D3E"/>
+  <line x1="578" y1="206" x2="554" y2="180" stroke="#F6F6F4" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="672" cy="176" r="14" fill="#3A3F3D"/>
+  <circle cx="672" cy="236" r="14" fill="#D9D7CE"/>
+  <rect x="104" y="330" width="60" height="134" rx="4" fill="#F2F1ED"/>
+  <rect x="174" y="330" width="60" height="134" rx="4" fill="#F2F1ED"/>
+  <rect x="244" y="330" width="60" height="134" rx="4" fill="#F2F1ED"/>
+  <rect x="314" y="330" width="60" height="134" rx="4" fill="#F2F1ED"/>
+  <rect x="384" y="330" width="60" height="134" rx="4" fill="#F2F1ED"/>
+  <rect x="454" y="330" width="60" height="134" rx="4" fill="#F2F1ED"/>
+  <rect x="524" y="330" width="60" height="134" rx="4" fill="#F2F1ED"/>
+  <rect x="594" y="330" width="60" height="134" rx="4" fill="#F2F1ED"/>
+  <rect x="148" y="330" width="38" height="80" rx="3" fill="#111312"/>
+  <rect x="218" y="330" width="38" height="80" rx="3" fill="#111312"/>
+  <rect x="358" y="330" width="38" height="80" rx="3" fill="#111312"/>
+  <rect x="428" y="330" width="38" height="80" rx="3" fill="#111312"/>
+  <rect x="498" y="330" width="38" height="80" rx="3" fill="#111312"/>
+  <text x="72" y="556" font-family="sans-serif" font-size="15" letter-spacing="2" fill="#464642">FIELD INSTRUMENT  ·  ORTHOGRAPHIC HARDWARE STUDY</text>
+</svg>

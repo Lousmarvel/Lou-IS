@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#EAEBE6"/>
+  <circle cx="712" cy="146" r="68" fill="#F8F7F2"/>
+  <path d="M0 326C160 282 320 356 490 310C650 266 800 318 960 278V540H0V326Z" fill="#C4CDC7"/>
+  <path d="M0 378C190 330 370 404 540 362C710 320 840 372 960 338V540H0V378Z" fill="#6F867D"/>
+  <path d="M0 426C210 392 410 448 610 412C760 385 870 422 960 402V540H0V426Z" fill="#1B4D3E"/>
+  <path d="M0 478C240 462 480 492 720 472C820 464 900 474 960 468V540H0V478Z" fill="#141413"/>
+  <text x="64" y="102" font-family="Georgia, serif" font-size="38" fill="#141413">Amalfi Horizon</text>
+  <text x="64" y="136" font-family="sans-serif" font-size="14" letter-spacing="2.2" fill="#4D544F">TYRRHENIAN COAST  ·  DUSK STUDY</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#141413"/>
+  <circle cx="300" cy="276" r="186" stroke="#2F3331" stroke-width="1"/>
+  <circle cx="300" cy="276" r="154" stroke="#3D4340" stroke-width="1"/>
+  <circle cx="300" cy="276" r="122" stroke="#535B57" stroke-width="1.2"/>
+  <circle cx="300" cy="276" r="90" stroke="#1B4D3E" stroke-width="2"/>
+  <circle cx="300" cy="276" r="58" stroke="#78B8A0" stroke-width="1.5"/>
+  <circle cx="300" cy="276" r="24" fill="#F2F1ED"/>
+  <line x1="114" y1="276" x2="486" y2="276" stroke="#F2F1ED" stroke-width="0.6" opacity="0.22"/>
+  <line x1="300" y1="90" x2="300" y2="462" stroke="#F2F1ED" stroke-width="0.6" opacity="0.22"/>
+  <text x="64" y="528" font-family="Georgia, serif" font-size="26" fill="#F2F1ED">Acoustic Resonance</text>
+  <text x="64" y="556" font-family="sans-serif" font-size="12" letter-spacing="2" fill="#A0A5A1">HARMONIC SERIES  ·  440 HZ STUDY</text>
+</svg>

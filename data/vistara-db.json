@@ -1,0 +1,1638 @@
+{
+  "adminPasscodeHash": "e38806be448cc6a435f1e698d11f79a4:eaa384873f5858246d29422ad15b1a2bd619d40533090f0615ac843732c4882e13ee306239578ecb97fc7976582a9f449a3e439838598ffafd4fc3d1cf3f8beb",
+  "users": [
+    {
+      "id": "u-clara",
+      "email": "clara@vistara.gallery",
+      "username": "clara.lindholm",
+      "displayName": "Clara Lindholm",
+      "bio": "Architectural photographer and curator focused on limestone, cedar, and natural morning light across Europe.",
+      "avatarUrl": null,
+      "passwordHash": "524ce654ef0b8b5ce5752ca8f01d2621:aeae98bdb8d8ecf01955c9869e59f2dfbb32b6d8313513fa2bfcdcaef6a33755451ec8d050435539917796630af23f7f29461382825f4f1df3f3497e5b306d70",
+      "role": "user",
+      "suspended": false,
+      "createdAt": "2026-08-30T23:11:03.537Z",
+      "reputation": 0,
+      "academicInterests": []
+    },
+    {
+      "id": "u-amara",
+      "email": "amara@vistara.gallery",
+      "username": "amara.osei",
+      "displayName": "Amara Osei",
+      "bio": "Editorial stylist documenting quiet tailoring, unbleached linen, and sculptural silhouettes.",
+      "avatarUrl": null,
+      "passwordHash": "b9425b38bd1ab890ad9d3195fd3725ab:b2adda72b00ff5a3867470a98564b326eac571f68b26eb77cb7ff83bbac4eb90afde41d5c92fc727e77b6df9d5ee51c44681927f4cc97eef6179cab3f879d40e",
+      "role": "user",
+      "suspended": false,
+      "createdAt": "2026-09-09T23:11:03.588Z",
+      "reputation": 0,
+      "academicInterests": []
+    },
+    {
+      "id": "u-kenji",
+      "email": "kenji@vistara.gallery",
+      "username": "kenji.takahashi",
+      "displayName": "Kenji Takahashi",
+      "bio": "Interior designer exploring the dialogue between Japanese craft and Nordic restraint.",
+      "avatarUrl": null,
+      "passwordHash": "41fec16a80068bd88466505eaf1672b0:34a91c6fc89cc6f7a97d6b65a4d1cdb99c2413c3bc9c1f59dc39686e614618e580f5ea2636a6b294171f333899ce8a37dab3451c36ad42d6bfb70b5d074a6581",
+      "role": "user",
+      "suspended": false,
+      "createdAt": "2026-09-21T23:11:03.630Z",
+      "reputation": 0,
+      "academicInterests": []
+    },
+    {
+      "id": "u-mateo",
+      "email": "mateo@vistara.gallery",
+      "username": "mateo.vega",
+      "displayName": "Mateo Vega",
+      "bio": "Landscape photographer and cartographer chasing high-altitude dawn light.",
+      "avatarUrl": null,
+      "passwordHash": "79b4070823334b98737e70b1d44686f2:e43ed0f0f6b5b8a71a25b36656912088f647c86a5df8514e0b2dac9a73fe49c70c608819910087bdd365977c687ad7ea4bd3bf605f32dfb4180fdea844b569bc",
+      "role": "user",
+      "suspended": false,
+      "createdAt": "2026-10-03T23:11:03.679Z",
+      "reputation": 0,
+      "academicInterests": []
+    },
+    {
+      "id": "u-sofia",
+      "email": "sofia@vistara.gallery",
+      "username": "sofia.rossi",
+      "displayName": "Sofia Rossi",
+      "bio": "Culinary stylist, ceramicist, and collector of seasonal morning rituals in Milan.",
+      "avatarUrl": null,
+      "passwordHash": "a3be1a4fac7f5aacf12ed4106ccd8c24:25d69ffcb6e33648c0d90be8071fa34f0f38213de87a19c89800ffa449b7828119b4cdce3c959a0490b112b3be6c62774973e06185718d0a507f7fee3956c29f",
+      "role": "user",
+      "suspended": false,
+      "createdAt": "2026-10-17T23:11:03.731Z",
+      "reputation": 0,
+      "academicInterests": []
+    },
+    {
+      "id": "u-henrik",
+      "email": "henrik@vistara.gallery",
+      "username": "henrik.dahl",
+      "displayName": "Henrik Dahl",
+      "bio": "Industrial designer studying classic grand tourers, analog instruments, and Swiss grid systems.",
+      "avatarUrl": null,
+      "passwordHash": "b1a7440121c3fc8dcbd7cfe16077821c:cf9774e06e374890305ad0a6674327ae3400178d8cec5c922109934127fd28fd708df273566d4f2ef354d4f92faf762f60ec0af04c8cb657e77c5d76475c2ca3",
+      "role": "user",
+      "suspended": false,
+      "createdAt": "2026-10-25T23:11:03.774Z",
+      "reputation": 0,
+      "academicInterests": []
+    },
+    {
+      "id": "u-6dd33ff2",
+      "email": "lousmarvel338@gmail.com",
+      "username": "louis",
+      "displayName": "Louis",
+      "bio": "",
+      "avatarUrl": null,
+      "passwordHash": "2ee26dbe44fabcf543ed7c21f8ad593f:87b11583890b87de6b9a3c09084e85a92cbc8c7c8ed2b2cc30f2bc3492118c54411876ccf7836974bbb4322b70b99153d37251acd3b4f8a3d73c94c19bc268fe",
+      "role": "admin",
+      "suspended": false,
+      "createdAt": "2026-12-28T23:12:25.239Z",
+      "reputation": 0,
+      "academicInterests": []
+    }
+  ],
+  "sessions": [
+    {
+      "tokenHash": "c754fde2b34f1e8dd81e742243571550ca9cc0c8080f26a71653d7d53d6559ed",
+      "userId": "u-6dd33ff2",
+      "createdAt": "2026-12-28T23:12:25.240Z",
+      "expiresAt": "2027-01-11T23:12:25.240Z"
+    }
+  ],
+  "passwordResets": [],
+  "categories": [
+    {
+      "id": "cat-fashion",
+      "slug": "fashion",
+      "name": "Fashion & Clothing",
+      "description": "Tailoring, silhouettes, textiles, and editorial wardrobes."
+    },
+    {
+      "id": "cat-architecture",
+      "slug": "architecture",
+      "name": "Architecture",
+      "description": "Contemporary residences, concrete forms, light, and spatial proportion."
+    },
+    {
+      "id": "cat-nature",
+      "slug": "nature",
+      "name": "Nature & Landscapes",
+      "description": "Mountains, coastlines, botanical studies, and quiet terrain."
+    },
+    {
+      "id": "cat-photography",
+      "slug": "photography",
+      "name": "Photography",
+      "description": "Medium-format film, optics, monochrome portraits, and light."
+    },
+    {
+      "id": "cat-technology",
+      "slug": "technology",
+      "name": "Technology",
+      "description": "Industrial hardware, acoustic instruments, and thoughtful tools."
+    },
+    {
+      "id": "cat-cars",
+      "slug": "cars",
+      "name": "Cars & Automobiles",
+      "description": "Classic grand tourers, coachbuilding, and automotive design."
+    },
+    {
+      "id": "cat-art",
+      "slug": "art",
+      "name": "Art & Illustrations",
+      "description": "Minimalist prints, sculptural geometry, and works on paper."
+    },
+    {
+      "id": "cat-lifestyle",
+      "slug": "lifestyle",
+      "name": "Lifestyle",
+      "description": "Daily rituals, tactile objects, and serene living rhythms."
+    },
+    {
+      "id": "cat-interior",
+      "slug": "interior",
+      "name": "Interior Design",
+      "description": "Natural oak, travertine, plaster walls, and calm rooms."
+    },
+    {
+      "id": "cat-travel",
+      "slug": "travel",
+      "name": "Travel",
+      "description": "Architectural escapes, alpine trails, and coastal journeys."
+    },
+    {
+      "id": "cat-food",
+      "slug": "food",
+      "name": "Food",
+      "description": "Seasonal baking, espresso craft, ceramics, and slow tables."
+    },
+    {
+      "id": "cat-business",
+      "slug": "business",
+      "name": "Business & Entrepreneurship",
+      "description": "Editorial brand systems, studio identity, and design grids."
+    }
+  ],
+  "pins": [
+    {
+      "id": "p-1",
+      "title": "Concrete & Cedar Residence at Dawn",
+      "description": "Board-formed concrete planes meet warm vertical cedar cladding, framed by olive trees along a sun-drenched limestone approach.",
+      "imageUrl": "/src/assets/images/vistara_architecture_1798499166330.jpg",
+      "aspectRatio": "3/4",
+      "categorySlug": "architecture",
+      "tags": [
+        "brutalism",
+        "concrete",
+        "cedar",
+        "courtyard",
+        "minimalist"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-clara",
+      "createdAt": "2026-12-26T23:11:03.774Z",
+      "updatedAt": "2026-12-26T23:11:03.774Z"
+    },
+    {
+      "id": "p-2",
+      "title": "Ivory Raw Linen Coat in Travertine Atrium",
+      "description": "Relaxed double-breasted linen tailoring layered over charcoal merino knitwear beneath arched stone colonnades.",
+      "imageUrl": "/src/assets/images/vistara_fashion_1798499167784.jpg",
+      "aspectRatio": "2/3",
+      "categorySlug": "fashion",
+      "tags": [
+        "linen",
+        "tailoring",
+        "editorial",
+        "monochrome",
+        "wardrobe"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-amara",
+      "createdAt": "2026-12-25T23:11:03.774Z",
+      "updatedAt": "2026-12-25T23:11:03.774Z"
+    },
+    {
+      "id": "p-3",
+      "title": "Travertine & Low Oak Living Sanctuary",
+      "description": "Soft afternoon light filtered through sheer linen drapery onto hand-troweled plaster walls and sculptural stone furniture.",
+      "imageUrl": "/src/assets/images/vistara_interior_1798499167407.jpg",
+      "aspectRatio": "4/3",
+      "categorySlug": "interior",
+      "tags": [
+        "japandi",
+        "travertine",
+        "oak",
+        "living room",
+        "calm"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-kenji",
+      "createdAt": "2026-12-24T23:11:03.774Z",
+      "updatedAt": "2026-12-24T23:11:03.774Z"
+    },
+    {
+      "id": "p-4",
+      "title": "Dolomites Alpine Ridge Above Low Clouds",
+      "description": "First light brushing jagged limestone spires while valley mist drifts silently over evergreen slopes.",
+      "imageUrl": "/src/assets/images/vistara_nature_1798499168463.jpg",
+      "aspectRatio": "3/4",
+      "categorySlug": "nature",
+      "tags": [
+        "dolomites",
+        "mountains",
+        "dawn",
+        "hiking",
+        "landscape"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-mateo",
+      "createdAt": "2026-12-23T23:11:03.774Z",
+      "updatedAt": "2026-12-23T23:11:03.774Z"
+    },
+    {
+      "id": "p-5",
+      "title": "Stoneware Espresso & Honey Fig Tart",
+      "description": "Flaky pastry topped with roasted black figs, wild thyme, and toasted pistachios beside a speckled ceramic cup.",
+      "imageUrl": "/src/assets/images/vistara_food_1798499168312.jpg",
+      "aspectRatio": "1/1",
+      "categorySlug": "food",
+      "tags": [
+        "espresso",
+        "ceramics",
+        "fig tart",
+        "breakfast",
+        "limestone"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-sofia",
+      "createdAt": "2026-12-22T23:11:03.774Z",
+      "updatedAt": "2026-12-22T23:11:03.774Z"
+    },
+    {
+      "id": "p-6",
+      "title": "Silver Grand Tourer Along the Coastal Pass",
+      "description": "Sculpted mid-century coupe resting above a slate ocean horizon at blue hour after light coastal rain.",
+      "imageUrl": "/src/assets/images/vistara_automobile_1798499169245.jpg",
+      "aspectRatio": "16/9",
+      "categorySlug": "cars",
+      "tags": [
+        "classic car",
+        "grand tourer",
+        "coastal",
+        "silver",
+        "automotive"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-henrik",
+      "createdAt": "2026-12-21T23:11:03.774Z",
+      "updatedAt": "2026-12-21T23:11:03.774Z"
+    },
+    {
+      "id": "p-7",
+      "title": "Aperture & Glass — 50mm Rangefinder Study",
+      "description": "Technical optical study mapping iris blades, focus scale, and light falloff across classic fast prime lenses.",
+      "imageUrl": "/artwork/plate_photography.svg",
+      "aspectRatio": "3/4",
+      "categorySlug": "photography",
+      "tags": [
+        "optics",
+        "lens",
+        "rangefinder",
+        "analog",
+        "diagram"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-clara",
+      "createdAt": "2026-12-19T23:11:03.774Z",
+      "updatedAt": "2026-12-19T23:11:03.774Z"
+    },
+    {
+      "id": "p-8",
+      "title": "Field Instrument — Orthographic Hardware Study",
+      "description": "Compact anodized aluminum synthesizer concept balancing tactile rotary encoders with minimal visual noise.",
+      "imageUrl": "/artwork/plate_technology.svg",
+      "aspectRatio": "4/3",
+      "categorySlug": "technology",
+      "tags": [
+        "hardware",
+        "synthesizer",
+        "industrial design",
+        "minimal",
+        "audio"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-henrik",
+      "createdAt": "2026-12-18T23:11:03.774Z",
+      "updatedAt": "2026-12-18T23:11:03.774Z"
+    },
+    {
+      "id": "p-9",
+      "title": "Quiet Geometry — Arch & Mass Monograph",
+      "description": "Balanced composition of deep forest green, raw bone paper, and charcoal arcs inspired by mid-century gallery posters.",
+      "imageUrl": "/artwork/plate_art.svg",
+      "aspectRatio": "2/3",
+      "categorySlug": "art",
+      "tags": [
+        "bauhaus",
+        "poster",
+        "print",
+        "geometry",
+        "emerald"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-amara",
+      "createdAt": "2026-12-17T23:11:03.774Z",
+      "updatedAt": "2026-12-17T23:11:03.774Z"
+    },
+    {
+      "id": "p-10",
+      "title": "Kyoto Ridge Trail Topographic Study",
+      "description": "Contour map tracing the early morning ridge walk overlooking the cedar valleys northeast of central Kyoto.",
+      "imageUrl": "/artwork/plate_travel.svg",
+      "aspectRatio": "3/4",
+      "categorySlug": "travel",
+      "tags": [
+        "kyoto",
+        "map",
+        "topography",
+        "japan",
+        "trail"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-mateo",
+      "createdAt": "2026-12-16T23:11:03.774Z",
+      "updatedAt": "2026-12-16T23:11:03.774Z"
+    },
+    {
+      "id": "p-11",
+      "title": "Morning Rituals — Notebook & Matcha",
+      "description": "Quiet desk vignette pairing a cloth-bound journal with glazed stoneware matcha before the studio day begins.",
+      "imageUrl": "/artwork/plate_lifestyle.svg",
+      "aspectRatio": "1/1",
+      "categorySlug": "lifestyle",
+      "tags": [
+        "ritual",
+        "matcha",
+        "journal",
+        "slow living",
+        "desk"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-sofia",
+      "createdAt": "2026-12-14T23:11:03.774Z",
+      "updatedAt": "2026-12-14T23:11:03.774Z"
+    },
+    {
+      "id": "p-12",
+      "title": "Modular Editorial Brand Grid System",
+      "description": "Four-column Swiss typographic matrix designed for independent publishing houses and modern creative studios.",
+      "imageUrl": "/artwork/plate_business.svg",
+      "aspectRatio": "4/3",
+      "categorySlug": "business",
+      "tags": [
+        "branding",
+        "typography",
+        "grid",
+        "identity",
+        "studio"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-henrik",
+      "createdAt": "2026-12-13T23:11:03.774Z",
+      "updatedAt": "2026-12-13T23:11:03.774Z"
+    },
+    {
+      "id": "p-13",
+      "title": "Courtyard Pavilion Floor Plan 1:100",
+      "description": "Spatial organization centering all primary living quarters around a sheltered north garden reflecting basin.",
+      "imageUrl": "/artwork/plate_arch_plan.svg",
+      "aspectRatio": "4/3",
+      "categorySlug": "architecture",
+      "tags": [
+        "floor plan",
+        "pavilion",
+        "garden",
+        "blueprint",
+        "spatial"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-kenji",
+      "createdAt": "2026-12-11T23:11:03.774Z",
+      "updatedAt": "2026-12-11T23:11:03.774Z"
+    },
+    {
+      "id": "p-14",
+      "title": "Atelier Pattern No. 08 — Overcoat Drape",
+      "description": "Flat pattern silhouette study exploring dropped shoulders and clean vertical seams in heavyweight unbleached linen.",
+      "imageUrl": "/artwork/plate_fashion_drape.svg",
+      "aspectRatio": "3/4",
+      "categorySlug": "fashion",
+      "tags": [
+        "pattern",
+        "atelier",
+        "silhouette",
+        "coat",
+        "craft"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-amara",
+      "createdAt": "2026-12-10T23:11:03.774Z",
+      "updatedAt": "2026-12-10T23:11:03.774Z"
+    },
+    {
+      "id": "p-15",
+      "title": "Dryopteris filix-mas — Herbarium Plate 04",
+      "description": "Pressed alpine fern study illustrating symmetrical frond geometry on archival cotton rag paper.",
+      "imageUrl": "/artwork/plate_nature_botanical.svg",
+      "aspectRatio": "2/3",
+      "categorySlug": "nature",
+      "tags": [
+        "botanical",
+        "fern",
+        "herbarium",
+        "print",
+        "forest"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-mateo",
+      "createdAt": "2026-12-08T23:11:03.774Z",
+      "updatedAt": "2026-12-08T23:11:03.774Z"
+    },
+    {
+      "id": "p-16",
+      "title": "Acoustic Resonance — 440 Hz Concentric Study",
+      "description": "Dark-ground harmonic plotter graphic exploring radial symmetry and standing wave interference patterns.",
+      "imageUrl": "/artwork/plate_tech_type.svg",
+      "aspectRatio": "1/1",
+      "categorySlug": "technology",
+      "tags": [
+        "acoustics",
+        "sound",
+        "dark mode",
+        "minimal",
+        "diagram"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-henrik",
+      "createdAt": "2026-12-06T23:11:03.774Z",
+      "updatedAt": "2026-12-06T23:11:03.774Z"
+    },
+    {
+      "id": "p-17",
+      "title": "Autumn Harvest Table Composition",
+      "description": "Still-life study of hand-blown glass carafe, olive sprig, and dark stoneware bowl resting on pale oak.",
+      "imageUrl": "/artwork/plate_food_menu.svg",
+      "aspectRatio": "3/4",
+      "categorySlug": "food",
+      "tags": [
+        "still life",
+        "carafe",
+        "olive",
+        "autumn",
+        "tableware"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-sofia",
+      "createdAt": "2026-12-04T23:11:03.774Z",
+      "updatedAt": "2026-12-04T23:11:03.774Z"
+    },
+    {
+      "id": "p-18",
+      "title": "Amalfi Horizon — Tyrrhenian Dusk Study",
+      "description": "Layered coastal silhouettes transitioning from pale limestone haze to deep twilight evergreen waters.",
+      "imageUrl": "/artwork/plate_travel_coast.svg",
+      "aspectRatio": "16/9",
+      "categorySlug": "travel",
+      "tags": [
+        "amalfi",
+        "italy",
+        "coast",
+        "dusk",
+        "horizon"
+      ],
+      "visibility": "public",
+      "uploaderId": "u-clara",
+      "createdAt": "2026-12-03T23:11:03.774Z",
+      "updatedAt": "2026-12-03T23:11:03.774Z"
+    }
+  ],
+  "likes": [
+    {
+      "userId": "u-kenji",
+      "pinId": "p-1",
+      "createdAt": "2026-12-27T23:11:03.774Z"
+    },
+    {
+      "userId": "u-amara",
+      "pinId": "p-1",
+      "createdAt": "2026-12-27T23:11:03.774Z"
+    },
+    {
+      "userId": "u-mateo",
+      "pinId": "p-1",
+      "createdAt": "2026-12-26T23:11:03.774Z"
+    },
+    {
+      "userId": "u-henrik",
+      "pinId": "p-1",
+      "createdAt": "2026-12-27T23:11:03.774Z"
+    },
+    {
+      "userId": "u-clara",
+      "pinId": "p-2",
+      "createdAt": "2026-12-26T23:11:03.774Z"
+    },
+    {
+      "userId": "u-sofia",
+      "pinId": "p-2",
+      "createdAt": "2026-12-26T23:11:03.774Z"
+    },
+    {
+      "userId": "u-kenji",
+      "pinId": "p-2",
+      "createdAt": "2026-12-27T23:11:03.774Z"
+    },
+    {
+      "userId": "u-clara",
+      "pinId": "p-3",
+      "createdAt": "2026-12-25T23:11:03.774Z"
+    },
+    {
+      "userId": "u-sofia",
+      "pinId": "p-3",
+      "createdAt": "2026-12-26T23:11:03.774Z"
+    },
+    {
+      "userId": "u-amara",
+      "pinId": "p-3",
+      "createdAt": "2026-12-25T23:11:03.774Z"
+    },
+    {
+      "userId": "u-henrik",
+      "pinId": "p-3",
+      "createdAt": "2026-12-26T23:11:03.774Z"
+    },
+    {
+      "userId": "u-clara",
+      "pinId": "p-4",
+      "createdAt": "2026-12-24T23:11:03.774Z"
+    },
+    {
+      "userId": "u-kenji",
+      "pinId": "p-4",
+      "createdAt": "2026-12-25T23:11:03.774Z"
+    },
+    {
+      "userId": "u-sofia",
+      "pinId": "p-4",
+      "createdAt": "2026-12-25T23:11:03.774Z"
+    },
+    {
+      "userId": "u-amara",
+      "pinId": "p-5",
+      "createdAt": "2026-12-24T23:11:03.774Z"
+    },
+    {
+      "userId": "u-kenji",
+      "pinId": "p-5",
+      "createdAt": "2026-12-24T23:11:03.774Z"
+    },
+    {
+      "userId": "u-mateo",
+      "pinId": "p-6",
+      "createdAt": "2026-12-23T23:11:03.774Z"
+    },
+    {
+      "userId": "u-clara",
+      "pinId": "p-6",
+      "createdAt": "2026-12-23T23:11:03.774Z"
+    },
+    {
+      "userId": "u-kenji",
+      "pinId": "p-7",
+      "createdAt": "2026-12-22T23:11:03.774Z"
+    },
+    {
+      "userId": "u-sofia",
+      "pinId": "p-9",
+      "createdAt": "2026-12-21T23:11:03.774Z"
+    },
+    {
+      "userId": "u-clara",
+      "pinId": "p-10",
+      "createdAt": "2026-12-21T23:11:03.774Z"
+    },
+    {
+      "userId": "u-amara",
+      "pinId": "p-12",
+      "createdAt": "2026-12-20T23:11:03.774Z"
+    },
+    {
+      "userId": "u-mateo",
+      "pinId": "p-13",
+      "createdAt": "2026-12-19T23:11:03.774Z"
+    },
+    {
+      "userId": "u-sofia",
+      "pinId": "p-18",
+      "createdAt": "2026-12-18T23:11:03.774Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c-1",
+      "pinId": "p-1",
+      "userId": "u-kenji",
+      "body": "The shadow line across the limestone courtyard balances the cedar warmth beautifully.",
+      "createdAt": "2026-12-27T23:11:03.774Z"
+    },
+    {
+      "id": "c-2",
+      "pinId": "p-1",
+      "userId": "u-henrik",
+      "body": "Remarkable proportion on the cantilevered concrete overhang.",
+      "createdAt": "2026-12-27T23:11:03.774Z"
+    },
+    {
+      "id": "c-3",
+      "pinId": "p-2",
+      "userId": "u-clara",
+      "body": "Love the texture contrast between raw linen and honed travertine.",
+      "createdAt": "2026-12-26T23:11:03.774Z"
+    },
+    {
+      "id": "c-4",
+      "pinId": "p-3",
+      "userId": "u-sofia",
+      "body": "Adding this straight to my Dream House board — the plaster walls are perfection.",
+      "createdAt": "2026-12-26T23:11:03.774Z"
+    },
+    {
+      "id": "c-5",
+      "pinId": "p-4",
+      "userId": "u-amara",
+      "body": "The calm tonal shift between the gold horizon and deep pine valley feels timeless.",
+      "createdAt": "2026-12-25T23:11:03.774Z"
+    },
+    {
+      "id": "c-6",
+      "pinId": "p-6",
+      "userId": "u-clara",
+      "body": "Blue hour reflection along the door crease is spot on.",
+      "createdAt": "2026-12-24T23:11:03.774Z"
+    }
+  ],
+  "boards": [
+    {
+      "id": "b-1",
+      "ownerId": "u-clara",
+      "name": "Dream House",
+      "description": "Concrete facades, quiet courtyards, and sun-lit oak interiors.",
+      "isPublic": true,
+      "pinIds": [
+        "p-1",
+        "p-3",
+        "p-13"
+      ],
+      "createdAt": "2026-11-18T23:11:03.774Z",
+      "updatedAt": "2026-12-26T23:11:03.774Z",
+      "savedItems": []
+    },
+    {
+      "id": "b-2",
+      "ownerId": "u-amara",
+      "name": "Fashion Inspiration",
+      "description": "Natural fabrics, sculpted outerwear, and understated tailoring.",
+      "isPublic": true,
+      "pinIds": [
+        "p-2",
+        "p-14",
+        "p-9"
+      ],
+      "createdAt": "2026-11-23T23:11:03.774Z",
+      "updatedAt": "2026-12-25T23:11:03.774Z",
+      "savedItems": []
+    },
+    {
+      "id": "b-3",
+      "ownerId": "u-clara",
+      "name": "Photography Ideas",
+      "description": "Optics, quiet landscapes, and atmospheric natural light references.",
+      "isPublic": true,
+      "pinIds": [
+        "p-7",
+        "p-4",
+        "p-6"
+      ],
+      "createdAt": "2026-11-28T23:11:03.774Z",
+      "updatedAt": "2026-12-23T23:11:03.774Z",
+      "savedItems": []
+    },
+    {
+      "id": "b-4",
+      "ownerId": "u-henrik",
+      "name": "Business Inspiration",
+      "description": "Editorial identity systems, industrial hardware, and grid studies.",
+      "isPublic": true,
+      "pinIds": [
+        "p-12",
+        "p-8",
+        "p-16"
+      ],
+      "createdAt": "2026-12-03T23:11:03.774Z",
+      "updatedAt": "2026-12-22T23:11:03.774Z",
+      "savedItems": []
+    },
+    {
+      "id": "b-5",
+      "ownerId": "u-mateo",
+      "name": "Travel Destinations",
+      "description": "Mountain ridges, coastal roads, and quiet walking paths.",
+      "isPublic": true,
+      "pinIds": [
+        "p-4",
+        "p-10",
+        "p-18"
+      ],
+      "createdAt": "2026-12-08T23:11:03.774Z",
+      "updatedAt": "2026-12-24T23:11:03.774Z",
+      "savedItems": []
+    },
+    {
+      "id": "b-f808d6e9",
+      "ownerId": "u-6dd33ff2",
+      "name": "Saved Inspiration",
+      "description": "Your personal collection of favorite visual references.",
+      "isPublic": true,
+      "pinIds": [],
+      "createdAt": "2026-12-28T23:12:25.239Z",
+      "updatedAt": "2026-12-28T23:12:25.239Z",
+      "savedItems": []
+    }
+  ],
+  "follows": [
+    {
+      "followerId": "u-kenji",
+      "followingId": "u-clara",
+      "createdAt": "2026-11-28T23:11:03.774Z"
+    },
+    {
+      "followerId": "u-amara",
+      "followingId": "u-clara",
+      "createdAt": "2026-11-30T23:11:03.774Z"
+    },
+    {
+      "followerId": "u-mateo",
+      "followingId": "u-clara",
+      "createdAt": "2026-12-03T23:11:03.774Z"
+    },
+    {
+      "followerId": "u-clara",
+      "followingId": "u-kenji",
+      "createdAt": "2026-12-08T23:11:03.774Z"
+    },
+    {
+      "followerId": "u-sofia",
+      "followingId": "u-amara",
+      "createdAt": "2026-12-10T23:11:03.774Z"
+    },
+    {
+      "followerId": "u-henrik",
+      "followingId": "u-kenji",
+      "createdAt": "2026-12-14T23:11:03.774Z"
+    },
+    {
+      "followerId": "u-clara",
+      "followingId": "u-mateo",
+      "createdAt": "2026-12-18T23:11:03.774Z"
+    }
+  ],
+  "notifications": [],
+  "reports": [],
+  "communities": [
+    {
+      "id": "com-arch",
+      "slug": "architecture-urbanism",
+      "name": "Architecture & Urbanism",
+      "description": "Structural daylighting, passive thermal design, floor-plan critiques, and sustainable materials.",
+      "categorySlug": "architecture",
+      "creatorId": "u-clara",
+      "guidelines": "Cite climate zones, material properties, or measured ratios when critiquing plans.",
+      "createdAt": "2026-10-29T23:22:56.458Z"
+    },
+    {
+      "id": "com-optics",
+      "slug": "optics-visual-studies",
+      "name": "Optics & Visual Studies",
+      "description": "Medium-format photography, lens physics, color theory, and documentary framing analysis.",
+      "categorySlug": "photography",
+      "creatorId": "u-clara",
+      "guidelines": "Share exposure parameters, focal lengths, and reference plates where possible.",
+      "createdAt": "2026-11-06T23:22:56.459Z"
+    },
+    {
+      "id": "com-design",
+      "slug": "industrial-systems-design",
+      "name": "Industrial & Systems Design",
+      "description": "Hardware ergonomics, acoustic engineering, Swiss typographic grids, and product prototyping.",
+      "categorySlug": "technology",
+      "creatorId": "u-henrik",
+      "guidelines": "Focus on constructive trade-offs across manufacturability, durability, and clarity.",
+      "createdAt": "2026-11-13T23:22:56.459Z"
+    },
+    {
+      "id": "com-env",
+      "slug": "ecology-landscapes",
+      "name": "Ecology & Landscapes",
+      "description": "Alpine ecosystems, botanical taxonomy, topography, and climate-resilient land stewardship.",
+      "categorySlug": "nature",
+      "creatorId": "u-mateo",
+      "guidelines": "Reference geographic coordinates, elevation bands, or field observations clearly.",
+      "createdAt": "2026-11-20T23:22:56.459Z"
+    },
+    {
+      "id": "com-strategy",
+      "slug": "studio-strategy-economics",
+      "name": "Studio Strategy & Economics",
+      "description": "Independent publishing models, design leadership, ethical branding, and creative entrepreneurship.",
+      "categorySlug": "business",
+      "creatorId": "u-amara",
+      "guidelines": "Support claims with concrete case examples and practical operational numbers.",
+      "createdAt": "2026-11-28T23:22:56.459Z"
+    }
+  ],
+  "communityMembers": [
+    {
+      "communityId": "com-arch",
+      "userId": "u-clara",
+      "joinedAt": "2026-10-29T23:22:56.459Z"
+    },
+    {
+      "communityId": "com-arch",
+      "userId": "u-kenji",
+      "joinedAt": "2026-11-03T23:22:56.459Z"
+    },
+    {
+      "communityId": "com-arch",
+      "userId": "u-henrik",
+      "joinedAt": "2026-11-18T23:22:56.459Z"
+    },
+    {
+      "communityId": "com-optics",
+      "userId": "u-clara",
+      "joinedAt": "2026-11-06T23:22:56.459Z"
+    },
+    {
+      "communityId": "com-optics",
+      "userId": "u-mateo",
+      "joinedAt": "2026-11-10T23:22:56.459Z"
+    },
+    {
+      "communityId": "com-design",
+      "userId": "u-henrik",
+      "joinedAt": "2026-11-13T23:22:56.459Z"
+    },
+    {
+      "communityId": "com-design",
+      "userId": "u-kenji",
+      "joinedAt": "2026-11-22T23:22:56.459Z"
+    },
+    {
+      "communityId": "com-env",
+      "userId": "u-mateo",
+      "joinedAt": "2026-11-20T23:22:56.459Z"
+    },
+    {
+      "communityId": "com-env",
+      "userId": "u-sofia",
+      "joinedAt": "2026-11-27T23:22:56.459Z"
+    },
+    {
+      "communityId": "com-strategy",
+      "userId": "u-amara",
+      "joinedAt": "2026-11-28T23:22:56.459Z"
+    },
+    {
+      "communityId": "com-strategy",
+      "userId": "u-henrik",
+      "joinedAt": "2026-12-04T23:22:56.459Z"
+    }
+  ],
+  "communityPosts": [
+    {
+      "id": "cp-1",
+      "communityId": "com-arch",
+      "authorId": "u-clara",
+      "title": "Reading note: Thermal mass vs. ventilated timber cladding",
+      "body": "Comparing board-formed concrete interiors paired with exterior cedar rainscreens in Mediterranean climates. Afternoon heat lag increases noticeably when interior masonry exceeds **200mm** thickness.",
+      "attachments": [
+        {
+          "id": "att-cp-1",
+          "name": "Courtyard Pavilion Plan",
+          "url": "/artwork/plate_arch_plan.svg",
+          "kind": "image",
+          "mimeType": "image/svg+xml",
+          "sizeBytes": 1200
+        }
+      ],
+      "createdAt": "2026-12-22T23:22:56.459Z"
+    },
+    {
+      "id": "cp-2",
+      "communityId": "com-design",
+      "authorId": "u-henrik",
+      "title": "Baseline proportion worksheet for four-column monographs",
+      "body": "When laying out visual essays and technical diagrams together, lock image heights to integer multiples of the body leading (`24px` line-height works cleanly at `1440px` desktop widths).",
+      "attachments": [
+        {
+          "id": "att-cp-2",
+          "name": "Editorial Grid Specimen",
+          "url": "/artwork/plate_business.svg",
+          "kind": "image",
+          "mimeType": "image/svg+xml",
+          "sizeBytes": 1400
+        }
+      ],
+      "createdAt": "2026-12-24T23:22:56.459Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-1",
+      "title": "How do you balance north-facing clerestory daylighting with winter heat loss in concrete residences?",
+      "body": "I am reviewing a courtyard pavilion study with **board-formed concrete** load-bearing walls and high north-facing glass.\n\n- How thick should the interior slab insulation be to preserve passive solar gain?\n- Are triple-glazed aluminum-clad timber mullions worth the embodied carbon trade-off?\n\n> Goal: diffuse glare-free gallery light all day without mechanical overcompensation.",
+      "categorySlug": "architecture",
+      "tags": [
+        "daylighting",
+        "thermal mass",
+        "concrete",
+        "passive design"
+      ],
+      "attachments": [
+        {
+          "id": "att-q-1",
+          "name": "Concrete & Cedar Residence Study",
+          "url": "/src/assets/images/vistara_architecture_1798499166330.jpg",
+          "kind": "image",
+          "mimeType": "image/jpeg",
+          "sizeBytes": 420000
+        }
+      ],
+      "authorId": "u-kenji",
+      "communityId": "com-arch",
+      "acceptedAnswerId": "a-1",
+      "viewsCount": 148,
+      "createdAt": "2026-12-23T23:22:56.459Z",
+      "updatedAt": "2026-12-26T23:22:56.459Z"
+    },
+    {
+      "id": "q-2",
+      "title": "Why does a 50mm f/1.4 lens show stronger focus shift than slower f/2.8 primes when stopping down?",
+      "body": "While studying rangefinder optics diagrams, several field notes mention residual spherical aberration causing focal plane drift between `f/1.4` and `f/4`.\n\nWhat physical mechanism explains this shift, and how do modern aspherical elements minimize it?",
+      "categorySlug": "photography",
+      "tags": [
+        "optics",
+        "spherical aberration",
+        "rangefinder",
+        "lenses"
+      ],
+      "attachments": [
+        {
+          "id": "att-q-2",
+          "name": "Aperture & Glass Study Plate",
+          "url": "/artwork/plate_photography.svg",
+          "kind": "image",
+          "mimeType": "image/svg+xml",
+          "sizeBytes": 1800
+        }
+      ],
+      "authorId": "u-mateo",
+      "communityId": "com-optics",
+      "acceptedAnswerId": null,
+      "viewsCount": 112,
+      "createdAt": "2026-12-24T23:22:56.459Z",
+      "updatedAt": "2026-12-27T23:22:56.459Z"
+    },
+    {
+      "id": "q-3",
+      "title": "What modular grid ratio works best when pairing tall portrait photography with dense technical captions?",
+      "body": "Our student editorial team is designing a hybrid archive featuring **3:4 photography**, architectural plans, and long-form essays.\n\nShould captions lock to the same baseline as the sidebar metadata, or float beneath each image with variable vertical spacing?",
+      "categorySlug": "business",
+      "tags": [
+        "editorial",
+        "swiss grid",
+        "typography",
+        "layout"
+      ],
+      "attachments": [],
+      "authorId": "u-amara",
+      "communityId": "com-strategy",
+      "acceptedAnswerId": null,
+      "viewsCount": 90,
+      "createdAt": "2026-12-25T23:22:56.459Z",
+      "updatedAt": "2026-12-25T23:22:56.459Z"
+    }
+  ],
+  "answers": [
+    {
+      "id": "a-1",
+      "questionId": "q-1",
+      "authorId": "u-clara",
+      "body": "Decouple the structural concrete visually from the outer thermal envelope:\n\n1. Use **thermally broken slab edges** with at least `120–150mm` mineral wool or rigid cellular glass beneath the slab.\n2. Keep north clerestory glazing height to roughly `22–28%` of wall area with triple glazing (`U <= 0.8 W/m²K`).\n3. Pair with deep horizontal reveals on south and west elevations so summer sun never overheats the mass.",
+      "attachments": [],
+      "isAccepted": true,
+      "createdAt": "2026-12-24T23:22:56.459Z",
+      "updatedAt": "2026-12-24T23:22:56.459Z"
+    },
+    {
+      "id": "a-2",
+      "questionId": "q-1",
+      "authorId": "u-henrik",
+      "body": "Consider exterior operable **cedar brise-soleil** shutters on any east/west return glazing. In practice, preventing summer solar gain before it strikes the glass reduces cooling load far more than upgrading glazing coatings alone.",
+      "attachments": [],
+      "isAccepted": false,
+      "createdAt": "2026-12-25T23:22:56.459Z",
+      "updatedAt": "2026-12-25T23:22:56.459Z"
+    },
+    {
+      "id": "a-3",
+      "questionId": "q-2",
+      "authorId": "u-clara",
+      "body": "Fast double-Gauss 50mm formulas compromise spherical aberration at wide apertures to keep contrast pleasing. Rays entering near the **outer rim** of the lens converge slightly closer to the sensor than paraxial (central) rays.\n\nWhen you stop down to `f/2.8` or `f/4`, the aperture blades block those outer marginal rays — shifting the average point of sharpest focus backward. Adding an aspherical surface bends outer rays onto the same plane.",
+      "attachments": [],
+      "isAccepted": false,
+      "createdAt": "2026-12-26T23:22:56.459Z",
+      "updatedAt": "2026-12-26T23:22:56.459Z"
+    },
+    {
+      "id": "a-4",
+      "questionId": "q-3",
+      "authorId": "u-henrik",
+      "body": "Use a **12-column grid with consistent gutters** and place short unboxed titles immediately beneath images (`10px` gap). Reserve strict horizontal baseline locking for the essay and Q&A columns so the masonry discovery view stays fluid while analytical reading stays calm.",
+      "attachments": [],
+      "isAccepted": false,
+      "createdAt": "2026-12-26T23:22:56.459Z",
+      "updatedAt": "2026-12-26T23:22:56.459Z"
+    }
+  ],
+  "threadComments": [
+    {
+      "id": "tc-1",
+      "parentType": "answer",
+      "parentId": "a-1",
+      "questionId": "q-1",
+      "authorId": "u-kenji",
+      "body": "Thank you — specifying cellular glass at the perimeter edge solves the cold-bridge detail I was worried about.",
+      "createdAt": "2026-12-25T23:22:56.459Z"
+    },
+    {
+      "id": "tc-2",
+      "parentType": "question",
+      "parentId": "q-2",
+      "questionId": "q-2",
+      "authorId": "u-henrik",
+      "body": "Worth noting that live-view sensors show this clearly when previewing at working aperture instead of wide open.",
+      "createdAt": "2026-12-26T23:22:56.459Z"
+    }
+  ],
+  "votes": [
+    {
+      "userId": "u-kenji",
+      "targetType": "answer",
+      "targetId": "a-1",
+      "value": 1,
+      "createdAt": "2026-12-25T23:22:56.459Z"
+    },
+    {
+      "userId": "u-henrik",
+      "targetType": "answer",
+      "targetId": "a-1",
+      "value": 1,
+      "createdAt": "2026-12-25T23:22:56.459Z"
+    },
+    {
+      "userId": "u-amara",
+      "targetType": "answer",
+      "targetId": "a-1",
+      "value": 1,
+      "createdAt": "2026-12-26T23:22:56.459Z"
+    },
+    {
+      "userId": "u-clara",
+      "targetType": "answer",
+      "targetId": "a-2",
+      "value": 1,
+      "createdAt": "2026-12-26T23:22:56.459Z"
+    },
+    {
+      "userId": "u-mateo",
+      "targetType": "answer",
+      "targetId": "a-3",
+      "value": 1,
+      "createdAt": "2026-12-26T23:22:56.459Z"
+    },
+    {
+      "userId": "u-sofia",
+      "targetType": "answer",
+      "targetId": "a-3",
+      "value": 1,
+      "createdAt": "2026-12-27T23:22:56.459Z"
+    },
+    {
+      "userId": "u-clara",
+      "targetType": "question",
+      "targetId": "q-1",
+      "value": 1,
+      "createdAt": "2026-12-24T23:22:56.459Z"
+    },
+    {
+      "userId": "u-sofia",
+      "targetType": "question",
+      "targetId": "q-1",
+      "value": 1,
+      "createdAt": "2026-12-25T23:22:56.459Z"
+    },
+    {
+      "userId": "u-henrik",
+      "targetType": "question",
+      "targetId": "q-2",
+      "value": 1,
+      "createdAt": "2026-12-25T23:22:56.459Z"
+    },
+    {
+      "userId": "u-kenji",
+      "targetType": "brainstorm_idea",
+      "targetId": "bi-1",
+      "value": 1,
+      "createdAt": "2026-12-26T23:22:56.459Z"
+    },
+    {
+      "userId": "u-clara",
+      "targetType": "brainstorm_idea",
+      "targetId": "bi-1",
+      "value": 1,
+      "createdAt": "2026-12-27T23:22:56.459Z"
+    },
+    {
+      "userId": "u-mateo",
+      "targetType": "brainstorm_idea",
+      "targetId": "bi-2",
+      "value": 1,
+      "createdAt": "2026-12-27T23:22:56.459Z"
+    }
+  ],
+  "brainstormSessions": [
+    {
+      "id": "bs-1",
+      "title": "Designing low-waste community study libraries inside compact urban footprints",
+      "prompt": "How can a 180 m² neighborhood building serve silent solo study, small-group collaboration, and visual archiving without expensive movable partitions or excessive acoustic echo?",
+      "categorySlug": "architecture",
+      "tags": [
+        "urbanism",
+        "libraries",
+        "acoustics",
+        "adaptive reuse"
+      ],
+      "communityId": "com-arch",
+      "authorId": "u-clara",
+      "status": "open",
+      "createdAt": "2026-12-24T23:22:56.459Z",
+      "updatedAt": "2026-12-27T23:22:56.459Z"
+    },
+    {
+      "id": "bs-2",
+      "title": "Open visual curriculum: Teaching optical physics through everyday photography",
+      "prompt": "Brainstorm hands-on visual experiments students can run using ordinary camera phones, window light, and paper cutouts to grasp diffraction, focal length, and color temperature.",
+      "categorySlug": "photography",
+      "tags": [
+        "education",
+        "optics",
+        "curriculum",
+        "experiments"
+      ],
+      "communityId": "com-optics",
+      "authorId": "u-mateo",
+      "status": "open",
+      "createdAt": "2026-12-25T23:22:56.459Z",
+      "updatedAt": "2026-12-27T23:22:56.459Z"
+    }
+  ],
+  "brainstormIdeas": [
+    {
+      "id": "bi-1",
+      "sessionId": "bs-1",
+      "authorId": "u-kenji",
+      "approach": "proposal",
+      "title": "Acoustic zoning through stepped timber shelving",
+      "body": "Use floor-to-ceiling perforated oak bookcases filled with varied paperbacks as natural Helmholtz absorbers separating silent desks from group tables—no drywall doors required.",
+      "createdAt": "2026-12-25T23:22:56.459Z"
+    },
+    {
+      "id": "bi-2",
+      "sessionId": "bs-1",
+      "authorId": "u-henrik",
+      "approach": "evidence",
+      "title": "Daylight rhythm guides quiet vs. active zones",
+      "body": "Place collaborative benches along the street-facing glass edge where ambient hum is expected, and tuck solo carrels deeper beneath a diffused north skylight.",
+      "createdAt": "2026-12-26T23:22:56.459Z"
+    },
+    {
+      "id": "bi-3",
+      "sessionId": "bs-1",
+      "authorId": "u-sofia",
+      "approach": "critique",
+      "title": "Watch book accessibility at upper acoustic shelves",
+      "body": "Tall bookshelves dampen reverberation effectively, yet upper tiers should display archived reference prints or fabric-wrapped acoustic panels so visitors never need ladders.",
+      "createdAt": "2026-12-26T23:22:56.459Z"
+    },
+    {
+      "id": "bi-4",
+      "sessionId": "bs-2",
+      "authorId": "u-clara",
+      "approach": "proposal",
+      "title": "Pinhole aperture card sequence",
+      "body": "Have students pierce three black cardstock circles (`0.5mm`, `2mm`, `5mm`) over a lens hood to photograph identical window blinds and measure sharpness vs. shutter speed trade-offs.",
+      "createdAt": "2026-12-26T23:22:56.459Z"
+    }
+  ],
+  "brainstormReplies": [
+    {
+      "id": "br-1",
+      "ideaId": "bi-1",
+      "sessionId": "bs-1",
+      "authorId": "u-clara",
+      "body": "Pairing staggered bookshelf depths (200mm and 320mm) would also diffuse mid-frequency speech cleanly.",
+      "createdAt": "2026-12-26T23:22:56.459Z"
+    }
+  ],
+  "thoughts": [
+    {
+      "id": "th-1",
+      "authorId": "u-clara",
+      "body": "Measured daylight penetration across three courtyard typologies this morning. When the ratio of ceiling height to window head depth holds near 1:2.3, diffuse light reaches 82% of the floor plate without harsh glare.",
+      "categorySlug": "architecture",
+      "topics": [
+        "daylighting",
+        "urbanism",
+        "passive-design"
+      ],
+      "images": [
+        {
+          "url": "/src/assets/images/vistara_architecture_1798499166330.jpg",
+          "alt": "Minimalist concrete courtyard illuminated by diffuse north light"
+        },
+        {
+          "url": "/artwork/plate_arch_plan.svg",
+          "alt": "Architectural daylighting section diagram"
+        }
+      ],
+      "mathExpression": "D_f = (E_in / E_out) * 100%  |  h_head / d_room >= 0.43",
+      "resourceLink": {
+        "url": "https://www.iea.org/reports/energy-efficiency-in-buildings",
+        "title": "Daylight Factor & Passive Envelope Reference",
+        "domain": "iea.org",
+        "summary": "Comparative benchmarks on natural illumination and cooling load reductions in temperate climates."
+      },
+      "viewsCount": 1422,
+      "createdAt": "2026-12-28T17:32:48.600Z",
+      "updatedAt": "2026-12-28T17:32:48.601Z"
+    },
+    {
+      "id": "th-2",
+      "authorId": "u-henrik",
+      "body": "Most typographic grid systems break on mobile because designers scale font sizes linearly instead of anchoring optical line measure between 52 and 68 characters. A small modular clamp keeps dense research essays calm on every viewport.",
+      "categorySlug": "technology",
+      "topics": [
+        "typography",
+        "systems-design",
+        "readability"
+      ],
+      "images": [],
+      "codeSnippet": {
+        "language": "css",
+        "code": ".prose-article {\n  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);\n  line-height: 1.68;\n  max-width: 65ch;\n  text-wrap: pretty;\n}"
+      },
+      "viewsCount": 980,
+      "createdAt": "2026-12-28T12:32:48.601Z",
+      "updatedAt": "2026-12-28T12:32:48.601Z"
+    },
+    {
+      "id": "th-3",
+      "authorId": "u-kenji",
+      "body": "When evaluating a new camera lens for architectural documentation, which trade-off matters most in your fieldwork?",
+      "categorySlug": "photography",
+      "topics": [
+        "optics",
+        "photography",
+        "fieldwork"
+      ],
+      "images": [],
+      "poll": {
+        "question": "Primary priority for architectural optics?",
+        "options": [
+          {
+            "id": "opt-1",
+            "text": "Zero barrel distortion"
+          },
+          {
+            "id": "opt-2",
+            "text": "Edge-to-edge sharpness"
+          },
+          {
+            "id": "opt-3",
+            "text": "Compact travel weight"
+          },
+          {
+            "id": "opt-4",
+            "text": "Flare resistance at dawn"
+          }
+        ],
+        "expiresAt": "2027-01-02T23:32:48.601Z"
+      },
+      "viewsCount": 840,
+      "createdAt": "2026-12-28T05:32:48.601Z",
+      "updatedAt": "2026-12-28T05:32:48.601Z"
+    },
+    {
+      "id": "th-4",
+      "authorId": "u-mateo",
+      "body": "Field note from the ridge transect above 2,400m: lichen colonization shifts sharply on north-facing basalt faces after just four degrees of average winter warming. Visual documentation every season matters as much as raw sensor logs.",
+      "categorySlug": "nature",
+      "topics": [
+        "ecology",
+        "climate-data",
+        "fieldwork"
+      ],
+      "images": [
+        {
+          "url": "/src/assets/images/vistara_nature_1798499168463.jpg",
+          "alt": "Alpine ridge ecosystem study"
+        }
+      ],
+      "mathExpression": "ΔH = -∫_0^z (ρ · g) dz  |  T(z) = T_0 - Γ · z",
+      "viewsCount": 1125,
+      "createdAt": "2026-12-27T21:32:48.601Z",
+      "updatedAt": "2026-12-27T21:32:48.601Z"
+    },
+    {
+      "id": "th-5",
+      "authorId": "u-sofia",
+      "body": "The best learning tools reduce switching friction between seeing, questioning, and synthesizing. A diagram without commentary is decoration; commentary without visual intuition takes twice as long to internalize.",
+      "categorySlug": "business",
+      "topics": [
+        "systems-design",
+        "epistemology",
+        "learning"
+      ],
+      "images": [],
+      "quotedThoughtId": "th-1",
+      "viewsCount": 730,
+      "createdAt": "2026-12-28T19:32:48.601Z",
+      "updatedAt": "2026-12-28T19:32:48.601Z"
+    },
+    {
+      "id": "th-6",
+      "authorId": "u-amara",
+      "body": "Why do certain textile weaves age gracefully over decades while synthetic blends pill within a year? Fiber staple length and twist multiplier explain nearly 80% of tensile resilience before finishing treatments even begin.",
+      "categorySlug": "fashion",
+      "topics": [
+        "materials",
+        "craft",
+        "sustainability"
+      ],
+      "images": [
+        {
+          "url": "/src/assets/images/vistara_fashion_1798499167784.jpg",
+          "alt": "Structured editorial wool garment drape study"
+        },
+        {
+          "url": "/artwork/plate_fashion_drape.svg",
+          "alt": "Woven fabric tension and drape plate"
+        }
+      ],
+      "viewsCount": 645,
+      "createdAt": "2026-12-27T13:32:48.601Z",
+      "updatedAt": "2026-12-27T13:32:48.601Z"
+    },
+    {
+      "id": "th-1-r1",
+      "authorId": "u-kenji",
+      "body": "Have you tested how matte lime plaster alters the perceived depth compared to raw board-formed concrete? On overcast mornings, lime plaster softens the falloff curve noticeably.",
+      "categorySlug": "architecture",
+      "topics": [
+        "daylighting",
+        "materials"
+      ],
+      "images": [],
+      "parentThoughtId": "th-1",
+      "rootThoughtId": "th-1",
+      "viewsCount": 310,
+      "createdAt": "2026-12-28T18:32:48.601Z",
+      "updatedAt": "2026-12-28T18:32:48.601Z"
+    },
+    {
+      "id": "th-1-r1-a",
+      "authorId": "u-clara",
+      "body": "Yes — high-albedo matte lime plaster lifts the rear wall luminance by roughly 18–22% and practically eliminates specular bounce along the reading desks.",
+      "categorySlug": "architecture",
+      "topics": [
+        "daylighting",
+        "materials"
+      ],
+      "images": [],
+      "parentThoughtId": "th-1-r1",
+      "rootThoughtId": "th-1",
+      "viewsCount": 205,
+      "createdAt": "2026-12-28T19:32:48.601Z",
+      "updatedAt": "2026-12-28T19:32:48.601Z"
+    },
+    {
+      "id": "th-1-r2",
+      "authorId": "u-sofia",
+      "body": "Adding light-shelf ratios to the shared Architecture & Urbanism resource notes would be super helpful for next week’s studio critique.",
+      "categorySlug": "architecture",
+      "topics": [
+        "urbanism",
+        "passive-design"
+      ],
+      "images": [],
+      "parentThoughtId": "th-1",
+      "rootThoughtId": "th-1",
+      "viewsCount": 168,
+      "createdAt": "2026-12-28T20:32:48.601Z",
+      "updatedAt": "2026-12-28T20:32:48.601Z"
+    },
+    {
+      "id": "th-2-r1",
+      "authorId": "u-clara",
+      "body": "Pairing `max-width: 65ch` with `font-variant-numeric: tabular-nums` inside footnotes makes long technical threads read almost like printed monographs.",
+      "categorySlug": "technology",
+      "topics": [
+        "typography",
+        "readability"
+      ],
+      "images": [],
+      "parentThoughtId": "th-2",
+      "rootThoughtId": "th-2",
+      "viewsCount": 190,
+      "createdAt": "2026-12-28T15:32:48.601Z",
+      "updatedAt": "2026-12-28T15:32:48.601Z"
+    }
+  ],
+  "thoughtLikes": [
+    {
+      "userId": "u-kenji",
+      "thoughtId": "th-1",
+      "createdAt": "2026-12-28T18:32:48.601Z"
+    },
+    {
+      "userId": "u-sofia",
+      "thoughtId": "th-1",
+      "createdAt": "2026-12-28T19:32:48.601Z"
+    },
+    {
+      "userId": "u-mateo",
+      "thoughtId": "th-1",
+      "createdAt": "2026-12-28T20:32:48.601Z"
+    },
+    {
+      "userId": "u-henrik",
+      "thoughtId": "th-1",
+      "createdAt": "2026-12-28T21:32:48.601Z"
+    },
+    {
+      "userId": "u-clara",
+      "thoughtId": "th-2",
+      "createdAt": "2026-12-28T14:32:48.601Z"
+    },
+    {
+      "userId": "u-sofia",
+      "thoughtId": "th-2",
+      "createdAt": "2026-12-28T16:32:48.601Z"
+    },
+    {
+      "userId": "u-amara",
+      "thoughtId": "th-2",
+      "createdAt": "2026-12-28T17:32:48.601Z"
+    },
+    {
+      "userId": "u-clara",
+      "thoughtId": "th-4",
+      "createdAt": "2026-12-28T03:32:48.601Z"
+    },
+    {
+      "userId": "u-amara",
+      "thoughtId": "th-4",
+      "createdAt": "2026-12-28T05:32:48.601Z"
+    },
+    {
+      "userId": "u-kenji",
+      "thoughtId": "th-5",
+      "createdAt": "2026-12-28T21:32:48.601Z"
+    },
+    {
+      "userId": "u-henrik",
+      "thoughtId": "th-6",
+      "createdAt": "2026-12-28T08:32:48.601Z"
+    }
+  ],
+  "thoughtReposts": [
+    {
+      "userId": "u-henrik",
+      "thoughtId": "th-1",
+      "createdAt": "2026-12-28T19:32:48.601Z"
+    },
+    {
+      "userId": "u-sofia",
+      "thoughtId": "th-2",
+      "createdAt": "2026-12-28T17:32:48.601Z"
+    },
+    {
+      "userId": "u-clara",
+      "thoughtId": "th-4",
+      "createdAt": "2026-12-28T04:32:48.601Z"
+    }
+  ],
+  "thoughtBookmarks": [
+    {
+      "userId": "u-clara",
+      "thoughtId": "th-2",
+      "createdAt": "2026-12-28T15:32:48.601Z"
+    },
+    {
+      "userId": "u-henrik",
+      "thoughtId": "th-1",
+      "createdAt": "2026-12-28T20:32:48.601Z"
+    }
+  ],
+  "pollVotes": [
+    {
+      "userId": "u-clara",
+      "thoughtId": "th-3",
+      "optionId": "opt-1",
+      "createdAt": "2026-12-28T07:32:48.601Z"
+    },
+    {
+      "userId": "u-henrik",
+      "thoughtId": "th-3",
+      "optionId": "opt-2",
+      "createdAt": "2026-12-28T09:32:48.601Z"
+    },
+    {
+      "userId": "u-sofia",
+      "thoughtId": "th-3",
+      "optionId": "opt-1",
+      "createdAt": "2026-12-28T11:32:48.601Z"
+    },
+    {
+      "userId": "u-mateo",
+      "thoughtId": "th-3",
+      "optionId": "opt-3",
+      "createdAt": "2026-12-28T13:32:48.601Z"
+    },
+    {
+      "userId": "u-amara",
+      "thoughtId": "th-3",
+      "optionId": "opt-1",
+      "createdAt": "2026-12-28T16:32:48.601Z"
+    }
+  ],
+  "topicFollows": [
+    {
+      "userId": "u-clara",
+      "topic": "daylighting",
+      "createdAt": "2026-12-27T07:32:48.601Z"
+    },
+    {
+      "userId": "u-clara",
+      "topic": "materials",
+      "createdAt": "2026-12-27T09:32:48.601Z"
+    },
+    {
+      "userId": "u-henrik",
+      "topic": "typography",
+      "createdAt": "2026-12-27T11:32:48.601Z"
+    },
+    {
+      "userId": "u-kenji",
+      "topic": "optics",
+      "createdAt": "2026-12-27T17:32:48.601Z"
+    },
+    {
+      "userId": "u-mateo",
+      "topic": "ecology",
+      "createdAt": "2026-12-27T19:32:48.601Z"
+    }
+  ]
+}
