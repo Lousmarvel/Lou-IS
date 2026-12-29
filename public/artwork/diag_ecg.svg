@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" fill="none">
+    <rect width="600" height="380" fill="#202124"/>
+    <g stroke="#2F3238" stroke-width="1">
+      <line x1="40" y1="90" x2="40" y2="300"/><line x1="88" y1="90" x2="88" y2="300"/><line x1="136" y1="90" x2="136" y2="300"/><line x1="184" y1="90" x2="184" y2="300"/><line x1="232" y1="90" x2="232" y2="300"/><line x1="280" y1="90" x2="280" y2="300"/><line x1="328" y1="90" x2="328" y2="300"/><line x1="376" y1="90" x2="376" y2="300"/><line x1="424" y1="90" x2="424" y2="300"/><line x1="472" y1="90" x2="472" y2="300"/><line x1="520" y1="90" x2="520" y2="300"/><line x1="568" y1="90" x2="568" y2="300"/>
+      <line x1="40" y1="90" x2="568" y2="90"/><line x1="40" y1="132" x2="568" y2="132"/><line x1="40" y1="174" x2="568" y2="174"/><line x1="40" y1="216" x2="568" y2="216"/><line x1="40" y1="258" x2="568" y2="258"/><line x1="40" y1="300" x2="568" y2="300"/>
+    </g>
+    <text x="40" y="48" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600" fill="#FAFAF7">Normal Sinus Rhythm · Lead II</text>
+    <text x="40" y="69" font-family="JetBrains Mono, monospace" font-size="11" fill="#C7F36B">PR: 120–200 ms · QRS: &lt;120 ms · QTc: &lt;440 ms</text>
+    <path d="M40 220 L110 220 C125 220 130 194 146 194 C162 194 166 220 180 220 L215 220 L228 242 L252 118 L274 268 L290 220 L345 220 C365 220 378 175 404 175 C430 175 445 220 465 220 L568 220" stroke="#C7F36B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="140" y="180" font-family="JetBrains Mono, monospace" font-size="12" fill="#B9D8FF">P</text>
+    <text x="247" y="108" font-family="JetBrains Mono, monospace" font-size="12" fill="#FAFAF7">R</text>
+    <text x="214" y="264" font-family="JetBrains Mono, monospace" font-size="12" fill="#B9D8FF">Q</text>
+    <text x="271" y="288" font-family="JetBrains Mono, monospace" font-size="12" fill="#B9D8FF">S</text>
+    <text x="398" y="160" font-family="JetBrains Mono, monospace" font-size="12" fill="#7057F5">T</text>
+    <text x="40" y="336" font-family="DM Sans, sans-serif" font-size="11" fill="#9FA3AA">Atrial depolarization → Ventricular depolarization → Repolarization</text>
+  </svg>

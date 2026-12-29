@@ -194,7 +194,7 @@ export function ThoughtComposer({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`bg-white border border-[#E6E6E2] rounded-2xl ${
+      className={`bg-white border border-[#E6E4DB] rounded-2xl ${
         compact ? 'p-4' : 'p-5 sm:p-6'
       } space-y-4`}
     >
@@ -218,7 +218,7 @@ export function ThoughtComposer({
             maxLength={1200}
             placeholder={placeholder}
             aria-label="Compose a thought"
-            className="w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#141413] placeholder:text-[#7A7A74] focus:outline-none"
+            className="w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#202124] placeholder:text-[#7A7A74] focus:outline-none"
           />
 
           {/* Attached Images Preview */}
@@ -231,14 +231,14 @@ export function ThoughtComposer({
               {images.map((img, idx) => (
                 <div
                   key={`${img.url}-${idx}`}
-                  className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F6F6F4] border border-[#E6E6E2]"
+                  className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F2F1EB] border border-[#E6E4DB]"
                 >
                   <SafeImage src={img.url} alt={img.alt} className="h-full w-full object-cover" />
                   <button
                     type="button"
                     onClick={() => setImages((prev) => prev.filter((_, i) => i !== idx))}
                     aria-label="Remove image"
-                    className="absolute top-2 right-2 p-1 rounded-full bg-[#141413]/75 text-white hover:bg-[#141413]"
+                    className="absolute top-2 right-2 p-1 rounded-full bg-[#202124]/75 text-white hover:bg-[#202124]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -249,9 +249,9 @@ export function ThoughtComposer({
 
           {/* Math Expression Input + Live Preview */}
           {showMath && (
-            <div className="p-3.5 bg-[#FAFAF8] border border-[#E6E6E2] rounded-xl space-y-2.5">
+            <div className="p-3.5 bg-[#FAFAF8] border border-[#E6E4DB] rounded-xl space-y-2.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-[#141413]">
+                <label className="text-xs font-medium text-[#202124]">
                   Mathematical expression
                 </label>
                 <button
@@ -260,7 +260,7 @@ export function ThoughtComposer({
                     setShowMath(false);
                     setMathExpression('');
                   }}
-                  className="text-xs text-[#7A7A74] hover:text-[#141413]"
+                  className="text-xs text-[#7A7A74] hover:text-[#202124]"
                 >
                   Remove
                 </button>
@@ -270,7 +270,7 @@ export function ThoughtComposer({
                 value={mathExpression}
                 onChange={(e) => setMathExpression(e.target.value)}
                 placeholder="e.g. E = mc^2 | \int_0^\infty e^{-x^2} dx = \sqrt{\pi}/2"
-                className="w-full px-3 py-2 text-xs font-mono bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                className="w-full px-3 py-2 text-xs font-mono bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
               />
               {mathExpression.trim() && <MathBlock expression={mathExpression} compact />}
             </div>
@@ -278,15 +278,15 @@ export function ThoughtComposer({
 
           {/* Code Snippet Input */}
           {showCode && (
-            <div className="p-3.5 bg-[#FAFAF8] border border-[#E6E6E2] rounded-xl space-y-2.5">
+            <div className="p-3.5 bg-[#FAFAF8] border border-[#E6E4DB] rounded-xl space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-[#141413]">Code snippet</span>
+                  <span className="text-xs font-medium text-[#202124]">Code snippet</span>
                   <select
                     value={codeLanguage}
                     onChange={(e) => setCodeLanguage(e.target.value)}
                     aria-label="Code language"
-                    className="px-2 py-1 text-xs bg-white border border-[#E6E6E2] rounded-md focus:outline-none"
+                    className="px-2 py-1 text-xs bg-white border border-[#E6E4DB] rounded-md focus:outline-none"
                   >
                     {CODE_LANGUAGES.map((lang) => (
                       <option key={lang} value={lang}>
@@ -301,7 +301,7 @@ export function ThoughtComposer({
                     setShowCode(false);
                     setCodeContent('');
                   }}
-                  className="text-xs text-[#7A7A74] hover:text-[#141413]"
+                  className="text-xs text-[#7A7A74] hover:text-[#202124]"
                 >
                   Remove
                 </button>
@@ -318,13 +318,13 @@ export function ThoughtComposer({
 
           {/* Poll Builder */}
           {showPoll && (
-            <div className="p-3.5 bg-[#FAFAF8] border border-[#E6E6E2] rounded-xl space-y-2.5">
+            <div className="p-3.5 bg-[#FAFAF8] border border-[#E6E4DB] rounded-xl space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#141413]">Community poll</span>
+                <span className="text-xs font-medium text-[#202124]">Community poll</span>
                 <button
                   type="button"
                   onClick={() => setShowPoll(false)}
-                  className="text-xs text-[#7A7A74] hover:text-[#141413]"
+                  className="text-xs text-[#7A7A74] hover:text-[#202124]"
                 >
                   Remove
                 </button>
@@ -334,7 +334,7 @@ export function ThoughtComposer({
                 value={pollQuestion}
                 onChange={(e) => setPollQuestion(e.target.value)}
                 placeholder="Poll question (optional, defaults to post text)"
-                className="w-full px-3 py-2 text-xs bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                className="w-full px-3 py-2 text-xs bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
               />
               <div className="space-y-2">
                 {pollOptions.map((opt, idx) => (
@@ -348,7 +348,7 @@ export function ThoughtComposer({
                         )
                       }
                       placeholder={`Option ${idx + 1}`}
-                      className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                      className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                     />
                     {pollOptions.length > 2 && (
                       <button
@@ -368,7 +368,7 @@ export function ThoughtComposer({
                   <button
                     type="button"
                     onClick={() => setPollOptions((prev) => [...prev, ''])}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#1B4D3E] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#7057F5] hover:underline"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add option
                   </button>
@@ -379,7 +379,7 @@ export function ThoughtComposer({
                   value={pollDurationDays}
                   onChange={(e) => setPollDurationDays(Number(e.target.value))}
                   aria-label="Poll duration"
-                  className="px-2 py-1 text-xs bg-white border border-[#E6E6E2] rounded-md"
+                  className="px-2 py-1 text-xs bg-white border border-[#E6E4DB] rounded-md"
                 >
                   <option value={1}>1 day</option>
                   <option value={3}>3 days</option>
@@ -392,9 +392,9 @@ export function ThoughtComposer({
 
           {/* Resource Link Input */}
           {showLink && (
-            <div className="p-3.5 bg-[#FAFAF8] border border-[#E6E6E2] rounded-xl space-y-2.5">
+            <div className="p-3.5 bg-[#FAFAF8] border border-[#E6E4DB] rounded-xl space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#141413]">Educational resource link</span>
+                <span className="text-xs font-medium text-[#202124]">Educational resource link</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -403,7 +403,7 @@ export function ThoughtComposer({
                     setLinkTitle('');
                     setLinkSummary('');
                   }}
-                  className="text-xs text-[#7A7A74] hover:text-[#141413]"
+                  className="text-xs text-[#7A7A74] hover:text-[#202124]"
                 >
                   Remove
                 </button>
@@ -413,7 +413,7 @@ export function ThoughtComposer({
                 value={linkUrl}
                 onChange={(e) => setLinkUrl(e.target.value)}
                 placeholder="https://arxiv.org/abs/..."
-                className="w-full px-3 py-2 text-xs bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                className="w-full px-3 py-2 text-xs bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
@@ -421,14 +421,14 @@ export function ThoughtComposer({
                   value={linkTitle}
                   onChange={(e) => setLinkTitle(e.target.value)}
                   placeholder="Paper or article title"
-                  className="px-3 py-1.5 text-xs bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                  className="px-3 py-1.5 text-xs bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                 />
                 <input
                   type="text"
                   value={linkSummary}
                   onChange={(e) => setLinkSummary(e.target.value)}
                   placeholder="One-line takeaway (optional)"
-                  className="px-3 py-1.5 text-xs bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                  className="px-3 py-1.5 text-xs bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                 />
               </div>
             </div>
@@ -436,14 +436,14 @@ export function ThoughtComposer({
 
           {/* Quoted Thought Preview */}
           {quotedThought && (
-            <div className="p-3.5 bg-[#FAFAF8] border border-[#E6E6E2] rounded-xl space-y-1.5">
-              <div className="flex items-center gap-2 text-xs text-[#575753]">
+            <div className="p-3.5 bg-[#FAFAF8] border border-[#E6E4DB] rounded-xl space-y-1.5">
+              <div className="flex items-center gap-2 text-xs text-[#5C5F66]">
                 <Avatar
                   src={quotedThought.author.avatarUrl}
                   name={quotedThought.author.displayName}
                   size="sm"
                 />
-                <span className="font-medium text-[#141413]">{quotedThought.author.displayName}</span>
+                <span className="font-medium text-[#202124]">{quotedThought.author.displayName}</span>
                 <span>@{quotedThought.author.username}</span>
               </div>
               <p className="text-xs text-[#3E3E3A] line-clamp-3 leading-relaxed">
@@ -459,7 +459,7 @@ export function ThoughtComposer({
                 value={categorySlug}
                 onChange={(e) => setCategorySlug(e.target.value)}
                 aria-label="Subject category"
-                className="px-3 py-1.5 text-xs bg-[#F6F6F4] border border-transparent focus:border-[#1B4D3E] focus:bg-white rounded-lg focus:outline-none"
+                className="px-3 py-1.5 text-xs bg-[#F2F1EB] border border-transparent focus:border-[#7057F5] focus:bg-white rounded-lg focus:outline-none"
               >
                 {categories.map((cat) => (
                   <option key={cat.slug} value={cat.slug}>
@@ -473,7 +473,7 @@ export function ThoughtComposer({
                 onChange={(e) => setTopicsInput(e.target.value)}
                 placeholder="Topics (e.g. optics, daylighting, systems)"
                 aria-label="Topic tags"
-                className="px-3 py-1.5 text-xs bg-[#F6F6F4] border border-transparent focus:border-[#1B4D3E] focus:bg-white rounded-lg focus:outline-none"
+                className="px-3 py-1.5 text-xs bg-[#F2F1EB] border border-transparent focus:border-[#7057F5] focus:bg-white rounded-lg focus:outline-none"
               />
             </div>
           )}
@@ -485,7 +485,7 @@ export function ThoughtComposer({
           )}
 
           {/* Toolbar & Publish Action */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E6E6E2]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E6E4DB]">
             <div className="flex items-center gap-1">
               <input
                 ref={fileRef}
@@ -500,7 +500,7 @@ export function ThoughtComposer({
                 disabled={uploadingImage || images.length >= 4}
                 onClick={() => fileRef.current?.click()}
                 title="Add images (up to 4)"
-                className="p-2 text-[#575753] hover:text-[#1B4D3E] hover:bg-[#F6F6F4] rounded-lg transition-colors disabled:opacity-40"
+                className="p-2 text-[#5C5F66] hover:text-[#7057F5] hover:bg-[#F2F1EB] rounded-lg transition-colors disabled:opacity-40"
               >
                 <ImagePlus className="h-4 w-4" />
               </button>
@@ -510,8 +510,8 @@ export function ThoughtComposer({
                 title="Add math expression"
                 className={`p-2 rounded-lg transition-colors ${
                   showMath
-                    ? 'bg-[#EEF5F2] text-[#1B4D3E]'
-                    : 'text-[#575753] hover:text-[#1B4D3E] hover:bg-[#F6F6F4]'
+                    ? 'bg-[#EEF5F2] text-[#7057F5]'
+                    : 'text-[#5C5F66] hover:text-[#7057F5] hover:bg-[#F2F1EB]'
                 }`}
               >
                 <Sigma className="h-4 w-4" />
@@ -522,8 +522,8 @@ export function ThoughtComposer({
                 title="Add code snippet"
                 className={`p-2 rounded-lg transition-colors ${
                   showCode
-                    ? 'bg-[#EEF5F2] text-[#1B4D3E]'
-                    : 'text-[#575753] hover:text-[#1B4D3E] hover:bg-[#F6F6F4]'
+                    ? 'bg-[#EEF5F2] text-[#7057F5]'
+                    : 'text-[#5C5F66] hover:text-[#7057F5] hover:bg-[#F2F1EB]'
                 }`}
               >
                 <Code2 className="h-4 w-4" />
@@ -534,8 +534,8 @@ export function ThoughtComposer({
                 title="Create poll"
                 className={`p-2 rounded-lg transition-colors ${
                   showPoll
-                    ? 'bg-[#EEF5F2] text-[#1B4D3E]'
-                    : 'text-[#575753] hover:text-[#1B4D3E] hover:bg-[#F6F6F4]'
+                    ? 'bg-[#EEF5F2] text-[#7057F5]'
+                    : 'text-[#5C5F66] hover:text-[#7057F5] hover:bg-[#F2F1EB]'
                 }`}
               >
                 <BarChart3 className="h-4 w-4" />
@@ -546,8 +546,8 @@ export function ThoughtComposer({
                 title="Attach educational link"
                 className={`p-2 rounded-lg transition-colors ${
                   showLink
-                    ? 'bg-[#EEF5F2] text-[#1B4D3E]'
-                    : 'text-[#575753] hover:text-[#1B4D3E] hover:bg-[#F6F6F4]'
+                    ? 'bg-[#EEF5F2] text-[#7057F5]'
+                    : 'text-[#5C5F66] hover:text-[#7057F5] hover:bg-[#F2F1EB]'
                 }`}
               >
                 <Link2 className="h-4 w-4" />
@@ -566,7 +566,7 @@ export function ThoughtComposer({
                 <button
                   type="button"
                   onClick={onCancel}
-                  className="px-3 py-1.5 text-xs font-medium text-[#575753] hover:text-[#141413]"
+                  className="px-3 py-1.5 text-xs font-medium text-[#5C5F66] hover:text-[#202124]"
                 >
                   Cancel
                 </button>
@@ -574,7 +574,7 @@ export function ThoughtComposer({
               <button
                 type="submit"
                 disabled={submitting || uploadingImage || body.trim().length < 2}
-                className="px-4 py-2 text-xs font-medium text-white bg-[#1B4D3E] hover:bg-[#143B2F] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+                className="px-4 py-2 text-xs font-medium text-white bg-[#7057F5] hover:bg-[#5A40E6] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
               >
                 {uploadingImage ? 'Uploading...' : submitting ? 'Posting...' : submitLabel}
               </button>

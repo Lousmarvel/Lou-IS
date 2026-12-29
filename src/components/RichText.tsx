@@ -14,7 +14,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     const token = match[0];
     if (token.startsWith('**') && token.endsWith('**')) {
       nodes.push(
-        <strong key={`${keyPrefix}-b-${idx}`} className="font-semibold text-[#141413]">
+        <strong key={`${keyPrefix}-b-${idx}`} className="font-semibold text-[#202124]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -28,7 +28,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       nodes.push(
         <code
           key={`${keyPrefix}-c-${idx}`}
-          className="px-1.5 py-0.5 text-[0.9em] bg-[#F2F1ED] text-[#141413] rounded font-mono"
+          className="px-1.5 py-0.5 text-[0.9em] bg-[#F2F1ED] text-[#202124] rounded font-mono"
         >
           {token.slice(1, -1)}
         </code>
@@ -87,7 +87,7 @@ export function RichText({ content, className = '' }: RichTextProps) {
     // Heading
     if (line.startsWith('## ')) {
       blocks.push(
-        <h3 key={`h2-${i}`} className="mt-4 mb-1.5 font-display text-lg font-semibold text-[#141413]">
+        <h3 key={`h2-${i}`} className="mt-4 mb-1.5 font-display text-lg font-semibold text-[#202124]">
           {renderInline(line.slice(3), `h2-${i}`)}
         </h3>
       );
@@ -96,7 +96,7 @@ export function RichText({ content, className = '' }: RichTextProps) {
     }
     if (line.startsWith('# ')) {
       blocks.push(
-        <h2 key={`h1-${i}`} className="mt-4 mb-2 font-display text-xl font-semibold text-[#141413]">
+        <h2 key={`h1-${i}`} className="mt-4 mb-2 font-display text-xl font-semibold text-[#202124]">
           {renderInline(line.slice(2), `h1-${i}`)}
         </h2>
       );
@@ -114,7 +114,7 @@ export function RichText({ content, className = '' }: RichTextProps) {
       blocks.push(
         <blockquote
           key={`q-${i}`}
-          className="my-3 px-4 py-2.5 bg-[#F6F6F4] border border-[#E6E6E2] rounded-xl text-sm text-[#3E3E3A] italic"
+          className="my-3 px-4 py-2.5 bg-[#F2F1EB] border border-[#E6E4DB] rounded-xl text-sm text-[#3E3E3A] italic"
         >
           {renderInline(quoteLines.join(' '), `q-${i}`)}
         </blockquote>

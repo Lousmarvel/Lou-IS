@@ -1,6 +1,6 @@
 {
-  "name": "VISTARA",
-  "description": "A minimalist visual discovery and image-sharing platform for creators to upload photography, curate collections, and explore global inspiration.",
-  "requestFramePermissions": [],
+  "name": "MINDRA",
+  "description": "Where curious minds connect. A visual discovery and intellectual social network for photographs, diagrams, thoughts, questions, and collaborative brainstorming.",
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

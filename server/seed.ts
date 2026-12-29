@@ -7,11 +7,14 @@ export interface StoredUser {
   displayName: string;
   bio: string;
   avatarUrl: string | null;
+  coverUrl?: string | null;
   passwordHash: string;
   role: 'user' | 'admin';
   suspended: boolean;
   reputation?: number;
   academicInterests?: string[];
+  isDemo?: boolean;
+  themePreference?: 'light' | 'dark';
   createdAt: string;
 }
 
@@ -56,6 +59,7 @@ export interface StoredPin {
   tags: string[];
   visibility: 'public' | 'private';
   uploaderId: string;
+  isDemo?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -151,6 +155,7 @@ export interface StoredQuestion {
   communityId?: string | null;
   acceptedAnswerId?: string | null;
   viewsCount: number;
+  isDemo?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -186,6 +191,29 @@ export interface StoredVote {
 
 export type BrainstormApproach = 'proposal' | 'evidence' | 'critique' | 'synthesis';
 
+export interface StoredPollOptionSimple {
+  id: string;
+  text: string;
+  voterIds: string[];
+}
+
+export interface StoredPollItem {
+  id: string;
+  question: string;
+  options: StoredPollOptionSimple[];
+  authorId: string;
+  createdAt: string;
+}
+
+export interface StoredAnnouncement {
+  id: string;
+  authorId: string;
+  title: string;
+  body: string;
+  pinned?: boolean;
+  createdAt: string;
+}
+
 export interface StoredBrainstormSession {
   id: string;
   title: string;
@@ -195,6 +223,11 @@ export interface StoredBrainstormSession {
   communityId?: string | null;
   authorId: string;
   status: 'open' | 'synthesized';
+  invitedUserIds?: string[];
+  attachments?: StoredAttachment[];
+  pinnedIdeaIds?: string[];
+  polls?: StoredPollItem[];
+  isDemo?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -206,6 +239,7 @@ export interface StoredBrainstormIdea {
   approach: BrainstormApproach;
   title: string;
   body: string;
+  attachments?: StoredAttachment[];
   createdAt: string;
 }
 
@@ -226,6 +260,8 @@ export interface StoredCommunity {
   categorySlug: string;
   creatorId: string;
   guidelines: string;
+  announcements?: StoredAnnouncement[];
+  polls?: StoredPollItem[];
   createdAt: string;
 }
 
@@ -290,6 +326,7 @@ export interface StoredThought {
   parentThoughtId?: string | null;
   rootThoughtId?: string | null;
   viewsCount: number;
+  isDemo?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -325,8 +362,56 @@ export interface StoredTopicFollow {
   createdAt: string;
 }
 
+export type GameType = 'whot' | 'chess' | 'ludo' | 'checkers' | 'scrabble';
+
+export interface StoredGameInvite {
+  roomId: string;
+  gameType: GameType;
+  code: string;
+  title: string;
+}
+
+export interface StoredDirectMessage {
+  id: string;
+  senderId: string;
+  recipientId: string;
+  groupId?: string | null;
+  body: string;
+  replyToId?: string | null;
+  attachments?: StoredAttachment[];
+  audioUrl?: string | null;
+  audioDurationSec?: number | null;
+  reactions?: Record<string, string[]>;
+  gameInvite?: StoredGameInvite | null;
+  read: boolean;
+  createdAt: string;
+}
+
+export interface StoredGroupChat {
+  id: string;
+  name: string;
+  description: string;
+  creatorId: string;
+  memberIds: string[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface StoredGameRecord {
+  id: string;
+  roomId: string;
+  gameType: GameType;
+  mode: 'ai' | 'multiplayer';
+  playerIds: string[];
+  winnerId: string | null; // null = draw
+  movesCount: number;
+  summary: string;
+  finishedAt: string;
+}
+
 export interface DatabaseState {
   adminPasscodeHash: string | null;
+  networkSeedVersion?: number;
   users: StoredUser[];
   sessions: StoredSession[];
   passwordResets: StoredPasswordReset[];
@@ -354,6 +439,9 @@ export interface DatabaseState {
   thoughtBookmarks?: StoredThoughtBookmark[];
   pollVotes?: StoredPollVote[];
   topicFollows?: StoredTopicFollow[];
+  messages?: StoredDirectMessage[];
+  groupChats?: StoredGroupChat[];
+  gameRecords?: StoredGameRecord[];
 }
 
 export function createThoughtsSeedData() {

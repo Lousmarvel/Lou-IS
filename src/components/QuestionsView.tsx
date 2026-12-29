@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Bookmark,
+  BrainCircuit,
   ChevronDown,
   ChevronUp,
   CheckCircle2,
@@ -17,6 +18,7 @@ import type {
   Attachment,
   Category,
   Community,
+  MindraAiContext,
   PublicUser,
   Question,
   SaveTarget,
@@ -35,6 +37,7 @@ interface QuestionsViewProps {
   onOpenProfile: (username: string) => void;
   onOpenCommunity: (slug: string) => void;
   onOpenSave: (target: SaveTarget) => void;
+  onAskAi?: (ctx: MindraAiContext) => void;
   onRequireAuth: () => void;
   onToast: (msg: string) => void;
 }
@@ -45,18 +48,18 @@ function AttachmentList({ attachments }: { attachments: Attachment[] }) {
     <div className="mt-4 space-y-3">
       {attachments.map((att) =>
         att.kind === 'image' ? (
-          <div key={att.id} className="rounded-xl overflow-hidden bg-[#F6F6F4] border border-[#E6E6E2] max-w-xl">
-            <SafeImage src={att.url} alt={att.name} className="w-full max-h-[420px] object-contain bg-[#F6F6F4]" />
-            <p className="px-3.5 py-2 text-xs text-[#575753] border-t border-[#E6E6E2]">{att.name}</p>
+          <div key={att.id} className="rounded-xl overflow-hidden bg-[#F2F1EB] border border-[#E6E4DB] max-w-xl">
+            <SafeImage src={att.url} alt={att.name} className="w-full max-h-[420px] object-contain bg-[#F2F1EB]" />
+            <p className="px-3.5 py-2 text-xs text-[#5C5F66] border-t border-[#E6E4DB]">{att.name}</p>
           </div>
         ) : (
           <a
             key={att.id}
             href={att.url}
             download={att.name}
-            className="inline-flex items-center gap-2.5 px-3.5 py-2.5 bg-[#F6F6F4] hover:bg-[#ECECE7] border border-[#E6E6E2] rounded-xl text-xs font-medium text-[#141413] transition-colors mr-2"
+            className="inline-flex items-center gap-2.5 px-3.5 py-2.5 bg-[#F2F1EB] hover:bg-[#ECECE7] border border-[#E6E4DB] rounded-xl text-xs font-medium text-[#202124] transition-colors mr-2"
           >
-            <FileText className="h-4 w-4 text-[#1B4D3E]" />
+            <FileText className="h-4 w-4 text-[#7057F5]" />
             <span>{att.name}</span>
             <span className="text-[#7A7A74] tabular-nums">{formatBytes(att.sizeBytes)}</span>
           </a>
@@ -74,6 +77,7 @@ export function QuestionsView({
   onOpenProfile,
   onOpenCommunity,
   onOpenSave,
+  onAskAi,
   onRequireAuth,
   onToast,
 }: QuestionsViewProps) {
@@ -316,20 +320,20 @@ export function QuestionsView({
         <button
           type="button"
           onClick={() => onSelectQuestion(null)}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#575753] hover:text-[#141413]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5C5F66] hover:text-[#202124]"
         >
           <ArrowLeft className="h-4 w-4" />
           All Questions
         </button>
 
         {loadingDetail || !detailQ ? (
-          <p className="text-sm text-[#575753] py-12">
+          <p className="text-sm text-[#5C5F66] py-12">
             {loadingDetail ? 'Loading discussion...' : 'Question unavailable.'}
           </p>
         ) : (
           <>
             {/* Question header & body */}
-            <article className="pb-8 border-b border-[#E6E6E2]">
+            <article className="pb-8 border-b border-[#E6E4DB]">
               <div className="flex items-start gap-5">
                 {/* Vertical vote rail */}
                 <div className="flex flex-col items-center gap-1 shrink-0 pt-1">
@@ -339,13 +343,13 @@ export function QuestionsView({
                     onClick={() => handleVote('question', detailQ.id, 1)}
                     className={`p-1.5 rounded-lg transition-colors ${
                       detailQ.userVote === 1
-                        ? 'bg-[#EEF5F2] text-[#1B4D3E]'
-                        : 'text-[#575753] hover:bg-[#F6F6F4]'
+                        ? 'bg-[#EEF5F2] text-[#7057F5]'
+                        : 'text-[#5C5F66] hover:bg-[#F2F1EB]'
                     }`}
                   >
                     <ChevronUp className="h-5 w-5" />
                   </button>
-                  <span className="text-base font-semibold text-[#141413] tabular-nums">
+                  <span className="text-base font-semibold text-[#202124] tabular-nums">
                     {detailQ.voteScore}
                   </span>
                   <button
@@ -355,7 +359,7 @@ export function QuestionsView({
                     className={`p-1.5 rounded-lg transition-colors ${
                       detailQ.userVote === -1
                         ? 'bg-[#FBF2F2] text-[#8F1D1D]'
-                        : 'text-[#575753] hover:bg-[#F6F6F4]'
+                        : 'text-[#5C5F66] hover:bg-[#F2F1EB]'
                     }`}
                   >
                     <ChevronDown className="h-5 w-5" />
@@ -363,7 +367,7 @@ export function QuestionsView({
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#575753] mb-2">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5C5F66] mb-2">
                     <span>{detailQ.categoryName}</span>
                     {detailQ.communityName && detailQ.communitySlug && (
                       <>
@@ -371,7 +375,7 @@ export function QuestionsView({
                         <button
                           type="button"
                           onClick={() => onOpenCommunity(detailQ.communitySlug!)}
-                          className="text-[#1B4D3E] hover:underline"
+                          className="text-[#7057F5] hover:underline"
                         >
                           {detailQ.communityName}
                         </button>
@@ -383,7 +387,7 @@ export function QuestionsView({
                     <span>{formatRelativeTime(detailQ.createdAt)}</span>
                   </div>
 
-                  <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#141413] leading-tight">
+                  <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#202124] leading-tight">
                     {detailQ.title}
                   </h1>
 
@@ -408,16 +412,32 @@ export function QuestionsView({
                     >
                       <Avatar src={detailQ.author.avatarUrl} name={detailQ.author.displayName} size="sm" />
                       <div>
-                        <p className="text-xs font-medium text-[#141413] group-hover:text-[#1B4D3E]">
+                        <p className="text-xs font-medium text-[#202124] group-hover:text-[#7057F5]">
                           {detailQ.author.displayName}
                         </p>
-                        <p className="text-[11px] text-[#575753] tabular-nums">
+                        <p className="text-[11px] text-[#5C5F66] tabular-nums">
                           {detailQ.author.reputation ?? 0} reputation
                         </p>
                       </div>
                     </button>
 
                     <div className="flex items-center gap-2">
+                      {onAskAi && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onAskAi({
+                              title: detailQ.title,
+                              content: detailQ.body,
+                              defaultMode: 'explain',
+                            })
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#7057F5]/30 text-[#7057F5] rounded-lg hover:bg-[#7057F5]/10 transition-colors"
+                        >
+                          <BrainCircuit className="h-3.5 w-3.5" />
+                          Ask Mindra AI
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => {
@@ -432,7 +452,7 @@ export function QuestionsView({
                             thumbnailUrl: detailQ.attachments.find((a) => a.kind === 'image')?.url ?? null,
                           });
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#E6E6E2] rounded-lg hover:bg-[#F6F6F4]"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#E6E4DB] rounded-lg hover:bg-[#F2F1EB]"
                       >
                         <Bookmark
                           className="h-3.5 w-3.5"
@@ -448,7 +468,7 @@ export function QuestionsView({
                             : onRequireAuth()
                         }
                         aria-label="Report question"
-                        className="p-1.5 text-[#575753] hover:text-[#8F1D1D] rounded-lg hover:bg-[#F6F6F4]"
+                        className="p-1.5 text-[#5C5F66] hover:text-[#8F1D1D] rounded-lg hover:bg-[#F2F1EB]"
                       >
                         <Flag className="h-4 w-4" />
                       </button>
@@ -466,7 +486,7 @@ export function QuestionsView({
                   </div>
 
                   {/* Follow-up comments on question */}
-                  <div className="mt-5 pl-3 border-l border-[#E6E6E2] space-y-2.5">
+                  <div className="mt-5 pl-3 border-l border-[#E6E4DB] space-y-2.5">
                     {qComments.map((c) => (
                       <div key={c.id} className="text-xs text-[#3E3E3A] leading-relaxed">
                         <span>{c.body}</span>{' '}
@@ -475,7 +495,7 @@ export function QuestionsView({
                           <button
                             type="button"
                             onClick={() => onOpenProfile(c.author.username)}
-                            className="font-medium text-[#141413] hover:text-[#1B4D3E]"
+                            className="font-medium text-[#202124] hover:text-[#7057F5]"
                           >
                             {c.author.displayName}
                           </button>{' '}
@@ -495,12 +515,12 @@ export function QuestionsView({
                             }))
                           }
                           placeholder="Add a clarification or follow-up comment..."
-                          className="flex-1 px-3 py-1.5 text-xs border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                          className="flex-1 px-3 py-1.5 text-xs border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                         />
                         <button
                           type="button"
                           onClick={() => void handleAddComment('question', detailQ.id)}
-                          className="px-3 py-1.5 text-xs font-medium text-white bg-[#1B4D3E] rounded-lg"
+                          className="px-3 py-1.5 text-xs font-medium text-white bg-[#7057F5] rounded-lg"
                         >
                           Post
                         </button>
@@ -511,7 +531,7 @@ export function QuestionsView({
                         onClick={() =>
                           user ? setOpenCommentKey(`question:${detailQ.id}`) : onRequireAuth()
                         }
-                        className="text-xs text-[#575753] hover:text-[#1B4D3E]"
+                        className="text-xs text-[#5C5F66] hover:text-[#7057F5]"
                       >
                         Add comment
                       </button>
@@ -525,9 +545,9 @@ export function QuestionsView({
             {reportingTarget && (
               <form
                 onSubmit={handleSubmitReport}
-                className="p-4 bg-[#F6F6F4] border border-[#E6E6E2] rounded-xl space-y-2.5"
+                className="p-4 bg-[#F2F1EB] border border-[#E6E4DB] rounded-xl space-y-2.5"
               >
-                <p className="text-xs font-medium text-[#141413]">
+                <p className="text-xs font-medium text-[#202124]">
                   Report this {reportingTarget.type}
                 </p>
                 <textarea
@@ -536,13 +556,13 @@ export function QuestionsView({
                   value={reportReason}
                   onChange={(e) => setReportReason(e.target.value)}
                   placeholder="Describe why this content should be reviewed..."
-                  className="w-full px-3 py-2 text-xs bg-white border border-[#E6E6E2] rounded-lg"
+                  className="w-full px-3 py-2 text-xs bg-white border border-[#E6E4DB] rounded-lg"
                 />
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setReportingTarget(null)}
-                    className="px-3 py-1.5 text-xs text-[#575753]"
+                    className="px-3 py-1.5 text-xs text-[#5C5F66]"
                   >
                     Cancel
                   </button>
@@ -559,17 +579,17 @@ export function QuestionsView({
             {/* Answers Header + Sort */}
             <section className="space-y-6">
               <div className="flex items-center justify-between gap-4 flex-wrap">
-                <h2 className="font-display text-2xl font-semibold text-[#141413] tabular-nums">
+                <h2 className="font-display text-2xl font-semibold text-[#202124] tabular-nums">
                   {answers.length} {answers.length === 1 ? 'Answer' : 'Answers'}
                 </h2>
-                <div className="flex items-center gap-1 p-1 bg-[#F6F6F4] rounded-lg text-xs">
+                <div className="flex items-center gap-1 p-1 bg-[#F2F1EB] rounded-lg text-xs">
                   {(['relevance', 'votes', 'date'] as const).map((mode) => (
                     <button
                       key={mode}
                       type="button"
                       onClick={() => setAnswerSort(mode)}
                       className={`px-3 py-1.5 rounded-md font-medium capitalize transition-colors ${
-                        answerSort === mode ? 'bg-white text-[#141413] shadow-xs' : 'text-[#575753]'
+                        answerSort === mode ? 'bg-white text-[#202124] shadow-xs' : 'text-[#5C5F66]'
                       }`}
                     >
                       {mode === 'votes' ? 'Popular' : mode}
@@ -578,7 +598,7 @@ export function QuestionsView({
                 </div>
               </div>
 
-              <div className="divide-y divide-[#E6E6E2]">
+              <div className="divide-y divide-[#E6E4DB]">
                 {answers.map((ans) => (
                   <article
                     key={ans.id}
@@ -591,13 +611,13 @@ export function QuestionsView({
                         onClick={() => handleVote('answer', ans.id, 1)}
                         className={`p-1.5 rounded-lg transition-colors ${
                           ans.userVote === 1
-                            ? 'bg-[#EEF5F2] text-[#1B4D3E]'
-                            : 'text-[#575753] hover:bg-[#F6F6F4]'
+                            ? 'bg-[#EEF5F2] text-[#7057F5]'
+                            : 'text-[#5C5F66] hover:bg-[#F2F1EB]'
                         }`}
                       >
                         <ChevronUp className="h-5 w-5" />
                       </button>
-                      <span className="text-sm font-semibold text-[#141413] tabular-nums">
+                      <span className="text-sm font-semibold text-[#202124] tabular-nums">
                         {ans.voteScore}
                       </span>
                       <button
@@ -607,7 +627,7 @@ export function QuestionsView({
                         className={`p-1.5 rounded-lg transition-colors ${
                           ans.userVote === -1
                             ? 'bg-[#FBF2F2] text-[#8F1D1D]'
-                            : 'text-[#575753] hover:bg-[#F6F6F4]'
+                            : 'text-[#5C5F66] hover:bg-[#F2F1EB]'
                         }`}
                       >
                         <ChevronDown className="h-5 w-5" />
@@ -616,14 +636,14 @@ export function QuestionsView({
                       {ans.isAccepted && (
                         <CheckCircle2
                           aria-label="Accepted answer"
-                          className="h-5 w-5 text-[#1B4D3E] mt-1"
+                          className="h-5 w-5 text-[#7057F5] mt-1"
                         />
                       )}
                     </div>
 
                     <div className="flex-1 min-w-0">
                       {ans.isAccepted && (
-                        <p className="text-xs font-medium text-[#1B4D3E] mb-2">Accepted Answer</p>
+                        <p className="text-xs font-medium text-[#7057F5] mb-2">Accepted Answer</p>
                       )}
                       <RichText content={ans.body} />
                       <AttachmentList attachments={ans.attachments} />
@@ -635,7 +655,7 @@ export function QuestionsView({
                           className="flex items-center gap-2 text-left group"
                         >
                           <Avatar src={ans.author.avatarUrl} name={ans.author.displayName} size="sm" />
-                          <span className="text-xs font-medium text-[#141413] group-hover:text-[#1B4D3E]">
+                          <span className="text-xs font-medium text-[#202124] group-hover:text-[#7057F5]">
                             {ans.author.displayName}
                           </span>
                           <span className="text-xs text-[#7A7A74] tabular-nums">
@@ -650,8 +670,8 @@ export function QuestionsView({
                               onClick={() => handleAccept(ans.id)}
                               className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                                 ans.isAccepted
-                                  ? 'bg-[#1B4D3E] text-white border-[#1B4D3E]'
-                                  : 'bg-white text-[#141413] border-[#E6E6E2] hover:bg-[#EEF5F2]'
+                                  ? 'bg-[#7057F5] text-white border-[#7057F5]'
+                                  : 'bg-white text-[#202124] border-[#E6E4DB] hover:bg-[#EEF5F2]'
                               }`}
                             >
                               {ans.isAccepted ? 'Accepted' : 'Mark Accepted'}
@@ -670,7 +690,7 @@ export function QuestionsView({
                                 title: `Answer to: ${detailQ.title}`,
                               });
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#575753] hover:text-[#141413] border border-[#E6E6E2] rounded-lg bg-white"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#5C5F66] hover:text-[#202124] border border-[#E6E4DB] rounded-lg bg-white"
                           >
                             <Bookmark
                               className="h-3.5 w-3.5"
@@ -686,7 +706,7 @@ export function QuestionsView({
                                 : onRequireAuth()
                             }
                             aria-label="Report answer"
-                            className="p-1.5 text-[#575753] hover:text-[#8F1D1D]"
+                            className="p-1.5 text-[#5C5F66] hover:text-[#8F1D1D]"
                           >
                             <Flag className="h-3.5 w-3.5" />
                           </button>
@@ -694,7 +714,7 @@ export function QuestionsView({
                       </div>
 
                       {/* Nested comments on answer */}
-                      <div className="mt-4 pl-3 border-l border-[#E6E6E2] space-y-2">
+                      <div className="mt-4 pl-3 border-l border-[#E6E4DB] space-y-2">
                         {ans.comments.map((c) => (
                           <div key={c.id} className="text-xs text-[#3E3E3A] leading-relaxed">
                             <span>{c.body}</span>{' '}
@@ -703,7 +723,7 @@ export function QuestionsView({
                               <button
                                 type="button"
                                 onClick={() => onOpenProfile(c.author.username)}
-                                className="font-medium text-[#141413] hover:text-[#1B4D3E]"
+                                className="font-medium text-[#202124] hover:text-[#7057F5]"
                               >
                                 {c.author.displayName}
                               </button>{' '}
@@ -723,12 +743,12 @@ export function QuestionsView({
                                 }))
                               }
                               placeholder="Write a follow-up comment..."
-                              className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                              className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                             />
                             <button
                               type="button"
                               onClick={() => void handleAddComment('answer', ans.id)}
-                              className="px-3 py-1.5 text-xs font-medium text-white bg-[#1B4D3E] rounded-lg"
+                              className="px-3 py-1.5 text-xs font-medium text-white bg-[#7057F5] rounded-lg"
                             >
                               Post
                             </button>
@@ -739,7 +759,7 @@ export function QuestionsView({
                             onClick={() =>
                               user ? setOpenCommentKey(`answer:${ans.id}`) : onRequireAuth()
                             }
-                            className="text-xs text-[#575753] hover:text-[#1B4D3E]"
+                            className="text-xs text-[#5C5F66] hover:text-[#7057F5]"
                           >
                             Reply / comment
                           </button>
@@ -751,8 +771,8 @@ export function QuestionsView({
               </div>
 
               {/* Write an answer */}
-              <form onSubmit={handlePostAnswer} className="pt-6 border-t border-[#E6E6E2] space-y-4">
-                <h3 className="font-display text-xl font-semibold text-[#141413]">Your Answer</h3>
+              <form onSubmit={handlePostAnswer} className="pt-6 border-t border-[#E6E4DB] space-y-4">
+                <h3 className="font-display text-xl font-semibold text-[#202124]">Your Answer</h3>
                 <RichTextEditor
                   value={answerBody}
                   onChange={setAnswerBody}
@@ -767,7 +787,7 @@ export function QuestionsView({
                   <button
                     type="submit"
                     disabled={postingAnswer || answerBody.trim().length < 5}
-                    className="px-6 py-2.5 text-sm font-medium text-white bg-[#1B4D3E] hover:bg-[#143B2F] disabled:opacity-50 rounded-lg"
+                    className="px-6 py-2.5 text-sm font-medium text-white bg-[#7057F5] hover:bg-[#5A40E6] disabled:opacity-50 rounded-lg"
                   >
                     {postingAnswer ? 'Posting...' : 'Post Answer'}
                   </button>
@@ -783,12 +803,12 @@ export function QuestionsView({
   /* ---------- Questions List View ---------- */
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E6E6E2]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E6E4DB]">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#141413]">
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#202124]">
             Questions
           </h1>
-          <p className="mt-1.5 text-sm text-[#575753]">
+          <p className="mt-1.5 text-sm text-[#5C5F66]">
             Structured academic Q&amp;A with rich formatting, image or PDF attachments, voting, and accepted solutions.
           </p>
         </div>
@@ -802,7 +822,7 @@ export function QuestionsView({
             }
             setAsking((prev) => !prev);
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-white bg-[#1B4D3E] hover:bg-[#143B2F] rounded-lg whitespace-nowrap shrink-0 self-start"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-white bg-[#7057F5] hover:bg-[#5A40E6] rounded-lg whitespace-nowrap shrink-0 self-start"
         >
           <Plus className="h-4 w-4" />
           Ask Question
@@ -813,11 +833,11 @@ export function QuestionsView({
       {asking && (
         <form
           onSubmit={handleAskSubmit}
-          className="p-6 bg-[#FAFAF8] border border-[#E6E6E2] rounded-2xl space-y-4 animate-fade-in"
+          className="p-6 bg-[#FAFAF8] border border-[#E6E4DB] rounded-2xl space-y-4 animate-fade-in"
         >
-          <h2 className="font-display text-xl font-semibold text-[#141413]">Ask the Community</h2>
+          <h2 className="font-display text-xl font-semibold text-[#202124]">Ask the Community</h2>
           <div>
-            <label className="block text-xs font-medium text-[#141413] mb-1">Question title</label>
+            <label className="block text-xs font-medium text-[#202124] mb-1">Question title</label>
             <input
               type="text"
               required
@@ -825,7 +845,7 @@ export function QuestionsView({
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Be specific and concise (e.g. How does thermal mass reduce glare?)"
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E6E2] rounded-xl focus:outline-none focus:border-[#1B4D3E]"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E4DB] rounded-xl focus:outline-none focus:border-[#7057F5]"
             />
           </div>
           <RichTextEditor
@@ -842,7 +862,7 @@ export function QuestionsView({
             <select
               value={newCat}
               onChange={(e) => setNewCat(e.target.value)}
-              className="px-3 py-2 text-sm bg-white border border-[#E6E6E2] rounded-lg"
+              className="px-3 py-2 text-sm bg-white border border-[#E6E4DB] rounded-lg"
             >
               {categories.map((c) => (
                 <option key={c.slug} value={c.slug}>
@@ -853,7 +873,7 @@ export function QuestionsView({
             <select
               value={newComId}
               onChange={(e) => setNewComId(e.target.value)}
-              className="px-3 py-2 text-sm bg-white border border-[#E6E6E2] rounded-lg"
+              className="px-3 py-2 text-sm bg-white border border-[#E6E4DB] rounded-lg"
             >
               <option value="">No specific community</option>
               {communities.map((com) => (
@@ -867,21 +887,21 @@ export function QuestionsView({
               value={newTags}
               onChange={(e) => setNewTags(e.target.value)}
               placeholder="Tags (comma-separated)"
-              className="px-3 py-2 text-sm bg-white border border-[#E6E6E2] rounded-lg"
+              className="px-3 py-2 text-sm bg-white border border-[#E6E4DB] rounded-lg"
             />
           </div>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setAsking(false)}
-              className="px-4 py-2 text-sm text-[#575753]"
+              className="px-4 py-2 text-sm text-[#5C5F66]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submittingQ}
-              className="px-5 py-2 text-sm font-medium text-white bg-[#1B4D3E] hover:bg-[#143B2F] disabled:opacity-60 rounded-lg"
+              className="px-5 py-2 text-sm font-medium text-white bg-[#7057F5] hover:bg-[#5A40E6] disabled:opacity-60 rounded-lg"
             >
               {submittingQ ? 'Publishing...' : 'Publish Question'}
             </button>
@@ -898,13 +918,13 @@ export function QuestionsView({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search questions or tags..."
-            className="w-full pl-10 pr-4 py-2 text-sm bg-[#F6F6F4] border border-transparent focus:border-[#1B4D3E] focus:bg-white rounded-xl focus:outline-none"
+            className="w-full pl-10 pr-4 py-2 text-sm bg-[#F2F1EB] border border-transparent focus:border-[#7057F5] focus:bg-white rounded-xl focus:outline-none"
           />
         </div>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="px-3 py-2 text-sm bg-[#F6F6F4] border border-[#E6E6E2] rounded-xl"
+          className="px-3 py-2 text-sm bg-[#F2F1EB] border border-[#E6E4DB] rounded-xl"
         >
           <option value="all">All Subjects</option>
           {categories.map((c) => (
@@ -913,14 +933,14 @@ export function QuestionsView({
             </option>
           ))}
         </select>
-        <div className="flex items-center gap-1 p-1 bg-[#F6F6F4] rounded-xl shrink-0">
+        <div className="flex items-center gap-1 p-1 bg-[#F2F1EB] rounded-xl shrink-0">
           {(['recent', 'popular', 'unanswered'] as const).map((mode) => (
             <button
               key={mode}
               type="button"
               onClick={() => setSort(mode)}
               className={`flex-1 md:flex-none px-3 py-1.5 text-xs font-medium rounded-lg capitalize transition-colors ${
-                sort === mode ? 'bg-white text-[#141413] shadow-xs' : 'text-[#575753]'
+                sort === mode ? 'bg-white text-[#202124] shadow-xs' : 'text-[#5C5F66]'
               }`}
             >
               {mode}
@@ -931,18 +951,18 @@ export function QuestionsView({
 
       {/* Question list */}
       {loading ? (
-        <p className="text-sm text-[#575753] py-12 text-center">Loading questions...</p>
+        <p className="text-sm text-[#5C5F66] py-12 text-center">Loading questions...</p>
       ) : questions.length === 0 ? (
-        <p className="text-sm text-[#575753] py-16 text-center">
+        <p className="text-sm text-[#5C5F66] py-16 text-center">
           No questions match your filters yet.
         </p>
       ) : (
-        <div className="divide-y divide-[#E6E6E2] border-t border-[#E6E6E2]">
+        <div className="divide-y divide-[#E6E4DB] border-t border-[#E6E4DB]">
           {questions.map((q) => (
             <article key={q.id} className="py-6 flex gap-5 items-start">
-              <div className="hidden sm:flex flex-col items-end w-20 shrink-0 text-right tabular-nums text-xs text-[#575753] pt-0.5 space-y-1">
-                <span className="font-semibold text-[#141413]">{q.voteScore} votes</span>
-                <span className={q.acceptedAnswerId ? 'text-[#1B4D3E] font-medium' : ''}>
+              <div className="hidden sm:flex flex-col items-end w-20 shrink-0 text-right tabular-nums text-xs text-[#5C5F66] pt-0.5 space-y-1">
+                <span className="font-semibold text-[#202124]">{q.voteScore} votes</span>
+                <span className={q.acceptedAnswerId ? 'text-[#7057F5] font-medium' : ''}>
                   {q.answersCount} {q.answersCount === 1 ? 'answer' : 'answers'}
                 </span>
                 <span className="text-[#7A7A74]">{q.viewsCount} views</span>
@@ -952,15 +972,15 @@ export function QuestionsView({
                 <button
                   type="button"
                   onClick={() => onSelectQuestion(q.id)}
-                  className="text-left block w-full font-display text-xl font-semibold text-[#141413] hover:text-[#1B4D3E] leading-snug transition-colors"
+                  className="text-left block w-full font-display text-xl font-semibold text-[#202124] hover:text-[#7057F5] leading-snug transition-colors"
                 >
                   {q.title}
                 </button>
-                <p className="mt-1.5 text-sm text-[#575753] line-clamp-2">
+                <p className="mt-1.5 text-sm text-[#5C5F66] line-clamp-2">
                   {q.body.replace(/[#>*`]/g, '')}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#7A7A74]">
-                  <span className="text-[#575753]">{q.categoryName}</span>
+                  <span className="text-[#5C5F66]">{q.categoryName}</span>
                   {q.tags.length > 0 && (
                     <>
                       <span aria-hidden="true">·</span>
@@ -971,7 +991,7 @@ export function QuestionsView({
                   <button
                     type="button"
                     onClick={() => onOpenProfile(q.author.username)}
-                    className="hover:text-[#141413]"
+                    className="hover:text-[#202124]"
                   >
                     {q.author.displayName}
                   </button>
@@ -980,7 +1000,7 @@ export function QuestionsView({
                   {q.acceptedAnswerId && (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="inline-flex items-center gap-1 text-[#1B4D3E] font-medium">
+                      <span className="inline-flex items-center gap-1 text-[#7057F5] font-medium">
                         <CheckCircle2 className="h-3.5 w-3.5" /> Accepted answer
                       </span>
                     </>

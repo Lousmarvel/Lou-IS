@@ -1,4 +1,5 @@
 export type UserRole = 'user' | 'admin';
+export type ThemeMode = 'light' | 'dark';
 
 export interface CompactAuthor {
   id: string;
@@ -6,6 +7,7 @@ export interface CompactAuthor {
   displayName: string;
   avatarUrl: string | null;
   reputation?: number;
+  isDemo?: boolean;
 }
 
 export interface PublicUser {
@@ -14,10 +16,13 @@ export interface PublicUser {
   displayName: string;
   bio: string;
   avatarUrl: string | null;
+  coverUrl?: string | null;
   role: UserRole;
   suspended: boolean;
   reputation?: number;
   academicInterests?: string[];
+  isDemo?: boolean;
+  themePreference?: ThemeMode;
   followersCount: number;
   followingCount: number;
   pinsCount: number;
@@ -67,6 +72,7 @@ export interface Pin {
   savesCount: number;
   isLiked: boolean;
   savedBoardIds: string[];
+  isDemo?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -133,6 +139,7 @@ export interface Question {
   voteScore: number;
   userVote: number;
   savedBoardIds: string[];
+  isDemo?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -157,6 +164,42 @@ export interface Answer {
 
 export type BrainstormApproach = 'proposal' | 'evidence' | 'critique' | 'synthesis';
 
+export interface PollOptionDto {
+  id: string;
+  text: string;
+  votesCount: number;
+  percentage: number;
+}
+
+export interface PollItem {
+  id: string;
+  question: string;
+  authorId: string;
+  author: CompactAuthor;
+  totalVotes: number;
+  userOptionId: string | null;
+  options: PollOptionDto[];
+  createdAt: string;
+}
+
+export interface Announcement {
+  id: string;
+  authorId: string;
+  author: CompactAuthor;
+  title: string;
+  body: string;
+  pinned?: boolean;
+  createdAt: string;
+}
+
+export interface Achievement {
+  id: string;
+  title: string;
+  description: string;
+  earned: boolean;
+  icon: string;
+}
+
 export interface BrainstormSession {
   id: string;
   title: string;
@@ -171,7 +214,14 @@ export interface BrainstormSession {
   status: 'open' | 'synthesized';
   ideasCount: number;
   participantsCount: number;
+  invitedUserIds?: string[];
+  invitedUsers?: CompactAuthor[];
+  attachments?: Attachment[];
+  pinnedIdeaIds?: string[];
+  pinnedCount?: number;
+  pollsCount?: number;
   savedBoardIds: string[];
+  isDemo?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -194,6 +244,8 @@ export interface BrainstormIdea {
   approach: BrainstormApproach;
   title: string;
   body: string;
+  attachments?: Attachment[];
+  isPinned?: boolean;
   voteScore: number;
   userVote: number;
   replies: BrainstormReply[];
@@ -311,6 +363,7 @@ export interface Thought {
   isBookmarked: boolean;
   isFollowingAuthor: boolean;
   savedBoardIds: string[];
+  isDemo?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -430,8 +483,141 @@ export interface SaveTarget {
   thumbnailUrl?: string | null;
 }
 
+export type GameType = 'whot' | 'chess' | 'ludo' | 'checkers' | 'scrabble';
+
+export type MindraAiMode =
+  | 'explain'
+  | 'breakdown'
+  | 'summarize'
+  | 'ideate'
+  | 'challenge'
+  | 'translate'
+  | 'technical'
+  | 'chat';
+
+export interface MindraAiContext {
+  title: string;
+  content: string;
+  defaultMode?: MindraAiMode;
+}
+
+export interface GameInvite {
+  roomId: string;
+  gameType: GameType;
+  code: string;
+  title: string;
+}
+
+export interface GamePlayer {
+  id: string;
+  username: string;
+  displayName: string;
+  avatarUrl: string | null;
+  isAi: boolean;
+  seat: number;
+}
+
+export interface GameRoomSummary {
+  id: string;
+  code: string;
+  gameType: GameType;
+  mode: 'ai' | 'multiplayer';
+  status: 'waiting' | 'active' | 'finished';
+  hostId: string;
+  maxPlayers: number;
+  players: GamePlayer[];
+  turnUserId: string | null;
+  winnerId: string | null;
+  draw: boolean;
+  summary: string;
+  movesCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GameRoomDetail extends GameRoomSummary {
+  state: Record<string, unknown> | null;
+}
+
+export interface GameRecord {
+  id: string;
+  roomId: string;
+  gameType: GameType;
+  mode: 'ai' | 'multiplayer';
+  playerIds: string[];
+  players: CompactAuthor[];
+  winnerId: string | null;
+  winner: CompactAuthor | null;
+  movesCount: number;
+  summary: string;
+  finishedAt: string;
+}
+
+export interface LeaderboardEntry {
+  userId: string;
+  user: CompactAuthor;
+  wins: number;
+  losses: number;
+  draws: number;
+  gamesPlayed: number;
+  points: number;
+  winRate: number;
+  byGame: Record<GameType, number>;
+}
+
+export interface DirectMessage {
+  id: string;
+  senderId: string;
+  recipientId: string;
+  groupId?: string | null;
+  body: string;
+  replyToId?: string | null;
+  replyToPreview?: { id: string; senderName: string; body: string } | null;
+  attachments?: Attachment[];
+  audioUrl?: string | null;
+  audioDurationSec?: number | null;
+  reactions?: Record<string, string[]>;
+  gameInvite?: GameInvite | null;
+  read: boolean;
+  createdAt: string;
+  sender: CompactAuthor;
+  partner?: CompactAuthor | null;
+  groupName?: string | null;
+}
+
+export interface ConversationSummary {
+  partner: CompactAuthor;
+  lastMessage: {
+    id: string;
+    senderId: string;
+    body: string;
+    createdAt: string;
+  };
+  unreadCount: number;
+}
+
+export interface GroupChatSummary {
+  id: string;
+  name: string;
+  description: string;
+  creatorId: string;
+  memberIds: string[];
+  members: CompactAuthor[];
+  isMember: boolean;
+  lastMessage: {
+    id: string;
+    senderId: string;
+    senderName: string;
+    body: string;
+    createdAt: string;
+  } | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export type AppView =
   | { kind: 'home' }
+  | { kind: 'following' }
   | { kind: 'thoughts'; topic?: string }
   | { kind: 'thought'; id: string }
   | { kind: 'explore' }
@@ -441,9 +627,11 @@ export type AppView =
   | { kind: 'brainstorm-session'; id: string }
   | { kind: 'communities' }
   | { kind: 'community'; slug: string }
+  | { kind: 'games'; roomId?: string; gameType?: GameType }
   | { kind: 'collections' }
   | { kind: 'collection'; id: string }
   | { kind: 'upload' }
   | { kind: 'notifications' }
+  | { kind: 'messages'; partnerId?: string; groupId?: string }
   | { kind: 'profile'; username: string }
   | { kind: 'admin' };

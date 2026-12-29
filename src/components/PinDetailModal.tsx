@@ -213,15 +213,15 @@ export function PinDetailModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="max-w-5xl mx-auto bg-white rounded-2xl border border-[#E6E6E2] overflow-hidden shadow-2xl animate-fade-in">
+      <div className="max-w-5xl mx-auto bg-white rounded-2xl border border-[#E6E4DB] overflow-hidden shadow-2xl animate-fade-in">
         {/* Top bar */}
-        <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-[#E6E6E2]">
-          <div className="flex items-center gap-2 text-xs text-[#575753] min-w-0">
+        <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-[#E6E4DB]">
+          <div className="flex items-center gap-2 text-xs text-[#5C5F66] min-w-0">
             <span className="truncate">{pin?.categoryName || 'Gallery'}</span>
             {pin?.visibility === 'private' && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1 text-[#141413]">
+                <span className="inline-flex items-center gap-1 text-[#202124]">
                   <Lock className="h-3 w-3" /> Private
                 </span>
               </>
@@ -230,7 +230,7 @@ export function PinDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 -mr-2 text-[#575753] hover:text-[#141413] rounded-lg hover:bg-[#F6F6F4]"
+            className="p-2 -mr-2 text-[#5C5F66] hover:text-[#202124] rounded-lg hover:bg-[#F2F1EB]"
             aria-label="Close photograph detail"
           >
             <X className="h-5 w-5" />
@@ -238,14 +238,14 @@ export function PinDetailModal({
         </div>
 
         {loading ? (
-          <div className="p-16 text-center text-sm text-[#575753]">Loading photograph...</div>
+          <div className="p-16 text-center text-sm text-[#5C5F66]">Loading photograph...</div>
         ) : error || !pin ? (
           <div className="p-16 text-center text-sm text-[#8F1D1D]">{error || 'Photograph unavailable.'}</div>
         ) : (
           <>
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Media pane */}
-              <div className="lg:col-span-7 bg-[#F6F6F4] flex items-center justify-center p-4 sm:p-6">
+              <div className="lg:col-span-7 bg-[#F2F1EB] flex items-center justify-center p-4 sm:p-6">
                 <SafeImage
                   src={pin.imageUrl}
                   alt={pin.title}
@@ -265,7 +265,7 @@ export function PinDetailModal({
                       className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors tabular-nums ${
                         pin.isLiked
                           ? 'border-[#ECCACA] bg-[#FBF2F2] text-[#8F1D1D]'
-                          : 'border-[#E6E6E2] bg-white text-[#141413] hover:bg-[#F6F6F4]'
+                          : 'border-[#E6E4DB] bg-white text-[#202124] hover:bg-[#F2F1EB]'
                       }`}
                     >
                       <Heart className="h-4 w-4" fill={pin.isLiked ? 'currentColor' : 'none'} />
@@ -275,7 +275,7 @@ export function PinDetailModal({
                       type="button"
                       onClick={handleShare}
                       aria-label="Share photograph"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-[#E6E6E2] text-[#141413] hover:bg-[#F6F6F4] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-[#E6E4DB] text-[#202124] hover:bg-[#F2F1EB] transition-colors"
                     >
                       <Share2 className="h-4 w-4" />
                       Share
@@ -290,7 +290,7 @@ export function PinDetailModal({
                         setReporting((v) => !v);
                       }}
                       aria-label="Report photograph"
-                      className="p-2 text-[#575753] hover:text-[#8F1D1D] rounded-lg hover:bg-[#F6F6F4] transition-colors"
+                      className="p-2 text-[#5C5F66] hover:text-[#8F1D1D] rounded-lg hover:bg-[#F2F1EB] transition-colors"
                     >
                       <Flag className="h-4 w-4" />
                     </button>
@@ -301,8 +301,8 @@ export function PinDetailModal({
                     onClick={() => onOpenSave(pin)}
                     className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                       pin.savedBoardIds.length > 0
-                        ? 'bg-[#141413] text-white'
-                        : 'bg-[#1B4D3E] text-white hover:bg-[#143B2F]'
+                        ? 'bg-[#202124] text-white'
+                        : 'bg-[#7057F5] text-white hover:bg-[#5A40E6]'
                     }`}
                   >
                     <Bookmark
@@ -317,22 +317,22 @@ export function PinDetailModal({
                 {reporting && (
                   <form
                     onSubmit={handleReport}
-                    className="p-4 bg-[#F6F6F4] rounded-xl space-y-2.5 border border-[#E6E6E2]"
+                    className="p-4 bg-[#F2F1EB] rounded-xl space-y-2.5 border border-[#E6E4DB]"
                   >
-                    <p className="text-xs font-medium text-[#141413]">Report this photograph</p>
+                    <p className="text-xs font-medium text-[#202124]">Report this photograph</p>
                     <textarea
                       required
                       rows={2}
                       value={reportReason}
                       onChange={(e) => setReportReason(e.target.value)}
                       placeholder="Briefly describe the issue (e.g. copyright, inappropriate content)..."
-                      className="w-full px-3 py-2 text-xs bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                     />
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setReporting(false)}
-                        className="px-3 py-1.5 text-xs text-[#575753] hover:text-[#141413]"
+                        className="px-3 py-1.5 text-xs text-[#5C5F66] hover:text-[#202124]"
                       >
                         Cancel
                       </button>
@@ -348,27 +348,27 @@ export function PinDetailModal({
 
                 {/* Title, description or inline editor */}
                 {editing ? (
-                  <form onSubmit={handleSaveEdit} className="space-y-3 border-t border-[#E6E6E2] pt-4">
+                  <form onSubmit={handleSaveEdit} className="space-y-3 border-t border-[#E6E4DB] pt-4">
                     <input
                       type="text"
                       required
                       value={editTitle}
                       onChange={(e) => setEditTitle(e.target.value)}
-                      className="w-full px-3 py-2 text-sm border border-[#E6E6E2] rounded-lg"
+                      className="w-full px-3 py-2 text-sm border border-[#E6E4DB] rounded-lg"
                       placeholder="Title"
                     />
                     <textarea
                       rows={3}
                       value={editDesc}
                       onChange={(e) => setEditDesc(e.target.value)}
-                      className="w-full px-3 py-2 text-sm border border-[#E6E6E2] rounded-lg"
+                      className="w-full px-3 py-2 text-sm border border-[#E6E4DB] rounded-lg"
                       placeholder="Description"
                     />
                     <div className="grid grid-cols-2 gap-2">
                       <select
                         value={editCat}
                         onChange={(e) => setEditCat(e.target.value)}
-                        className="px-3 py-2 text-xs border border-[#E6E6E2] rounded-lg bg-white"
+                        className="px-3 py-2 text-xs border border-[#E6E4DB] rounded-lg bg-white"
                       >
                         {categories.map((c) => (
                           <option key={c.slug} value={c.slug}>
@@ -379,7 +379,7 @@ export function PinDetailModal({
                       <select
                         value={editVisibility}
                         onChange={(e) => setEditVisibility(e.target.value as PinVisibility)}
-                        className="px-3 py-2 text-xs border border-[#E6E6E2] rounded-lg bg-white"
+                        className="px-3 py-2 text-xs border border-[#E6E4DB] rounded-lg bg-white"
                       >
                         <option value="public">Public</option>
                         <option value="private">Private</option>
@@ -390,19 +390,19 @@ export function PinDetailModal({
                       value={editTags}
                       onChange={(e) => setEditTags(e.target.value)}
                       placeholder="Comma-separated tags"
-                      className="w-full px-3 py-2 text-xs border border-[#E6E6E2] rounded-lg"
+                      className="w-full px-3 py-2 text-xs border border-[#E6E4DB] rounded-lg"
                     />
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setEditing(false)}
-                        className="px-3 py-1.5 text-xs text-[#575753]"
+                        className="px-3 py-1.5 text-xs text-[#5C5F66]"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
-                        className="px-3.5 py-1.5 text-xs font-medium text-white bg-[#1B4D3E] rounded-lg"
+                        className="px-3.5 py-1.5 text-xs font-medium text-white bg-[#7057F5] rounded-lg"
                       >
                         Save Changes
                       </button>
@@ -410,11 +410,11 @@ export function PinDetailModal({
                   </form>
                 ) : (
                   <div>
-                    <h2 className="font-display text-2xl font-semibold text-[#141413] leading-tight">
+                    <h2 className="font-display text-2xl font-semibold text-[#202124] leading-tight">
                       {pin.title}
                     </h2>
                     {pin.description && (
-                      <p className="mt-2.5 text-sm text-[#575753] leading-relaxed">
+                      <p className="mt-2.5 text-sm text-[#5C5F66] leading-relaxed">
                         {pin.description}
                       </p>
                     )}
@@ -433,7 +433,7 @@ export function PinDetailModal({
                 )}
 
                 {/* Uploader row */}
-                <div className="flex items-center justify-between gap-3 py-4 border-y border-[#E6E6E2]">
+                <div className="flex items-center justify-between gap-3 py-4 border-y border-[#E6E4DB]">
                   <button
                     type="button"
                     onClick={() => {
@@ -444,10 +444,10 @@ export function PinDetailModal({
                   >
                     <Avatar src={pin.uploader.avatarUrl} name={pin.uploader.displayName} size="md" />
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-[#141413] group-hover:text-[#1B4D3E] truncate">
+                      <p className="text-sm font-medium text-[#202124] group-hover:text-[#7057F5] truncate">
                         {pin.uploader.displayName}
                       </p>
-                      <p className="text-xs text-[#575753] truncate">@{pin.uploader.username}</p>
+                      <p className="text-xs text-[#5C5F66] truncate">@{pin.uploader.username}</p>
                     </div>
                   </button>
 
@@ -456,7 +456,7 @@ export function PinDetailModal({
                       <button
                         type="button"
                         onClick={() => setEditing(true)}
-                        className="px-2.5 py-1.5 text-xs font-medium text-[#141413] border border-[#E6E6E2] rounded-lg hover:bg-[#F6F6F4]"
+                        className="px-2.5 py-1.5 text-xs font-medium text-[#202124] border border-[#E6E4DB] rounded-lg hover:bg-[#F2F1EB]"
                       >
                         Edit
                       </button>
@@ -474,7 +474,7 @@ export function PinDetailModal({
 
                 {/* Comments section */}
                 <div className="space-y-4">
-                  <h3 className="text-sm font-semibold text-[#141413] tabular-nums">
+                  <h3 className="text-sm font-semibold text-[#202124] tabular-nums">
                     Comments ({comments.length})
                   </h3>
 
@@ -501,7 +501,7 @@ export function PinDetailModal({
                                     onClose();
                                     onOpenProfile(comment.author.username);
                                   }}
-                                  className="text-xs font-medium text-[#141413] hover:text-[#1B4D3E]"
+                                  className="text-xs font-medium text-[#202124] hover:text-[#7057F5]"
                                 >
                                   {comment.author.displayName}
                                 </button>
@@ -537,13 +537,13 @@ export function PinDetailModal({
                       value={commentBody}
                       onChange={(e) => setCommentBody(e.target.value)}
                       placeholder={currentUser ? 'Add a comment...' : 'Sign in to add a comment'}
-                      className="flex-1 min-w-0 px-3.5 py-2 text-sm bg-[#F6F6F4] border border-transparent focus:border-[#1B4D3E] focus:bg-white rounded-lg focus:outline-none transition-colors"
+                      className="flex-1 min-w-0 px-3.5 py-2 text-sm bg-[#F2F1EB] border border-transparent focus:border-[#7057F5] focus:bg-white rounded-lg focus:outline-none transition-colors"
                     />
                     <button
                       type="submit"
                       disabled={submittingComment || !commentBody.trim()}
                       aria-label="Post comment"
-                      className="p-2.5 text-white bg-[#1B4D3E] hover:bg-[#143B2F] disabled:opacity-45 rounded-lg transition-colors shrink-0"
+                      className="p-2.5 text-white bg-[#7057F5] hover:bg-[#5A40E6] disabled:opacity-45 rounded-lg transition-colors shrink-0"
                     >
                       <Send className="h-4 w-4" />
                     </button>
@@ -554,8 +554,8 @@ export function PinDetailModal({
 
             {/* Related images strip */}
             {related.length > 0 && (
-              <div className="border-t border-[#E6E6E2] p-6 bg-white">
-                <h3 className="text-sm font-semibold text-[#141413] mb-4">Related inspiration</h3>
+              <div className="border-t border-[#E6E4DB] p-6 bg-white">
+                <h3 className="text-sm font-semibold text-[#202124] mb-4">Related inspiration</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                   {related.map((item) => (
                     <button
@@ -565,7 +565,7 @@ export function PinDetailModal({
                       className="text-left group"
                     >
                       <div
-                        className={`w-full ${aspectRatioClass(item.aspectRatio)} max-h-40 rounded-lg overflow-hidden bg-[#F6F6F4]`}
+                        className={`w-full ${aspectRatioClass(item.aspectRatio)} max-h-40 rounded-lg overflow-hidden bg-[#F2F1EB]`}
                       >
                         <SafeImage
                           src={item.imageUrl}
@@ -573,7 +573,7 @@ export function PinDetailModal({
                           className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
                         />
                       </div>
-                      <p className="mt-1.5 text-xs text-[#141413] truncate">{item.title}</p>
+                      <p className="mt-1.5 text-xs text-[#202124] truncate">{item.title}</p>
                     </button>
                   ))}
                 </div>

@@ -72,14 +72,14 @@ export function RichTextEditor({
   };
 
   return (
-    <div className="border border-[#E6E6E2] rounded-xl bg-white overflow-hidden focus-within:border-[#1B4D3E] transition-colors">
-      <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#F6F6F4] border-b border-[#E6E6E2] flex-wrap">
+    <div className="border border-[#E6E4DB] rounded-xl bg-white overflow-hidden focus-within:border-[#7057F5] transition-colors">
+      <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#F2F1EB] border-b border-[#E6E4DB] flex-wrap">
         <div className="flex items-center gap-0.5">
           <button
             type="button"
             onClick={() => wrapSelection('**', '**', 'bold text')}
             title="Bold"
-            className="p-1.5 text-[#575753] hover:text-[#141413] hover:bg-white rounded-md"
+            className="p-1.5 text-[#5C5F66] hover:text-[#202124] hover:bg-white rounded-md"
           >
             <Bold className="h-3.5 w-3.5" />
           </button>
@@ -87,7 +87,7 @@ export function RichTextEditor({
             type="button"
             onClick={() => wrapSelection('*', '*', 'italic text')}
             title="Italic"
-            className="p-1.5 text-[#575753] hover:text-[#141413] hover:bg-white rounded-md"
+            className="p-1.5 text-[#5C5F66] hover:text-[#202124] hover:bg-white rounded-md"
           >
             <Italic className="h-3.5 w-3.5" />
           </button>
@@ -95,7 +95,7 @@ export function RichTextEditor({
             type="button"
             onClick={() => wrapSelection('\n## ', '\n', 'Heading')}
             title="Heading"
-            className="p-1.5 text-[#575753] hover:text-[#141413] hover:bg-white rounded-md"
+            className="p-1.5 text-[#5C5F66] hover:text-[#202124] hover:bg-white rounded-md"
           >
             <Heading2 className="h-3.5 w-3.5" />
           </button>
@@ -103,7 +103,7 @@ export function RichTextEditor({
             type="button"
             onClick={() => wrapSelection('\n- ', '', 'List item')}
             title="Bullet list"
-            className="p-1.5 text-[#575753] hover:text-[#141413] hover:bg-white rounded-md"
+            className="p-1.5 text-[#5C5F66] hover:text-[#202124] hover:bg-white rounded-md"
           >
             <List className="h-3.5 w-3.5" />
           </button>
@@ -111,7 +111,7 @@ export function RichTextEditor({
             type="button"
             onClick={() => wrapSelection('\n> ', '', 'Quoted note or reference')}
             title="Quote"
-            className="p-1.5 text-[#575753] hover:text-[#141413] hover:bg-white rounded-md"
+            className="p-1.5 text-[#5C5F66] hover:text-[#202124] hover:bg-white rounded-md"
           >
             <Quote className="h-3.5 w-3.5" />
           </button>
@@ -119,7 +119,7 @@ export function RichTextEditor({
             type="button"
             onClick={() => wrapSelection('`', '`', 'code')}
             title="Inline code"
-            className="p-1.5 text-[#575753] hover:text-[#141413] hover:bg-white rounded-md"
+            className="p-1.5 text-[#5C5F66] hover:text-[#202124] hover:bg-white rounded-md"
           >
             <Code className="h-3.5 w-3.5" />
           </button>
@@ -139,7 +139,7 @@ export function RichTextEditor({
                 type="button"
                 disabled={uploading}
                 onClick={() => fileRef.current?.click()}
-                className="ml-1 inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-[#575753] hover:text-[#141413] hover:bg-white rounded-md"
+                className="ml-1 inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-[#5C5F66] hover:text-[#202124] hover:bg-white rounded-md"
               >
                 <Paperclip className="h-3.5 w-3.5" />
                 {uploading ? 'Attaching...' : 'Attach'}
@@ -153,7 +153,7 @@ export function RichTextEditor({
             type="button"
             onClick={() => setPreview(false)}
             className={`px-2 py-1 rounded-md font-medium ${
-              !preview ? 'bg-white text-[#141413] shadow-xs' : 'text-[#575753]'
+              !preview ? 'bg-white text-[#202124] shadow-xs' : 'text-[#5C5F66]'
             }`}
           >
             Write
@@ -162,7 +162,7 @@ export function RichTextEditor({
             type="button"
             onClick={() => setPreview(true)}
             className={`px-2 py-1 rounded-md font-medium ${
-              preview ? 'bg-white text-[#141413] shadow-xs' : 'text-[#575753]'
+              preview ? 'bg-white text-[#202124] shadow-xs' : 'text-[#5C5F66]'
             }`}
           >
             Preview
@@ -185,16 +185,16 @@ export function RichTextEditor({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full p-3.5 text-sm text-[#141413] leading-relaxed resize-y focus:outline-none bg-white"
+          className="w-full p-3.5 text-sm text-[#202124] leading-relaxed resize-y focus:outline-none bg-white"
         />
       )}
 
       {attachments.length > 0 && onAttachmentsChange && (
-        <div className="px-3.5 py-2.5 border-t border-[#E6E6E2] bg-[#FAFAF8] flex flex-wrap gap-2">
+        <div className="px-3.5 py-2.5 border-t border-[#E6E4DB] bg-[#FAFAF8] flex flex-wrap gap-2">
           {attachments.map((att) => (
             <div
               key={att.id}
-              className="inline-flex items-center gap-2 px-2.5 py-1.5 bg-white border border-[#E6E6E2] rounded-lg text-xs text-[#141413]"
+              className="inline-flex items-center gap-2 px-2.5 py-1.5 bg-white border border-[#E6E4DB] rounded-lg text-xs text-[#202124]"
             >
               <span className="truncate max-w-[180px]">{att.name}</span>
               <span className="text-[#7A7A74] tabular-nums">{formatBytes(att.sizeBytes)}</span>

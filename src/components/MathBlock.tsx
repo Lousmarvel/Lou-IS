@@ -101,12 +101,12 @@ export function MathBlock({ expression, compact = false }: MathBlockProps) {
 
   return (
     <div
-      className={`rounded-xl bg-[#FAFAF8] border border-[#E6E6E2] ${
+      className={`rounded-xl bg-[#FAFAF8] border border-[#E6E4DB] ${
         compact ? 'px-3.5 py-2.5' : 'px-4 py-3.5'
       } overflow-x-auto`}
       aria-label="Mathematical expression"
     >
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-display text-[15px] tracking-[0.01em] text-[#141413]">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-display text-[15px] tracking-[0.01em] text-[#202124]">
         {segments.map((seg, idx) => (
           <span key={idx} className="whitespace-nowrap">
             {renderMathTokens(seg)}

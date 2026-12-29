@@ -146,16 +146,16 @@ export function UploadView({
   if (!user) {
     return (
       <section className="max-w-xl mx-auto py-24 px-4 text-center">
-        <h1 className="font-display text-3xl font-semibold text-[#141413]">
+        <h1 className="font-display text-3xl font-semibold text-[#202124]">
           Share your photography
         </h1>
-        <p className="mt-3 text-sm text-[#575753] leading-relaxed">
+        <p className="mt-3 text-sm text-[#5C5F66] leading-relaxed">
           Sign in or create a creator account to upload multiple photographs, organize tags and visibility, and track your upload history.
         </p>
         <button
           type="button"
           onClick={onRequireAuth}
-          className="mt-6 px-5 py-2.5 text-sm font-medium text-white bg-[#1B4D3E] hover:bg-[#143B2F] rounded-lg transition-colors"
+          className="mt-6 px-5 py-2.5 text-sm font-medium text-white bg-[#7057F5] hover:bg-[#5A40E6] rounded-lg transition-colors"
         >
           Sign In to Upload
         </button>
@@ -167,10 +167,10 @@ export function UploadView({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
       <section className="space-y-6">
         <div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-[#141413]">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-[#202124]">
             Upload Photographs
           </h1>
-          <p className="mt-1.5 text-sm text-[#575753]">
+          <p className="mt-1.5 text-sm text-[#5C5F66]">
             Add one or more images (JPG, PNG, WebP, or GIF up to 8 MB each) and set visibility to public or private.
           </p>
         </div>
@@ -196,8 +196,8 @@ export function UploadView({
           onClick={() => inputRef.current?.click()}
           className={`cursor-pointer border-2 border-dashed rounded-2xl p-10 text-center transition-colors ${
             dragging
-              ? 'border-[#1B4D3E] bg-[#EEF5F2]'
-              : 'border-[#D9D9D3] bg-[#F6F6F4] hover:border-[#1B4D3E]/60'
+              ? 'border-[#7057F5] bg-[#EEF5F2]'
+              : 'border-[#D9D9D3] bg-[#F2F1EB] hover:border-[#7057F5]/60'
           }`}
         >
           <input
@@ -211,11 +211,11 @@ export function UploadView({
               e.target.value = '';
             }}
           />
-          <UploadCloud className="h-8 w-8 mx-auto text-[#1B4D3E]" strokeWidth={1.6} />
-          <p className="mt-3 text-sm font-medium text-[#141413]">
+          <UploadCloud className="h-8 w-8 mx-auto text-[#7057F5]" strokeWidth={1.6} />
+          <p className="mt-3 text-sm font-medium text-[#202124]">
             Choose photographs or drag and drop them here
           </p>
-          <p className="mt-1 text-xs text-[#575753]">
+          <p className="mt-1 text-xs text-[#5C5F66]">
             Select multiple files to batch-publish with custom titles, tags, and categories.
           </p>
         </div>
@@ -227,19 +227,19 @@ export function UploadView({
               {drafts.map((draft) => (
                 <div
                   key={draft.id}
-                  className="grid grid-cols-1 md:grid-cols-12 gap-5 p-5 bg-white border border-[#E6E6E2] rounded-2xl"
+                  className="grid grid-cols-1 md:grid-cols-12 gap-5 p-5 bg-white border border-[#E6E4DB] rounded-2xl"
                 >
                   <div className="md:col-span-4 relative">
                     <img
                       src={draft.previewUrl}
                       alt={draft.title}
-                      className="w-full h-56 object-cover rounded-xl bg-[#F6F6F4]"
+                      className="w-full h-56 object-cover rounded-xl bg-[#F2F1EB]"
                     />
                     <button
                       type="button"
                       onClick={() => removeDraft(draft.id)}
                       aria-label="Remove image"
-                      className="absolute top-2.5 right-2.5 p-1.5 bg-white/95 text-[#141413] rounded-lg hover:bg-white shadow-sm"
+                      className="absolute top-2.5 right-2.5 p-1.5 bg-white/95 text-[#202124] rounded-lg hover:bg-white shadow-sm"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -247,7 +247,7 @@ export function UploadView({
 
                   <div className="md:col-span-8 space-y-3.5">
                     <div>
-                      <label className="block text-xs font-medium text-[#141413] mb-1">
+                      <label className="block text-xs font-medium text-[#202124] mb-1">
                         Title
                       </label>
                       <input
@@ -255,11 +255,11 @@ export function UploadView({
                         required
                         value={draft.title}
                         onChange={(e) => updateDraft(draft.id, { title: e.target.value })}
-                        className="w-full px-3.5 py-2 text-sm border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                        className="w-full px-3.5 py-2 text-sm border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#141413] mb-1">
+                      <label className="block text-xs font-medium text-[#202124] mb-1">
                         Description
                       </label>
                       <textarea
@@ -267,18 +267,18 @@ export function UploadView({
                         value={draft.description}
                         onChange={(e) => updateDraft(draft.id, { description: e.target.value })}
                         placeholder="Describe the subject, lighting, or inspiration..."
-                        className="w-full px-3.5 py-2 text-sm border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                        className="w-full px-3.5 py-2 text-sm border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                       />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-[#141413] mb-1">
+                        <label className="block text-xs font-medium text-[#202124] mb-1">
                           Category
                         </label>
                         <select
                           value={draft.categorySlug}
                           onChange={(e) => updateDraft(draft.id, { categorySlug: e.target.value })}
-                          className="w-full px-3 py-2 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                          className="w-full px-3 py-2 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                         >
                           {categories.map((cat) => (
                             <option key={cat.slug} value={cat.slug}>
@@ -288,7 +288,7 @@ export function UploadView({
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#141413] mb-1">
+                        <label className="block text-xs font-medium text-[#202124] mb-1">
                           Aspect Frame
                         </label>
                         <select
@@ -298,7 +298,7 @@ export function UploadView({
                               aspectRatio: e.target.value as Pin['aspectRatio'],
                             })
                           }
-                          className="w-full px-3 py-2 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                          className="w-full px-3 py-2 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                         >
                           <option value="3/4">Portrait (3:4)</option>
                           <option value="2/3">Tall (2:3)</option>
@@ -308,7 +308,7 @@ export function UploadView({
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#141413] mb-1">
+                        <label className="block text-xs font-medium text-[#202124] mb-1">
                           Visibility
                         </label>
                         <select
@@ -318,7 +318,7 @@ export function UploadView({
                               visibility: e.target.value as PinVisibility,
                             })
                           }
-                          className="w-full px-3 py-2 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                          className="w-full px-3 py-2 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                         >
                           <option value="public">Public</option>
                           <option value="private">Private</option>
@@ -326,7 +326,7 @@ export function UploadView({
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#141413] mb-1">
+                      <label className="block text-xs font-medium text-[#202124] mb-1">
                         Tags (comma-separated)
                       </label>
                       <input
@@ -334,7 +334,7 @@ export function UploadView({
                         value={draft.tags}
                         onChange={(e) => updateDraft(draft.id, { tags: e.target.value })}
                         placeholder="architecture, daylight, minimal"
-                        className="w-full px-3.5 py-2 text-sm border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                        className="w-full px-3.5 py-2 text-sm border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                       />
                     </div>
                   </div>
@@ -346,14 +346,14 @@ export function UploadView({
               <button
                 type="button"
                 onClick={() => setDrafts([])}
-                className="px-4 py-2.5 text-sm text-[#575753] hover:text-[#141413]"
+                className="px-4 py-2.5 text-sm text-[#5C5F66] hover:text-[#202124]"
               >
                 Clear All
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-2.5 text-sm font-medium text-white bg-[#1B4D3E] hover:bg-[#143B2F] disabled:opacity-60 rounded-lg transition-colors"
+                className="px-6 py-2.5 text-sm font-medium text-white bg-[#7057F5] hover:bg-[#5A40E6] disabled:opacity-60 rounded-lg transition-colors"
               >
                 {submitting
                   ? 'Publishing...'
@@ -365,24 +365,24 @@ export function UploadView({
       </section>
 
       {/* Upload History */}
-      <section className="pt-10 border-t border-[#E6E6E2] space-y-5">
+      <section className="pt-10 border-t border-[#E6E4DB] space-y-5">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-display text-2xl font-semibold text-[#141413]">Upload History</h2>
-          <span className="text-xs text-[#575753] tabular-nums">
+          <h2 className="font-display text-2xl font-semibold text-[#202124]">Upload History</h2>
+          <span className="text-xs text-[#5C5F66] tabular-nums">
             {history.length} {history.length === 1 ? 'photograph' : 'photographs'}
           </span>
         </div>
 
         {loadingHistory ? (
-          <p className="text-sm text-[#575753]">Loading your uploads...</p>
+          <p className="text-sm text-[#5C5F66]">Loading your uploads...</p>
         ) : history.length === 0 ? (
-          <p className="text-sm text-[#575753]">
+          <p className="text-sm text-[#5C5F66]">
             Your uploaded photographs will appear here for editing, privacy updates, and management.
           </p>
         ) : (
-          <div className="overflow-x-auto border border-[#E6E6E2] rounded-2xl">
+          <div className="overflow-x-auto border border-[#E6E4DB] rounded-2xl">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#F6F6F4] text-xs font-medium text-[#575753] border-b border-[#E6E6E2]">
+              <thead className="bg-[#F2F1EB] text-xs font-medium text-[#5C5F66] border-b border-[#E6E4DB]">
                 <tr>
                   <th className="py-3 px-4">Photograph</th>
                   <th className="py-3 px-4">Category</th>
@@ -392,7 +392,7 @@ export function UploadView({
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6E6E2]">
+              <tbody className="divide-y divide-[#E6E4DB]">
                 {history.map((pin) => (
                   <tr key={pin.id} className="hover:bg-[#FAFAF8]">
                     <td className="py-3 px-4">
@@ -404,36 +404,36 @@ export function UploadView({
                         <SafeImage
                           src={pin.imageUrl}
                           alt={pin.title}
-                          className="h-11 w-11 rounded-lg object-cover shrink-0 bg-[#F6F6F4]"
+                          className="h-11 w-11 rounded-lg object-cover shrink-0 bg-[#F2F1EB]"
                         />
-                        <span className="font-medium text-[#141413] group-hover:text-[#1B4D3E] truncate max-w-[220px]">
+                        <span className="font-medium text-[#202124] group-hover:text-[#7057F5] truncate max-w-[220px]">
                           {pin.title}
                         </span>
                       </button>
                     </td>
-                    <td className="py-3 px-4 text-[#575753] whitespace-nowrap">
+                    <td className="py-3 px-4 text-[#5C5F66] whitespace-nowrap">
                       {pin.categoryName || pin.categorySlug}
                     </td>
-                    <td className="py-3 px-4 text-[#575753] whitespace-nowrap">
+                    <td className="py-3 px-4 text-[#5C5F66] whitespace-nowrap">
                       {pin.visibility === 'private' ? (
-                        <span className="inline-flex items-center gap-1 text-[#141413]">
+                        <span className="inline-flex items-center gap-1 text-[#202124]">
                           <Lock className="h-3.5 w-3.5" /> Private
                         </span>
                       ) : (
                         'Public'
                       )}
                     </td>
-                    <td className="py-3 px-4 text-[#575753] whitespace-nowrap tabular-nums">
+                    <td className="py-3 px-4 text-[#5C5F66] whitespace-nowrap tabular-nums">
                       {formatRelativeTime(pin.createdAt)}
                     </td>
-                    <td className="py-3 px-4 text-right text-[#141413] tabular-nums">
+                    <td className="py-3 px-4 text-right text-[#202124] tabular-nums">
                       {pin.likesCount}
                     </td>
                     <td className="py-3 px-4 text-right whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => onOpenPin(pin.id)}
-                        className="text-xs font-medium text-[#1B4D3E] hover:underline mr-3"
+                        className="text-xs font-medium text-[#7057F5] hover:underline mr-3"
                       >
                         Edit
                       </button>

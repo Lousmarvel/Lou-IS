@@ -3,26 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VISTARA — Visual Discovery &amp; Inspiration</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>MINDRA — Where curious minds connect.</title>
     <meta
       name="description"
-      content="A minimalist visual discovery and image-sharing platform for creators to upload photography, curate collections, and explore global inspiration."
+      content="Where curious minds connect. Discover visuals, diagrams, short thoughts, academic questions, and collaborative brainstorming."
     />
-    <meta property="og:title" content="VISTARA — Visual Discovery &amp; Inspiration" />
+    <meta property="og:title" content="MINDRA — Where curious minds connect." />
     <meta
       property="og:description"
-      content="A minimalist visual discovery and image-sharing platform for creators to upload photography, curate collections, and explore global inspiration."
+      content="Where curious minds connect. Discover visuals, diagrams, short thoughts, academic questions, and collaborative brainstorming."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MINDRA — Where curious minds connect." />
+    <meta
+      name="twitter:description"
+      content="Where curious minds connect. Discover visuals, diagrams, short thoughts, academic questions, and collaborative brainstorming."
+    />
+    <meta name="theme-color" content="#FAFAF7" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('mindra_theme_last');
+          if (t === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+            document.documentElement.classList.add('dark');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#09051A');
+          } else {
+            document.documentElement.dataset.theme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-white text-[#141413] antialiased selection:bg-[#1B4D3E]/15 selection:text-[#141413]">
+  <body class="bg-[#FAFAF7] text-[#202124] antialiased selection:bg-[#7057F5]/20 selection:text-[#202124]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

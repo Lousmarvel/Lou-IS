@@ -1,32 +1,61 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-ink: #141413;
-  --color-mist: #f6f6f4;
-  --color-stone: #575753;
-  --color-hairline: #e6e6e2;
-  --color-accent: #1b4d3e;
-  --color-accent-hover: #143b2f;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "DM Sans", "Plus Jakarta Sans", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #fafaf7;
+  --color-surface: #ffffff;
+  --color-ink: #202124;
+  --color-muted: #5c5f66;
+  --color-mist: #f2f1eb;
+  --color-hairline: #e6e4db;
+  --color-accent: #7057f5;
+  --color-accent-hover: #5a40e6;
+  --color-sky: #b9d8ff;
+  --color-lime: #c7f36b;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #ffffff;
-    color: #141413;
+    background-color: #fafaf7;
+    color: #202124;
     scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #fafaf7;
+    color: #202124;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   button,
   a {
     cursor: pointer;
   }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
 }
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
 }
 
 .tabular-nums {
@@ -41,10 +70,22 @@
   scrollbar-width: none;
 }
 
+/* Tactile masonry card hover without heavy shadows */
+.vistara-card {
+  background-color: #ffffff;
+  border: 1px solid #e6e4db;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease,
+    background-color 180ms ease;
+}
+.vistara-card:hover {
+  border-color: #cfcbb9;
+  box-shadow: 0 8px 24px -16px rgba(32, 33, 36, 0.16);
+}
+
 @keyframes vistara-fade-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -52,12 +93,413 @@
   }
 }
 
+@keyframes vistara-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
 .animate-fade-in {
-  animation: vistara-fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: vistara-fade-in 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f2f1eb 25%, #e8e6dc 50%, #f2f1eb 75%);
+  background-size: 200% 100%;
+  animation: vistara-shimmer 1.4s ease-in-out infinite;
+}
+
+/* ============================================================================
+   MINDRA DARK MODE
+   Deep Midnight: #09051A | Charcoal Cards: #151321 | Elevated: #1D192D
+   Borders: #2A2540 | Ink: #F5F4FA | Muted: #ABA7BE | Accent: #7057F5
+   ============================================================================ */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #09051a;
+  --color-surface: #151321;
+  --color-ink: #f5f4fa;
+  --color-muted: #aba7be;
+  --color-mist: #1d192d;
+  --color-hairline: #2a2540;
+  --color-accent: #7057f5;
+  --color-accent-hover: #5a40e6;
+  background-color: #09051a;
+  color: #f5f4fa;
+}
+
+html[data-theme="dark"] body {
+  background-color: #09051a;
+  color: #f5f4fa;
+}
+
+/* Subtle midnight scrollbars */
+html[data-theme="dark"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #09051a;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #2a2540;
+  border-radius: 9999px;
+  border: 2px solid #09051a;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #3d355e;
+}
+
+/* Form controls */
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent),
+html[data-theme="dark"] textarea:not(.bg-transparent),
+html[data-theme="dark"] select:not(.bg-transparent) {
+  background-color: #100c22;
+  color: #f5f4fa;
+  border-color: #2f2948;
+}
+
+html[data-theme="dark"] textarea.bg-transparent,
+html[data-theme="dark"] input.bg-transparent {
+  background-color: transparent;
+  color: #f5f4fa;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #8c87a3;
+}
+
+html[data-theme="dark"] option {
+  background-color: #151321;
+  color: #f5f4fa;
+}
+
+/* Primary elevated cards & skeletons */
+html[data-theme="dark"] .vistara-card {
+  background-color: #151321;
+  border-color: #2a2540;
+}
+html[data-theme="dark"] .vistara-card:hover {
+  border-color: #4b3f7a;
+  box-shadow: 0 12px 30px -18px rgba(112, 87, 245, 0.35);
+}
+
+html[data-theme="dark"] .skeleton-shimmer {
+  background: linear-gradient(90deg, #151321 25%, #231e38 50%, #151321 75%);
+  background-size: 200% 100%;
+}
+
+/* Canvas & elevated surfaces */
+html[data-theme="dark"] .bg-\[\#FAFAF7\],
+html[data-theme="dark"] .bg-\[\#FAFAF8\] {
+  background-color: #09051a;
+}
+
+html[data-theme="dark"] .bg-\[\#FAFAF7\]\/95 {
+  background-color: rgba(9, 5, 26, 0.92);
+}
+
+html[data-theme="dark"] .bg-\[\#FAFAF7\]\/50 {
+  background-color: rgba(9, 5, 26, 0.6);
+}
+
+html[data-theme="dark"] .bg-white {
+  background-color: #151321;
+}
+
+html[data-theme="dark"] .bg-white\/95 {
+  background-color: rgba(21, 19, 33, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .bg-\[\#F2F1EB\],
+html[data-theme="dark"] .bg-\[\#F2F1ED\],
+html[data-theme="dark"] .bg-\[\#F0EFEA\] {
+  background-color: #1d192d;
+}
+
+html[data-theme="dark"] .bg-\[\#F2F1EB\] .bg-white {
+  background-color: #2d264d;
+  color: #f5f4fa;
+}
+
+html[data-theme="dark"] .bg-\[\#F2F1EB\]\/80 {
+  background-color: rgba(29, 25, 45, 0.85);
+}
+
+html[data-theme="dark"] .bg-\[\#E6E4DB\],
+html[data-theme="dark"] .bg-\[\#E8E7E2\],
+html[data-theme="dark"] .bg-\[\#ECECE7\] {
+  background-color: #26213b;
+}
+
+html[data-theme="dark"] .bg-\[\#E6E4DB\]\/60 {
+  background-color: rgba(38, 33, 59, 0.65);
+}
+
+/* Code / dark surfaces inside dark mode */
+html[data-theme="dark"] .bg-\[\#191B1A\] {
+  background-color: #0d091c;
+  border-color: #2a2540;
+}
+
+/* Solid dark controls (buttons, active nav, logo marks, toast) stay rich violet-charcoal */
+html[data-theme="dark"] .bg-\[\#202124\] {
+  background-color: #261f47;
+  color: #f5f4fa;
+}
+
+html[data-theme="dark"] .bg-\[\#202124\]\/45,
+html[data-theme="dark"] .bg-black\/45 {
+  background-color: rgba(4, 2, 12, 0.72);
+}
+
+html[data-theme="dark"] .bg-\[\#202124\]\/70,
+html[data-theme="dark"] .bg-\[\#202124\]\/75 {
+  background-color: rgba(9, 5, 26, 0.84);
+}
+
+html[data-theme="dark"] .bg-black\/55 {
+  background-color: rgba(4, 2, 12, 0.72);
+}
+
+/* Tinted semantic cards & callouts */
+html[data-theme="dark"] .bg-\[\#EEF5F2\],
+html[data-theme="dark"] .bg-\[\#F4F8F6\] {
+  background-color: rgba(112, 87, 245, 0.14);
+}
+
+html[data-theme="dark"] .bg-\[\#FBF2F2\] {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+
+html[data-theme="dark"] .bg-\[\#B9D8FF\]\/22,
+html[data-theme="dark"] .bg-\[\#B9D8FF\]\/25 {
+  background-color: rgba(82, 138, 255, 0.16);
+}
+
+html[data-theme="dark"] .bg-\[\#B9D8FF\]\/40,
+html[data-theme="dark"] .bg-\[\#B9D8FF\]\/45 {
+  background-color: rgba(82, 138, 255, 0.22);
+}
+
+html[data-theme="dark"] .bg-\[\#C7F36B\]\/30 {
+  background-color: rgba(199, 243, 107, 0.13);
+}
+
+html[data-theme="dark"] .bg-\[\#C7F36B\]\/60 {
+  background-color: rgba(199, 243, 107, 0.18);
+}
+
+html[data-theme="dark"] .bg-\[\#7057F5\]\/8 {
+  background-color: rgba(112, 87, 245, 0.14);
+}
+
+html[data-theme="dark"] .bg-\[\#7057F5\]\/15 {
+  background-color: rgba(112, 87, 245, 0.22);
+}
+
+/* Default profile banner gradient */
+html[data-theme="dark"] .from-\[\#B9D8FF\]\/60 {
+  --tw-gradient-from: rgba(112, 87, 245, 0.35);
+}
+html[data-theme="dark"] .via-\[\#FAFAF7\] {
+  --tw-gradient-via: #151321;
+}
+html[data-theme="dark"] .to-\[\#C7F36B\]\/50 {
+  --tw-gradient-to: rgba(82, 138, 255, 0.28);
+}
+html[data-theme="dark"] .from-\[\#202124\]\/45 {
+  --tw-gradient-from: rgba(9, 5, 26, 0.62);
+}
+html[data-theme="dark"] .to-\[\#202124\]\/45,
+html[data-theme="dark"] .to-\[\#202124\]\/50 {
+  --tw-gradient-to: rgba(9, 5, 26, 0.68);
+}
+
+/* Hover / focus backgrounds */
+html[data-theme="dark"] .hover\:bg-white:hover,
+html[data-theme="dark"] .focus\:bg-white:focus {
+  background-color: #1d192d;
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#FAFAF7\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#FAFAF8\]:hover {
+  background-color: #1c172e;
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#F2F1EB\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#ECECE7\]:hover {
+  background-color: #241f3a;
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#E6E4DB\]:hover {
+  background-color: #2f284a;
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#EEF5F2\]:hover {
+  background-color: rgba(112, 87, 245, 0.22);
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#FBF2F2\]:hover {
+  background-color: rgba(239, 68, 68, 0.22);
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#202124\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#32343A\]:hover {
+  background-color: #362c63;
+}
+
+/* Borders & dividers */
+html[data-theme="dark"] .border-\[\#E6E4DB\],
+html[data-theme="dark"] .border-\[\#E6E4DB\]\/80,
+html[data-theme="dark"] .border-\[\#D9D9D3\] {
+  border-color: #2a2540;
+}
+
+html[data-theme="dark"] .border-\[\#F2F1EB\],
+html[data-theme="dark"] .border-\[\#F0EFEA\] {
+  border-color: #221d35;
+}
+
+html[data-theme="dark"] .border-\[\#2B2E2C\] {
+  border-color: #2a2540;
+}
+
+html[data-theme="dark"] .border-\[\#C7DDD4\] {
+  border-color: rgba(112, 87, 245, 0.42);
+}
+
+html[data-theme="dark"] .border-\[\#ECCACA\] {
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+html[data-theme="dark"] .border-\[\#B9D8FF\]\/60,
+html[data-theme="dark"] .border-\[\#B9D8FF\]\/70 {
+  border-color: rgba(99, 150, 255, 0.34);
+}
+
+html[data-theme="dark"] .border-\[\#C7F36B\]\/90 {
+  border-color: rgba(199, 243, 107, 0.36);
+}
+
+html[data-theme="dark"] .hover\:border-\[\#CFCFC8\]:hover,
+html[data-theme="dark"] .hover\:border-\[\#202124\]\/40:hover {
+  border-color: #564a86;
+}
+
+html[data-theme="dark"] .divide-\[\#E6E4DB\] > :not(:last-child),
+html[data-theme="dark"] .divide-\[\#F2F1EB\] > :not(:last-child) {
+  border-color: #25203a;
+}
+
+/* Text hierarchy & contrast */
+html[data-theme="dark"] .text-\[\#202124\],
+html[data-theme="dark"] .text-\[\#1F1F1D\],
+html[data-theme="dark"] .text-\[\#2F2F2C\] {
+  color: #f5f4fa;
+}
+
+html[data-theme="dark"] .text-\[\#202124\]\/80 {
+  color: rgba(245, 244, 250, 0.85);
+}
+
+html[data-theme="dark"] .text-\[\#202124\]\/70 {
+  color: rgba(245, 244, 250, 0.74);
+}
+
+html[data-theme="dark"] .text-\[\#3E3E3A\],
+html[data-theme="dark"] .text-\[\#575753\],
+html[data-theme="dark"] .text-\[\#5C5F66\] {
+  color: #aba7be;
+}
+
+html[data-theme="dark"] .text-\[\#6B6A64\],
+html[data-theme="dark"] .text-\[\#7A7A74\] {
+  color: #8f8aa5;
+}
+
+html[data-theme="dark"] .text-\[\#C2C2BA\],
+html[data-theme="dark"] .text-\[\#C8C8C0\] {
+  color: #6b6583;
+}
+
+/* Brighten violet text/icons on dark cards for comfortable AA+ legibility */
+html[data-theme="dark"] .text-\[\#7057F5\] {
+  color: #a999ff;
+}
+
+html[data-theme="dark"] .text-\[\#8F1D1D\] {
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .hover\:text-\[\#202124\]:hover,
+html[data-theme="dark"] .group\/author:hover .group-hover\/author\:text-\[\#202124\] {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .hover\:text-\[\#7057F5\]:hover,
+html[data-theme="dark"] .hover\:text-\[\#5A40E6\]:hover {
+  color: #c2b6ff;
+}
+
+html[data-theme="dark"] .hover\:text-\[\#8F1D1D\]:hover {
+  color: #fecaca;
+}
+
+html[data-theme="dark"] .placeholder\:text-\[\#5C5F66\]::placeholder,
+html[data-theme="dark"] .placeholder\:text-\[\#7A7A74\]::placeholder {
+  color: #85809c;
+}
+
+/* Keep solid lime pills and active lime badges dark-on-lime for sharp contrast */
+html[data-theme="dark"] .bg-\[\#C7F36B\],
+html[data-theme="dark"] .bg-\[\#C7F36B\] .text-\[\#202124\],
+html[data-theme="dark"] .bg-\[\#C7F36B\].text-\[\#202124\] {
+  color: #09051a;
+}
+
+/* Keep light text crisp inside dark toast/solid dark buttons/lime logo badge */
+html[data-theme="dark"] .bg-\[\#202124\].text-\[\#C7F36B\] {
+  background-color: #7057f5;
+  color: #c7f36b;
+}
+
+html[data-theme="dark"] .bg-\[\#7057F5\] {
+  background-color: #7057f5;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .bg-\[\#7057F5\].text-white,
+html[data-theme="dark"] .bg-\[\#7057F5\] .text-white {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .selection\:bg-\[\#7057F5\]\/20::selection {
+  background-color: rgba(112, 87, 245, 0.35);
+}
+
+html[data-theme="dark"] .selection\:text-\[\#202124\]::selection {
+  color: #ffffff;
+}
+
+/* Active borders and subtle glow on key actions */
+html[data-theme="dark"] .border-\[\#7057F5\] {
+  border-color: #8a74ff;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in {
+  .animate-fade-in,
+  .skeleton-shimmer {
     animation: none;
+  }
+  body,
+  .vistara-card {
+    transition: none;
   }
 }

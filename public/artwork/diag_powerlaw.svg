@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" fill="none">
+    <rect width="600" height="440" fill="#FAFAF7"/>
+    <text x="40" y="48" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600" fill="#202124">Gaussian vs Power-Law Tails</text>
+    <text x="40" y="69" font-family="JetBrains Mono, monospace" font-size="11" fill="#63666A">Rare events dominate heavy-tailed networks</text>
+    <line x1="70" y1="350" x2="540" y2="350" stroke="#202124" stroke-width="2"/>
+    <line x1="70" y1="100" x2="70" y2="350" stroke="#202124" stroke-width="2"/>
+    <path d="M70 348 C140 348 165 130 220 130 C275 130 300 348 370 348" stroke="#202124" stroke-width="3" fill="#B9D8FF" fill-opacity="0.28"/>
+    <path d="M88 106 C120 265 190 305 535 326" stroke="#7057F5" stroke-width="3.5" fill="none"/>
+    <circle cx="485" cy="322" r="5" fill="#C7F36B" stroke="#202124" stroke-width="1.5"/>
+    <text x="390" y="305" font-family="DM Sans, sans-serif" font-size="11" fill="#7057F5">Fat tail (cities, citations, wealth)</text>
+    <text x="150" y="122" font-family="DM Sans, sans-serif" font-size="11" fill="#202124">Normal distribution</text>
+  </svg>

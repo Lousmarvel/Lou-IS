@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" fill="none">
+    <rect width="600" height="440" fill="#FAFAF7"/>
+    <text x="40" y="48" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600" fill="#202124">Passive Solar Overhang Geometry</text>
+    <path d="M80 340 L520 340" stroke="#202124" stroke-width="2.5"/>
+    <rect x="290" y="170" width="210" height="170" fill="#FFFFFF" stroke="#202124" stroke-width="2"/>
+    <rect x="210" y="160" width="290" height="16" fill="#202124"/>
+    <polygon points="290,190 290,338 445,338" fill="#C7F36B" fill-opacity="0.38"/>
+    <line x1="90" y1="78" x2="290" y2="176" stroke="#7057F5" stroke-width="3" stroke-dasharray="6 4"/>
+    <line x1="90" y1="210" x2="445" y2="338" stroke="#4D8BFF" stroke-width="3"/>
+    <text x="90" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#7057F5">Summer solstice (72° blocked)</text>
+    <text x="90" y="200" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D5DA8">Winter solstice (28° enters)</text>
+    <text x="298" y="382" font-family="DM Sans, sans-serif" font-size="11" fill="#4A4C50">Overhang depth d = h_window / tan(θ_summer)</text>
+  </svg>

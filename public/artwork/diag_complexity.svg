@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+    <rect width="600" height="450" fill="#FAFAF7"/>
+    <text x="40" y="48" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600" fill="#202124">Asymptotic Time Complexity</text>
+    <text x="40" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#63666A">Operations T(n) vs input size n</text>
+    <g stroke="#ECEBE4" stroke-width="1">
+      <line x1="70" y1="120" x2="540" y2="120"/><line x1="70" y1="185" x2="540" y2="185"/>
+      <line x1="70" y1="250" x2="540" y2="250"/><line x1="70" y1="315" x2="540" y2="315"/>
+    </g>
+    <line x1="70" y1="380" x2="540" y2="380" stroke="#202124" stroke-width="2"/>
+    <line x1="70" y1="100" x2="70" y2="380" stroke="#202124" stroke-width="2"/>
+    <path d="M70 365 L540 365" stroke="#202124" stroke-width="2.5"/>
+    <path d="M70 380 Q180 330 540 300" stroke="#53A636" stroke-width="3"/>
+    <path d="M70 380 Q280 280 540 165" stroke="#4D8BFF" stroke-width="3"/>
+    <path d="M70 380 Q220 340 305 100" stroke="#7057F5" stroke-width="3.5"/>
+    <text x="470" y="355" font-family="JetBrains Mono, monospace" font-size="11" fill="#202124">O(1)</text>
+    <text x="462" y="290" font-family="JetBrains Mono, monospace" font-size="11" fill="#3D7F25">O(n log n)</text>
+    <text x="470" y="154" font-family="JetBrains Mono, monospace" font-size="11" fill="#2D5DA8">O(n²)</text>
+    <text x="275" y="96" font-family="JetBrains Mono, monospace" font-size="11" fill="#7057F5">O(2ⁿ)</text>
+    <text x="490" y="408" font-family="JetBrains Mono, monospace" font-size="12" fill="#202124">Input n</text>
+  </svg>

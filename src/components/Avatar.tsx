@@ -18,7 +18,7 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
 
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'V';
+  if (parts.length === 0) return 'M';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
@@ -34,7 +34,7 @@ export function Avatar({ src, name, size = 'sm', className = '' }: AvatarProps) 
         alt={name}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={`${SIZE_CLASSES[size]} shrink-0 rounded-full object-cover bg-[#F0EFEA] border border-[#E6E6E2] ${className}`}
+        className={`${SIZE_CLASSES[size]} shrink-0 rounded-full object-cover bg-[#F2F1EB] border border-[#E6E4DB] ${className}`}
       />
     );
   }
@@ -42,7 +42,7 @@ export function Avatar({ src, name, size = 'sm', className = '' }: AvatarProps) 
   return (
     <div
       aria-label={name}
-      className={`${SIZE_CLASSES[size]} shrink-0 rounded-full bg-[#1B4D3E] text-white font-medium flex items-center justify-center select-none ${className}`}
+      className={`${SIZE_CLASSES[size]} shrink-0 rounded-full bg-[#7057F5] text-white font-semibold flex items-center justify-center select-none ${className}`}
     >
       {getInitials(name)}
     </div>

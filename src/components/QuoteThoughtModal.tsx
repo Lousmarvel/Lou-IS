@@ -43,16 +43,16 @@ export function QuoteThoughtModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl bg-white rounded-2xl border border-[#E6E6E2] shadow-xl overflow-hidden animate-fade-in">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E6E6E2]">
-          <h2 id="quote-modal-title" className="text-sm font-semibold text-[#141413]">
+      <div className="w-full max-w-2xl bg-white rounded-2xl border border-[#E6E4DB] shadow-xl overflow-hidden animate-fade-in">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E6E4DB]">
+          <h2 id="quote-modal-title" className="text-sm font-semibold text-[#202124]">
             Quote Thought with Commentary
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close quote composer"
-            className="p-1.5 text-[#575753] hover:text-[#141413] rounded-lg hover:bg-[#F6F6F4]"
+            className="p-1.5 text-[#5C5F66] hover:text-[#202124] rounded-lg hover:bg-[#F2F1EB]"
           >
             <X className="h-5 w-5" />
           </button>

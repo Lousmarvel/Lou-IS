@@ -91,22 +91,30 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md bg-white rounded-2xl border border-[#E6E6E2] p-6 sm:p-8 shadow-xl animate-fade-in">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-[#E6E4DB] p-6 sm:p-8 shadow-xl animate-fade-in">
         <div className="flex items-start justify-between gap-4 mb-6">
           <div>
-            <p className="font-display text-2xl font-semibold tracking-tight text-[#141413]">
-              VISTARA
+            <div className="flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-[#202124] text-[#C7F36B] font-display font-bold text-xs flex items-center justify-center">
+                M
+              </span>
+              <p className="font-display text-2xl font-bold tracking-tight text-[#202124]">
+                MINDRA
+              </p>
+            </div>
+            <p className="mt-1 text-xs font-medium text-[#7057F5]">
+              Where curious minds connect.
             </p>
-            <h2 id="auth-modal-title" className="mt-1 text-sm text-[#575753]">
-              {mode === 'login' && 'Sign in to curate collections and share your photography.'}
-              {mode === 'register' && 'Create a creator account to start uploading and saving.'}
+            <h2 id="auth-modal-title" className="mt-1 text-sm text-[#5C5F66]">
+              {mode === 'login' && 'Sign in to curate collections and share ideas.'}
+              {mode === 'register' && 'Create an account to start sharing, saving, and connecting.'}
               {mode === 'reset' && 'Reset your password using a verification code.'}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 -mr-2 -mt-2 text-[#575753] hover:text-[#141413] rounded-lg hover:bg-[#F6F6F4]"
+            className="p-2 -mr-2 -mt-2 text-[#5C5F66] hover:text-[#202124] rounded-lg hover:bg-[#F2F1EB]"
             aria-label="Close authentication modal"
           >
             <X className="h-5 w-5" />
@@ -114,7 +122,7 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
         </div>
 
         {/* Mode selector */}
-        <div className="flex items-center gap-1 p-1 bg-[#F6F6F4] rounded-lg mb-6">
+        <div className="flex items-center gap-1 p-1 bg-[#F2F1EB] rounded-lg mb-6">
           <button
             type="button"
             onClick={() => {
@@ -123,7 +131,7 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
               setMessage(null);
             }}
             className={`flex-1 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-              mode === 'login' ? 'bg-white text-[#141413] shadow-sm' : 'text-[#575753] hover:text-[#141413]'
+              mode === 'login' ? 'bg-white text-[#202124] shadow-sm' : 'text-[#5C5F66] hover:text-[#202124]'
             }`}
           >
             Sign In
@@ -136,7 +144,7 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
               setMessage(null);
             }}
             className={`flex-1 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-              mode === 'register' ? 'bg-white text-[#141413] shadow-sm' : 'text-[#575753] hover:text-[#141413]'
+              mode === 'register' ? 'bg-white text-[#202124] shadow-sm' : 'text-[#5C5F66] hover:text-[#202124]'
             }`}
           >
             Create Account
@@ -150,7 +158,7 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
               setIssuedCode(null);
             }}
             className={`flex-1 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-              mode === 'reset' ? 'bg-white text-[#141413] shadow-sm' : 'text-[#575753] hover:text-[#141413]'
+              mode === 'reset' ? 'bg-white text-[#202124] shadow-sm' : 'text-[#5C5F66] hover:text-[#202124]'
             }`}
           >
             Reset
@@ -164,13 +172,13 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
             </div>
           )}
           {message && (
-            <div className="px-3.5 py-2.5 text-sm text-[#1B4D3E] bg-[#EEF5F2] border border-[#C7DDD4] rounded-lg">
+            <div className="px-3.5 py-2.5 text-sm text-[#7057F5] bg-[#EEF5F2] border border-[#C7DDD4] rounded-lg">
               {message}
             </div>
           )}
 
           <div>
-            <label htmlFor="auth-email" className="block text-xs font-medium text-[#141413] mb-1.5">
+            <label htmlFor="auth-email" className="block text-xs font-medium text-[#202124] mb-1.5">
               Email address
             </label>
             <input
@@ -181,14 +189,14 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
             />
           </div>
 
           {mode === 'register' && (
             <>
               <div>
-                <label htmlFor="auth-display" className="block text-xs font-medium text-[#141413] mb-1.5">
+                <label htmlFor="auth-display" className="block text-xs font-medium text-[#202124] mb-1.5">
                   Display name
                 </label>
                 <input
@@ -198,11 +206,11 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Nora Lind"
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                 />
               </div>
               <div>
-                <label htmlFor="auth-username" className="block text-xs font-medium text-[#141413] mb-1.5">
+                <label htmlFor="auth-username" className="block text-xs font-medium text-[#202124] mb-1.5">
                   Username
                 </label>
                 <input
@@ -212,7 +220,7 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="nora.lind"
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                 />
               </div>
             </>
@@ -220,7 +228,7 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
 
           {(mode === 'login' || mode === 'register') && (
             <div>
-              <label htmlFor="auth-password" className="block text-xs font-medium text-[#141413] mb-1.5">
+              <label htmlFor="auth-password" className="block text-xs font-medium text-[#202124] mb-1.5">
                 Password
               </label>
               <input
@@ -232,21 +240,21 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
               />
             </div>
           )}
 
           {mode === 'reset' && issuedCode && (
             <>
-              <div className="px-3.5 py-2.5 bg-[#F6F6F4] border border-[#E6E6E2] rounded-lg text-xs text-[#575753]">
+              <div className="px-3.5 py-2.5 bg-[#F2F1EB] border border-[#E6E4DB] rounded-lg text-xs text-[#5C5F66]">
                 Preview verification code:{' '}
-                <span className="font-semibold text-[#141413] tracking-wider tabular-nums">
+                <span className="font-semibold text-[#202124] tracking-wider tabular-nums">
                   {issuedCode}
                 </span>
               </div>
               <div>
-                <label htmlFor="auth-code" className="block text-xs font-medium text-[#141413] mb-1.5">
+                <label htmlFor="auth-code" className="block text-xs font-medium text-[#202124] mb-1.5">
                   Verification code
                 </label>
                 <input
@@ -255,11 +263,11 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
                   required
                   value={resetCode}
                   onChange={(e) => setResetCode(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E] tabular-nums"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5] tabular-nums"
                 />
               </div>
               <div>
-                <label htmlFor="auth-new-pass" className="block text-xs font-medium text-[#141413] mb-1.5">
+                <label htmlFor="auth-new-pass" className="block text-xs font-medium text-[#202124] mb-1.5">
                   New password
                 </label>
                 <input
@@ -270,7 +278,7 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
                 />
               </div>
             </>
@@ -279,7 +287,7 @@ export function AuthModal({ open, initialMode, onClose, onAuthenticated }: AuthM
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 text-sm font-medium text-white bg-[#1B4D3E] hover:bg-[#143B2F] disabled:opacity-60 rounded-lg transition-colors"
+            className="w-full py-2.5 px-4 text-sm font-medium text-white bg-[#7057F5] hover:bg-[#5A40E6] disabled:opacity-60 rounded-lg transition-colors"
           >
             {loading
               ? 'Please wait...'

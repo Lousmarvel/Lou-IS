@@ -100,14 +100,14 @@ export function AdminView({
   if (!user) {
     return (
       <section className="max-w-xl mx-auto py-24 px-4 text-center">
-        <h1 className="font-display text-3xl font-semibold text-[#141413]">Admin Dashboard</h1>
-        <p className="mt-3 text-sm text-[#575753]">
+        <h1 className="font-display text-3xl font-semibold text-[#202124]">Admin Dashboard</h1>
+        <p className="mt-3 text-sm text-[#5C5F66]">
           Sign in with your account to claim initial administrator setup or unlock platform moderation tools.
         </p>
         <button
           type="button"
           onClick={onRequireAuth}
-          className="mt-6 px-5 py-2.5 text-sm font-medium text-white bg-[#1B4D3E] hover:bg-[#143B2F] rounded-lg"
+          className="mt-6 px-5 py-2.5 text-sm font-medium text-white bg-[#7057F5] hover:bg-[#5A40E6] rounded-lg"
         >
           Sign In
         </button>
@@ -118,12 +118,12 @@ export function AdminView({
   if (user.role !== 'admin') {
     return (
       <section className="max-w-md mx-auto py-20 px-4">
-        <div className="p-7 bg-white border border-[#E6E6E2] rounded-2xl space-y-5">
+        <div className="p-7 bg-white border border-[#E6E4DB] rounded-2xl space-y-5">
           <div>
-            <h1 className="font-display text-2xl font-semibold text-[#141413]">
+            <h1 className="font-display text-2xl font-semibold text-[#202124]">
               {status?.needsClaim ? 'Set Up Admin Access' : 'Unlock Admin Dashboard'}
             </h1>
-            <p className="mt-1.5 text-sm text-[#575753] leading-relaxed">
+            <p className="mt-1.5 text-sm text-[#5C5F66] leading-relaxed">
               {status?.needsClaim
                 ? 'No administrator passcode is set yet. Choose a passcode (at least 6 characters) to claim the first admin role on your account.'
                 : 'Enter the server administrator passcode to manage users, content, reports, and categories.'}
@@ -137,7 +137,7 @@ export function AdminView({
               </div>
             )}
             <div>
-              <label htmlFor="admin-passcode" className="block text-xs font-medium text-[#141413] mb-1.5">
+              <label htmlFor="admin-passcode" className="block text-xs font-medium text-[#202124] mb-1.5">
                 {status?.needsClaim ? 'Create admin passcode' : 'Admin passcode'}
               </label>
               <input
@@ -148,13 +148,13 @@ export function AdminView({
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
                 placeholder="Minimum 6 characters"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
               />
             </div>
             <button
               type="submit"
               disabled={claiming}
-              className="w-full py-2.5 text-sm font-medium text-white bg-[#1B4D3E] hover:bg-[#143B2F] disabled:opacity-60 rounded-lg"
+              className="w-full py-2.5 text-sm font-medium text-white bg-[#7057F5] hover:bg-[#5A40E6] disabled:opacity-60 rounded-lg"
             >
               {claiming
                 ? 'Verifying...'
@@ -259,9 +259,9 @@ export function AdminView({
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="pb-6 border-b border-[#E6E6E2]">
-        <h1 className="font-display text-3xl font-semibold text-[#141413]">Admin Dashboard</h1>
-        <p className="mt-1 text-sm text-[#575753]">
+      <div className="pb-6 border-b border-[#E6E4DB]">
+        <h1 className="font-display text-3xl font-semibold text-[#202124]">Admin Dashboard</h1>
+        <p className="mt-1 text-sm text-[#5C5F66]">
           Manage creators, review reported photographs, curate discovery categories, and monitor platform activity.
         </p>
       </div>
@@ -275,8 +275,8 @@ export function AdminView({
             onClick={() => setTab(t.id)}
             className={`px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 tabular-nums transition-colors ${
               tab === t.id
-                ? 'bg-[#141413] text-white'
-                : 'bg-[#F6F6F4] text-[#575753] hover:text-[#141413]'
+                ? 'bg-[#202124] text-white'
+                : 'bg-[#F2F1EB] text-[#5C5F66] hover:text-[#202124]'
             }`}
           >
             {t.label}
@@ -285,7 +285,7 @@ export function AdminView({
       </div>
 
       {loading && !stats ? (
-        <p className="text-sm text-[#575753]">Loading platform data...</p>
+        <p className="text-sm text-[#5C5F66]">Loading platform data...</p>
       ) : tab === 'overview' && stats ? (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
           {[
@@ -300,10 +300,10 @@ export function AdminView({
           ].map((metric) => (
             <div
               key={metric.label}
-              className="p-6 bg-[#F6F6F4] border border-[#E6E6E2] rounded-2xl"
+              className="p-6 bg-[#F2F1EB] border border-[#E6E4DB] rounded-2xl"
             >
-              <p className="text-xs font-medium text-[#575753]">{metric.label}</p>
-              <p className="mt-2 font-display text-3xl font-semibold text-[#141413] tabular-nums">
+              <p className="text-xs font-medium text-[#5C5F66]">{metric.label}</p>
+              <p className="mt-2 font-display text-3xl font-semibold text-[#202124] tabular-nums">
                 {metric.value}
               </p>
               <p className="mt-1 text-xs text-[#7A7A74] tabular-nums">{metric.note}</p>
@@ -311,9 +311,9 @@ export function AdminView({
           ))}
         </div>
       ) : tab === 'users' ? (
-        <div className="overflow-x-auto border border-[#E6E6E2] rounded-2xl bg-white">
+        <div className="overflow-x-auto border border-[#E6E4DB] rounded-2xl bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#F6F6F4] text-xs font-medium text-[#575753] border-b border-[#E6E6E2]">
+            <thead className="bg-[#F2F1EB] text-xs font-medium text-[#5C5F66] border-b border-[#E6E4DB]">
               <tr>
                 <th className="py-3 px-4">Creator</th>
                 <th className="py-3 px-4">Email</th>
@@ -323,29 +323,29 @@ export function AdminView({
                 <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E6E6E2]">
+            <tbody className="divide-y divide-[#E6E4DB]">
               {users.map((u) => (
                 <tr key={u.id} className="hover:bg-[#FAFAF8]">
-                  <td className="py-3 px-4 font-medium text-[#141413]">
+                  <td className="py-3 px-4 font-medium text-[#202124]">
                     {u.displayName}{' '}
-                    <span className="text-xs font-normal text-[#575753]">@{u.username}</span>
+                    <span className="text-xs font-normal text-[#5C5F66]">@{u.username}</span>
                   </td>
-                  <td className="py-3 px-4 text-[#575753]">{u.email}</td>
-                  <td className="py-3 px-4 text-[#575753] capitalize">{u.role}</td>
+                  <td className="py-3 px-4 text-[#5C5F66]">{u.email}</td>
+                  <td className="py-3 px-4 text-[#5C5F66] capitalize">{u.role}</td>
                   <td className="py-3 px-4 text-xs font-medium">
                     {u.suspended ? (
                       <span className="text-[#8F1D1D]">Suspended</span>
                     ) : (
-                      <span className="text-[#1B4D3E]">Active</span>
+                      <span className="text-[#7057F5]">Active</span>
                     )}
                   </td>
-                  <td className="py-3 px-4 text-right tabular-nums text-[#575753]">{u.pinsCount}</td>
+                  <td className="py-3 px-4 text-right tabular-nums text-[#5C5F66]">{u.pinsCount}</td>
                   <td className="py-3 px-4 text-right">
                     {u.id !== user.id && (
                       <button
                         type="button"
                         onClick={() => handleToggleSuspend(u)}
-                        className="text-xs font-medium text-[#141413] underline underline-offset-2 hover:text-[#8F1D1D]"
+                        className="text-xs font-medium text-[#202124] underline underline-offset-2 hover:text-[#8F1D1D]"
                       >
                         {u.suspended ? 'Restore' : 'Suspend'}
                       </button>
@@ -357,9 +357,9 @@ export function AdminView({
           </table>
         </div>
       ) : tab === 'pins' ? (
-        <div className="overflow-x-auto border border-[#E6E6E2] rounded-2xl bg-white">
+        <div className="overflow-x-auto border border-[#E6E4DB] rounded-2xl bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#F6F6F4] text-xs font-medium text-[#575753] border-b border-[#E6E6E2]">
+            <thead className="bg-[#F2F1EB] text-xs font-medium text-[#5C5F66] border-b border-[#E6E4DB]">
               <tr>
                 <th className="py-3 px-4">Photograph</th>
                 <th className="py-3 px-4">Uploader</th>
@@ -368,7 +368,7 @@ export function AdminView({
                 <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E6E6E2]">
+            <tbody className="divide-y divide-[#E6E4DB]">
               {pins.map((pin) => (
                 <tr key={pin.id} className="hover:bg-[#FAFAF8]">
                   <td className="py-3 px-4">
@@ -382,14 +382,14 @@ export function AdminView({
                         alt={pin.title}
                         className="h-10 w-10 rounded-lg object-cover shrink-0"
                       />
-                      <span className="font-medium text-[#141413] group-hover:text-[#1B4D3E] truncate max-w-[240px]">
+                      <span className="font-medium text-[#202124] group-hover:text-[#7057F5] truncate max-w-[240px]">
                         {pin.title}
                       </span>
                     </button>
                   </td>
-                  <td className="py-3 px-4 text-[#575753]">@{pin.uploader.username}</td>
-                  <td className="py-3 px-4 text-[#575753]">{pin.categoryName}</td>
-                  <td className="py-3 px-4 text-[#575753] capitalize">{pin.visibility}</td>
+                  <td className="py-3 px-4 text-[#5C5F66]">@{pin.uploader.username}</td>
+                  <td className="py-3 px-4 text-[#5C5F66]">{pin.categoryName}</td>
+                  <td className="py-3 px-4 text-[#5C5F66] capitalize">{pin.visibility}</td>
                   <td className="py-3 px-4 text-right">
                     <button
                       type="button"
@@ -406,7 +406,7 @@ export function AdminView({
         </div>
       ) : tab === 'reports' ? (
         reports.length === 0 ? (
-          <p className="py-12 text-center text-sm text-[#575753]">
+          <p className="py-12 text-center text-sm text-[#5C5F66]">
             No reported photographs right now.
           </p>
         ) : (
@@ -414,7 +414,7 @@ export function AdminView({
             {reports.map((report) => (
               <div
                 key={report.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-white border border-[#E6E6E2] rounded-2xl"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-white border border-[#E6E4DB] rounded-2xl"
               >
                 <div className="flex items-start gap-3.5 min-w-0">
                   <SafeImage
@@ -423,11 +423,11 @@ export function AdminView({
                     className="h-14 w-14 rounded-lg object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#141413] truncate">{report.pinTitle}</p>
-                    <p className="text-xs text-[#575753] mt-0.5">{report.reason}</p>
+                    <p className="text-sm font-medium text-[#202124] truncate">{report.pinTitle}</p>
+                    <p className="text-xs text-[#5C5F66] mt-0.5">{report.reason}</p>
                     <p className="text-xs text-[#7A7A74] mt-1">
                       Reported by @{report.reporterUsername} · {formatRelativeTime(report.createdAt)}{' '}
-                      · Status: <span className="capitalize text-[#141413]">{report.status}</span>
+                      · Status: <span className="capitalize text-[#202124]">{report.status}</span>
                     </p>
                   </div>
                 </div>
@@ -436,7 +436,7 @@ export function AdminView({
                     <button
                       type="button"
                       onClick={() => handleResolveReport(report.id, 'dismiss')}
-                      className="px-3 py-1.5 text-xs font-medium text-[#575753] border border-[#E6E6E2] rounded-lg hover:bg-[#F6F6F4]"
+                      className="px-3 py-1.5 text-xs font-medium text-[#5C5F66] border border-[#E6E4DB] rounded-lg hover:bg-[#F2F1EB]"
                     >
                       Dismiss
                     </button>
@@ -457,39 +457,39 @@ export function AdminView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <form
             onSubmit={handleCreateCategory}
-            className="lg:col-span-4 p-6 bg-[#F6F6F4] border border-[#E6E6E2] rounded-2xl space-y-4 h-fit"
+            className="lg:col-span-4 p-6 bg-[#F2F1EB] border border-[#E6E4DB] rounded-2xl space-y-4 h-fit"
           >
-            <h2 className="text-sm font-semibold text-[#141413]">Add Category</h2>
+            <h2 className="text-sm font-semibold text-[#202124]">Add Category</h2>
             <input
               type="text"
               required
               value={newCatName}
               onChange={(e) => setNewCatName(e.target.value)}
               placeholder="Category name"
-              className="w-full px-3.5 py-2 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
             />
             <textarea
               rows={2}
               value={newCatDesc}
               onChange={(e) => setNewCatDesc(e.target.value)}
               placeholder="Short description"
-              className="w-full px-3.5 py-2 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
             />
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-sm font-medium text-white bg-[#1B4D3E] hover:bg-[#143B2F] rounded-lg"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-sm font-medium text-white bg-[#7057F5] hover:bg-[#5A40E6] rounded-lg"
             >
               <Plus className="h-4 w-4" />
               Add Category
             </button>
           </form>
 
-          <div className="lg:col-span-8 border border-[#E6E6E2] rounded-2xl overflow-hidden bg-white divide-y divide-[#E6E6E2]">
+          <div className="lg:col-span-8 border border-[#E6E4DB] rounded-2xl overflow-hidden bg-white divide-y divide-[#E6E4DB]">
             {categories.map((cat) => (
               <div key={cat.id} className="flex items-center justify-between gap-4 px-5 py-3.5">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#141413]">{cat.name}</p>
-                  <p className="text-xs text-[#575753] truncate">
+                  <p className="text-sm font-medium text-[#202124]">{cat.name}</p>
+                  <p className="text-xs text-[#5C5F66] truncate">
                     {cat.description || cat.slug} ·{' '}
                     <span className="tabular-nums">{cat.pinCount ?? 0} pins</span>
                   </p>

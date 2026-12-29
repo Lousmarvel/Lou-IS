@@ -1,6 +1,8 @@
 import type {
+  Achievement,
   AdminStats,
   AdminStatus,
+  Announcement,
   Answer,
   Attachment,
   Board,
@@ -13,15 +15,27 @@ import type {
   Community,
   CommunityPost,
   CompactAuthor,
+  ConversationSummary,
+  DirectMessage,
+  GameInvite,
+  GameRecord,
+  GameRoomDetail,
+  GameRoomSummary,
+  GameType,
+  GroupChatSummary,
   HomeFeedData,
+  LeaderboardEntry,
+  MindraAiMode,
   NotificationItem,
   Pin,
   PinVisibility,
+  PollItem,
   PublicUser,
   Question,
   RecommendedUser,
   ReportItem,
   SavedAnswerSummary,
+  ThemeMode,
   Thought,
   ThoughtCodeSnippet,
   ThoughtImage,
@@ -78,6 +92,8 @@ export function isSafeImageUrl(url: string | null | undefined): boolean {
   if (
     url.startsWith('/src/assets/images/') ||
     url.startsWith('/artwork/') ||
+    url.startsWith('/avatars/') ||
+    url.startsWith('/covers/') ||
     url.startsWith('/api/uploads/')
   ) {
     return !url.includes('..');
@@ -181,6 +197,7 @@ export const api = {
     bio?: string;
     academicInterests?: string[];
     avatarUrl?: string | null;
+    themePreference?: ThemeMode;
   }) =>
     request<{ user: PublicUser }>('/api/profile', {
       method: 'PATCH',
@@ -197,6 +214,26 @@ export const api = {
     request<{ attachment: Attachment }>('/api/upload-attachment', {
       method: 'POST',
       body: JSON.stringify({ dataUrl, name }),
+    }),
+  uploadAudio: (dataUrl: string, durationSec: number) =>
+    request<{ url: string; durationSec: number }>('/api/upload-audio', {
+      method: 'POST',
+      body: JSON.stringify({ dataUrl, durationSec }),
+    }),
+
+  // Presence & Mindra AI
+  getPresence: () => request<{ onlineUserIds: string[] }>('/api/presence'),
+  aiStatus: () => request<{ configured: boolean }>('/api/ai/status'),
+  aiAssist: (body: {
+    mode: MindraAiMode;
+    prompt: string;
+    context?: string;
+    targetLanguage?: string;
+    history?: Array<{ role: 'user' | 'assistant'; text: string }>;
+  }) =>
+    request<{ text: string; model: string }>('/api/ai/assist', {
+      method: 'POST',
+      body: JSON.stringify(body),
     }),
 
   // Home & Unified Search
@@ -424,7 +461,7 @@ export const api = {
     return request<{ items: BrainstormSession[] }>(`/api/brainstorms?${query.toString()}`);
   },
   getBrainstormDetail: (id: string) =>
-    request<{ session: BrainstormSession; ideas: BrainstormIdea[] }>(
+    request<{ session: BrainstormSession; ideas: BrainstormIdea[]; polls?: PollItem[] }>(
       `/api/brainstorms/${encodeURIComponent(id)}`
     ),
   createBrainstorm: (body: {
@@ -433,6 +470,8 @@ export const api = {
     categorySlug: string;
     tags?: string[];
     communityId?: string | null;
+    attachments?: Attachment[];
+    invitedUserIds?: string[];
   }) =>
     request<{ session: BrainstormSession }>('/api/brainstorms', {
       method: 'POST',
@@ -445,9 +484,29 @@ export const api = {
     }),
   deleteBrainstorm: (id: string) =>
     request<{ ok: boolean }>(`/api/brainstorms/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  inviteToThinkspace: (id: string, userId: string) =>
+    request<{ session: BrainstormSession }>(`/api/brainstorms/${encodeURIComponent(id)}/invite`, {
+      method: 'POST',
+      body: JSON.stringify({ userId }),
+    }),
+  createThinkspacePoll: (id: string, body: { question: string; options: string[] }) =>
+    request<{ poll: PollItem }>(`/api/brainstorms/${encodeURIComponent(id)}/polls`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  voteThinkspacePoll: (id: string, pollId: string, optionId: string) =>
+    request<{ poll: PollItem }>(
+      `/api/brainstorms/${encodeURIComponent(id)}/polls/${encodeURIComponent(pollId)}/vote`,
+      { method: 'POST', body: JSON.stringify({ optionId }) }
+    ),
+  togglePinThinkspaceFinding: (id: string, ideaId: string) =>
+    request<{ isPinned: boolean; pinnedIdeaIds: string[] }>(
+      `/api/brainstorms/${encodeURIComponent(id)}/findings`,
+      { method: 'POST', body: JSON.stringify({ ideaId }) }
+    ),
   addBrainstormIdea: (
     sessionId: string,
-    body: { title: string; body: string; approach: BrainstormApproach }
+    body: { title: string; body: string; approach: BrainstormApproach; attachments?: Attachment[] }
   ) =>
     request<{ idea: BrainstormIdea }>(`/api/brainstorms/${encodeURIComponent(sessionId)}/ideas`, {
       method: 'POST',
@@ -471,6 +530,8 @@ export const api = {
       questions: Question[];
       brainstorms: BrainstormSession[];
       members: CompactAuthor[];
+      announcements?: Announcement[];
+      polls?: PollItem[];
     }>(`/api/communities/${encodeURIComponent(slug)}`),
   createCommunity: (body: {
     name: string;
@@ -495,6 +556,26 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(body),
     }),
+  deleteCommunityPost: (id: string, postId: string) =>
+    request<{ ok: boolean }>(
+      `/api/communities/${encodeURIComponent(id)}/posts/${encodeURIComponent(postId)}`,
+      { method: 'DELETE' }
+    ),
+  createCommunityAnnouncement: (id: string, body: { title: string; body: string; pinned?: boolean }) =>
+    request<{ announcement: Announcement }>(
+      `/api/communities/${encodeURIComponent(id)}/announcements`,
+      { method: 'POST', body: JSON.stringify(body) }
+    ),
+  createCommunityPoll: (id: string, body: { question: string; options: string[] }) =>
+    request<{ poll: PollItem }>(`/api/communities/${encodeURIComponent(id)}/polls`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  voteCommunityPoll: (id: string, pollId: string, optionId: string) =>
+    request<{ poll: PollItem }>(
+      `/api/communities/${encodeURIComponent(id)}/polls/${encodeURIComponent(pollId)}/vote`,
+      { method: 'POST', body: JSON.stringify({ optionId }) }
+    ),
 
   // Boards / Collections
   listBoards: (mine = false) =>
@@ -535,7 +616,9 @@ export const api = {
       { method: 'POST', body: JSON.stringify({ itemType, itemId }) }
     ),
 
-  // Users & Follows
+  // Users, Directory & Follows
+  listUsers: (q?: string) =>
+    request<{ items: PublicUser[] }>(`/api/users${q ? `?q=${encodeURIComponent(q)}` : ''}`),
   getProfile: (username: string) =>
     request<{
       user: PublicUser;
@@ -554,12 +637,106 @@ export const api = {
         createdAt: string;
       }>;
       brainstorms: BrainstormSession[];
+      communities?: Community[];
+      achievements?: Achievement[];
     }>(`/api/users/${encodeURIComponent(username)}`),
   toggleFollow: (userId: string) =>
     request<{ isFollowing: boolean; followersCount: number }>(
       `/api/users/${encodeURIComponent(userId)}/follow`,
       { method: 'POST' }
     ),
+
+  // Direct Messages & Group Chats
+  listConversations: () =>
+    request<{ items: ConversationSummary[]; unreadTotal: number }>('/api/messages/conversations'),
+  searchMessages: (q: string) =>
+    request<{ items: DirectMessage[] }>(`/api/messages/search?q=${encodeURIComponent(q)}`),
+  getConversationMessages: (userId: string) =>
+    request<{ partner: PublicUser; messages: DirectMessage[] }>(
+      `/api/messages/${encodeURIComponent(userId)}`
+    ),
+  sendDirectMessage: (
+    userId: string,
+    body: string,
+    extras?: {
+      replyToId?: string | null;
+      attachments?: Attachment[];
+      audioUrl?: string | null;
+      audioDurationSec?: number | null;
+      gameInvite?: GameInvite | null;
+    }
+  ) =>
+    request<{ message: DirectMessage }>(`/api/messages/${encodeURIComponent(userId)}`, {
+      method: 'POST',
+      body: JSON.stringify({ body, ...extras }),
+    }),
+  reactToMessage: (messageId: string, emoji: string) =>
+    request<{ messageId: string; reactions: Record<string, string[]> }>(
+      `/api/messages/${encodeURIComponent(messageId)}/react`,
+      { method: 'POST', body: JSON.stringify({ emoji }) }
+    ),
+  listGroupChats: () => request<{ items: GroupChatSummary[] }>('/api/messages/groups'),
+  createGroupChat: (body: { name: string; description?: string; memberIds: string[] }) =>
+    request<{ group: GroupChatSummary }>('/api/messages/groups', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  getGroupMessages: (groupId: string) =>
+    request<{ group: GroupChatSummary; messages: DirectMessage[] }>(
+      `/api/messages/groups/${encodeURIComponent(groupId)}`
+    ),
+  sendGroupMessage: (
+    groupId: string,
+    body: string,
+    extras?: {
+      replyToId?: string | null;
+      attachments?: Attachment[];
+      audioUrl?: string | null;
+      audioDurationSec?: number | null;
+      gameInvite?: GameInvite | null;
+    }
+  ) =>
+    request<{ message: DirectMessage }>(`/api/messages/groups/${encodeURIComponent(groupId)}`, {
+      method: 'POST',
+      body: JSON.stringify({ body, ...extras }),
+    }),
+  addGroupMember: (groupId: string, userId: string) =>
+    request<{ group: GroupChatSummary }>(
+      `/api/messages/groups/${encodeURIComponent(groupId)}/members`,
+      { method: 'POST', body: JSON.stringify({ userId }) }
+    ),
+
+  // Games
+  listGameRooms: () => request<{ items: GameRoomSummary[] }>('/api/games/rooms'),
+  createGameRoom: (body: { gameType: GameType; mode: 'ai' | 'multiplayer'; maxPlayers?: number }) =>
+    request<{ room: GameRoomDetail }>('/api/games/rooms', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  getGameRoom: (idOrCode: string) =>
+    request<{ room: GameRoomDetail }>(`/api/games/rooms/${encodeURIComponent(idOrCode)}`),
+  joinGameRoom: (idOrCode: string) =>
+    request<{ room: GameRoomDetail }>(`/api/games/rooms/${encodeURIComponent(idOrCode)}/join`, {
+      method: 'POST',
+    }),
+  startGameRoom: (id: string) =>
+    request<{ room: GameRoomDetail }>(`/api/games/rooms/${encodeURIComponent(id)}/start`, {
+      method: 'POST',
+    }),
+  submitGameMove: (id: string, payload: Record<string, unknown>) =>
+    request<{ room: GameRoomDetail }>(`/api/games/rooms/${encodeURIComponent(id)}/move`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  resignGameRoom: (id: string) =>
+    request<{ room: GameRoomDetail }>(`/api/games/rooms/${encodeURIComponent(id)}/resign`, {
+      method: 'POST',
+    }),
+  checkWord: (word: string) =>
+    request<{ word: string; valid: boolean }>(`/api/games/check-word?word=${encodeURIComponent(word)}`),
+  gameHistory: (mine = false) =>
+    request<{ items: GameRecord[] }>(`/api/games/history${mine ? '?mine=true' : ''}`),
+  gamesLeaderboard: () => request<{ items: LeaderboardEntry[] }>('/api/games/leaderboard'),
 
   // Notifications
   listNotifications: () =>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" fill="none">
+    <rect width="600" height="460" fill="#202124"/>
+    <text x="40" y="48" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600" fill="#FAFAF7">Small-World Citation Graph</text>
+    <g stroke="#B9D8FF" stroke-opacity="0.35" stroke-width="1.5">
+      <line x1="160" y1="210" x2="280" y2="150"/><line x1="160" y1="210" x2="240" y2="310"/>
+      <line x1="280" y1="150" x2="420" y2="200"/><line x1="280" y1="150" x2="240" y2="310"/>
+      <line x1="420" y1="200" x2="465" y2="320"/><line x1="420" y1="200" x2="340" y2="290"/>
+      <line x1="240" y1="310" x2="340" y2="290"/><line x1="120" y1="330" x2="240" y2="310"/>
+      <line x1="160" y1="210" x2="465" y2="320" stroke="#C7F36B" stroke-opacity="0.85" stroke-dasharray="5 5"/>
+    </g>
+    <circle cx="160" cy="210" r="24" fill="#7057F5"/>
+    <circle cx="280" cy="150" r="30" fill="#C7F36B"/>
+    <circle cx="420" cy="200" r="26" fill="#B9D8FF"/>
+    <circle cx="240" cy="310" r="18" fill="#FAFAF7"/>
+    <circle cx="340" cy="290" r="14" fill="#7057F5"/>
+    <circle cx="465" cy="320" r="16" fill="#C7F36B"/>
+    <circle cx="120" cy="330" r="12" fill="#B9D8FF"/>
+    <text x="40" y="418" font-family="JetBrains Mono, monospace" font-size="11" fill="#C7F36B">Dashed lime edge: long-range shortcut collapses path length L ∝ log N</text>
+  </svg>

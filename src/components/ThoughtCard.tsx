@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   Bookmark,
+  BrainCircuit,
   Check,
   Copy,
   ExternalLink,
@@ -14,7 +15,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { api, formatRelativeTime, isSafeHttpUrl } from '../lib/api';
-import type { PublicUser, SaveTarget, Thought } from '../types';
+import type { MindraAiContext, PublicUser, SaveTarget, Thought } from '../types';
 import { Avatar } from './Avatar';
 import { MathBlock } from './MathBlock';
 import { SafeImage } from './SafeImage';
@@ -29,6 +30,7 @@ interface ThoughtCardProps {
   onOpenSave: (target: SaveTarget) => void;
   onUpdated: (thought: Thought) => void;
   onDeleted?: (thoughtId: string) => void;
+  onAskAi?: (ctx: MindraAiContext) => void;
   onRequireAuth: () => void;
   onToast: (message: string) => void;
   showThreadLine?: boolean;
@@ -48,7 +50,7 @@ function renderThoughtBody(text: string, onOpenTopic: (topic: string) => void) {
             e.stopPropagation();
             onOpenTopic(clean);
           }}
-          className="text-[#1B4D3E] hover:underline font-medium"
+          className="text-[#7057F5] hover:underline font-medium"
         >
           {part}
         </button>
@@ -68,6 +70,7 @@ export function ThoughtCard({
   onOpenSave,
   onUpdated,
   onDeleted,
+  onAskAi,
   onRequireAuth,
   onToast,
   showThreadLine = false,
@@ -148,7 +151,7 @@ export function ThoughtCard({
 
   const handleShare = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    const shareText = `"${thought.body.slice(0, 120)}" — @${thought.author.username} on VISTARA`;
+    const shareText = `"${thought.body.slice(0, 120)}" — @${thought.author.username} on MINDRA`;
     try {
       await navigator.clipboard.writeText(shareText);
       onToast('Thought snippet copied to clipboard.');
@@ -202,8 +205,8 @@ export function ThoughtCard({
     <article
       className={`group bg-white transition-colors ${
         isDetailMain
-          ? 'p-6 border border-[#E6E6E2] rounded-2xl'
-          : 'px-5 py-5 border border-[#E6E6E2] rounded-2xl hover:border-[#CFCFC8]'
+          ? 'p-6 border border-[#E6E4DB] rounded-2xl'
+          : 'px-5 py-5 border border-[#E6E4DB] rounded-2xl hover:border-[#CFCFC8]'
       }`}
     >
       <div className="flex gap-3.5">
@@ -214,11 +217,11 @@ export function ThoughtCard({
               e.stopPropagation();
               onOpenProfile(thought.author.username);
             }}
-            className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]/40"
+            className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7057F5]/40"
           >
             <Avatar src={thought.author.avatarUrl} name={thought.author.displayName} size="md" />
           </button>
-          {showThreadLine && <div className="w-px flex-1 bg-[#E6E6E2] mt-2" />}
+          {showThreadLine && <div className="w-px flex-1 bg-[#E6E4DB] mt-2" />}
         </div>
 
         <div className="flex-1 min-w-0 space-y-3">
@@ -231,7 +234,7 @@ export function ThoughtCard({
                   e.stopPropagation();
                   onOpenProfile(thought.author.username);
                 }}
-                className="font-semibold text-[#141413] hover:text-[#1B4D3E] truncate"
+                className="font-semibold text-[#202124] hover:text-[#7057F5] truncate"
               >
                 {thought.author.displayName}
               </button>
@@ -239,7 +242,7 @@ export function ThoughtCard({
               <span aria-hidden="true" className="text-xs text-[#C2C2BA]">·</span>
               <span className="text-xs text-[#7A7A74]">{formatRelativeTime(thought.createdAt)}</span>
               <span aria-hidden="true" className="text-xs text-[#C2C2BA]">·</span>
-              <span className="text-xs text-[#575753]">{thought.categoryName}</span>
+              <span className="text-xs text-[#5C5F66]">{thought.categoryName}</span>
             </div>
 
             {currentUser && currentUser.id !== thought.authorId && !isDetailMain && (
@@ -248,8 +251,8 @@ export function ThoughtCard({
                 onClick={handleFollowToggle}
                 className={`text-xs font-medium whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg transition-colors ${
                   thought.isFollowingAuthor
-                    ? 'text-[#575753] hover:text-[#141413]'
-                    : 'text-[#1B4D3E] hover:bg-[#EEF5F2]'
+                    ? 'text-[#5C5F66] hover:text-[#202124]'
+                    : 'text-[#7057F5] hover:bg-[#EEF5F2]'
                 }`}
               >
                 {thought.isFollowingAuthor ? 'Following' : 'Follow'}
@@ -280,7 +283,7 @@ export function ThoughtCard({
                 <div
                   key={`${img.url}-${idx}`}
                   onClick={() => !isDetailMain && onOpenThread(thought.id)}
-                  className={`overflow-hidden rounded-xl bg-[#F6F6F4] border border-[#E6E6E2] cursor-pointer ${
+                  className={`overflow-hidden rounded-xl bg-[#F2F1EB] border border-[#E6E4DB] cursor-pointer ${
                     thought.images.length === 3 && idx === 0
                       ? 'row-span-2 aspect-[4/5]'
                       : thought.images.length === 1
@@ -330,8 +333,8 @@ export function ThoughtCard({
 
           {/* Poll */}
           {thought.poll && (
-            <div className="p-4 rounded-xl bg-[#FAFAF8] border border-[#E6E6E2] space-y-2.5">
-              <p className="text-sm font-medium text-[#141413]">{thought.poll.question}</p>
+            <div className="p-4 rounded-xl bg-[#FAFAF8] border border-[#E6E4DB] space-y-2.5">
+              <p className="text-sm font-medium text-[#202124]">{thought.poll.question}</p>
               <div className="space-y-2">
                 {thought.poll.options.map((opt) => {
                   const showResults = Boolean(thought.poll?.userOptionId || thought.poll?.isExpired);
@@ -344,14 +347,14 @@ export function ThoughtCard({
                       onClick={() => void handlePollVote(opt.id)}
                       className={`relative w-full text-left px-3.5 py-2.5 rounded-lg border text-xs overflow-hidden transition-colors ${
                         isSelected
-                          ? 'border-[#1B4D3E] bg-white font-semibold text-[#141413]'
-                          : 'border-[#E6E6E2] bg-white hover:border-[#1B4D3E]/50 text-[#2F2F2C]'
+                          ? 'border-[#7057F5] bg-white font-semibold text-[#202124]'
+                          : 'border-[#E6E4DB] bg-white hover:border-[#7057F5]/50 text-[#2F2F2C]'
                       }`}
                     >
                       {showResults && (
                         <div
                           className={`absolute inset-y-0 left-0 transition-all duration-300 ${
-                            isSelected ? 'bg-[#1B4D3E]/15' : 'bg-[#ECECE7]'
+                            isSelected ? 'bg-[#7057F5]/15' : 'bg-[#ECECE7]'
                           }`}
                           style={{ width: `${opt.percentage}%` }}
                           aria-hidden="true"
@@ -360,7 +363,7 @@ export function ThoughtCard({
                       <div className="relative flex items-center justify-between gap-3">
                         <span>{opt.text}</span>
                         {showResults && (
-                          <span className="tabular-nums font-medium text-[#141413]">
+                          <span className="tabular-nums font-medium text-[#202124]">
                             {opt.percentage}%
                           </span>
                         )}
@@ -384,17 +387,17 @@ export function ThoughtCard({
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="block p-3.5 rounded-xl bg-[#FAFAF8] border border-[#E6E6E2] hover:border-[#1B4D3E]/50 transition-colors"
+              className="block p-3.5 rounded-xl bg-[#FAFAF8] border border-[#E6E4DB] hover:border-[#7057F5]/50 transition-colors"
             >
-              <div className="flex items-center justify-between gap-2 text-[11px] text-[#575753]">
+              <div className="flex items-center justify-between gap-2 text-[11px] text-[#5C5F66]">
                 <span>{safeLink.domain}</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" />
               </div>
-              <p className="mt-1 text-sm font-medium text-[#141413] line-clamp-1">
+              <p className="mt-1 text-sm font-medium text-[#202124] line-clamp-1">
                 {safeLink.title}
               </p>
               {safeLink.summary && (
-                <p className="mt-0.5 text-xs text-[#575753] line-clamp-2">{safeLink.summary}</p>
+                <p className="mt-0.5 text-xs text-[#5C5F66] line-clamp-2">{safeLink.summary}</p>
               )}
             </a>
           )}
@@ -407,15 +410,15 @@ export function ThoughtCard({
                 e.stopPropagation();
                 onOpenThread(thought.quotedThought!.id);
               }}
-              className="w-full text-left p-3.5 rounded-xl bg-[#FAFAF8] border border-[#E6E6E2] hover:border-[#1B4D3E]/40 transition-colors space-y-1.5"
+              className="w-full text-left p-3.5 rounded-xl bg-[#FAFAF8] border border-[#E6E4DB] hover:border-[#7057F5]/40 transition-colors space-y-1.5"
             >
-              <div className="flex items-center gap-2 text-xs text-[#575753]">
+              <div className="flex items-center gap-2 text-xs text-[#5C5F66]">
                 <Avatar
                   src={thought.quotedThought.author.avatarUrl}
                   name={thought.quotedThought.author.displayName}
                   size="sm"
                 />
-                <span className="font-medium text-[#141413]">
+                <span className="font-medium text-[#202124]">
                   {thought.quotedThought.author.displayName}
                 </span>
                 <span>@{thought.quotedThought.author.username}</span>
@@ -430,7 +433,7 @@ export function ThoughtCard({
 
           {/* Quiet inline topic list (zero pill clutter) */}
           {thought.topics.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#575753]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5C5F66]">
               {thought.topics.map((topic) => (
                 <button
                   key={topic}
@@ -439,7 +442,7 @@ export function ThoughtCard({
                     e.stopPropagation();
                     onOpenTopic(topic);
                   }}
-                  className="hover:text-[#1B4D3E] hover:underline"
+                  className="hover:text-[#7057F5] hover:underline"
                 >
                   #{topic}
                 </button>
@@ -449,30 +452,30 @@ export function ThoughtCard({
 
           {/* Engagement Statistics on detail view */}
           {isDetailMain && (
-            <div className="pt-3 border-t border-[#E6E6E2] flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#575753] tabular-nums">
+            <div className="pt-3 border-t border-[#E6E4DB] flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5C5F66] tabular-nums">
               <span>
-                <strong className="font-semibold text-[#141413]">{thought.viewsCount}</strong> views
+                <strong className="font-semibold text-[#202124]">{thought.viewsCount}</strong> views
               </span>
               <span>
-                <strong className="font-semibold text-[#141413]">{thought.repliesCount}</strong> replies
+                <strong className="font-semibold text-[#202124]">{thought.repliesCount}</strong> replies
               </span>
               <span>
-                <strong className="font-semibold text-[#141413]">{thought.repostsCount}</strong> reposts
+                <strong className="font-semibold text-[#202124]">{thought.repostsCount}</strong> reposts
               </span>
               <span>
-                <strong className="font-semibold text-[#141413]">{thought.quotesCount}</strong> quotes
+                <strong className="font-semibold text-[#202124]">{thought.quotesCount}</strong> quotes
               </span>
               <span>
-                <strong className="font-semibold text-[#141413]">{thought.likesCount}</strong> likes
+                <strong className="font-semibold text-[#202124]">{thought.likesCount}</strong> likes
               </span>
               <span>
-                <strong className="font-semibold text-[#141413]">{thought.bookmarksCount}</strong> bookmarks
+                <strong className="font-semibold text-[#202124]">{thought.bookmarksCount}</strong> bookmarks
               </span>
             </div>
           )}
 
           {/* Action Bar */}
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#575753]">
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C5F66]">
             <div className="flex items-center gap-1 sm:gap-2">
               <button
                 type="button"
@@ -481,7 +484,7 @@ export function ThoughtCard({
                   onOpenThread(thought.id);
                 }}
                 aria-label="Reply and view thread"
-                className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg hover:bg-[#F6F6F4] hover:text-[#141413] transition-colors tabular-nums"
+                className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg hover:bg-[#F2F1EB] hover:text-[#202124] transition-colors tabular-nums"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>{thought.repliesCount}</span>
@@ -492,7 +495,7 @@ export function ThoughtCard({
                 onClick={handleRepost}
                 aria-label="Repost"
                 className={`inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg hover:bg-[#EEF5F2] transition-colors tabular-nums ${
-                  thought.isReposted ? 'text-[#1B4D3E] font-medium' : 'hover:text-[#1B4D3E]'
+                  thought.isReposted ? 'text-[#7057F5] font-medium' : 'hover:text-[#7057F5]'
                 }`}
               >
                 <Repeat2 className="h-4 w-4" />
@@ -507,7 +510,7 @@ export function ThoughtCard({
                   onQuote(thought);
                 }}
                 aria-label="Quote with commentary"
-                className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg hover:bg-[#F6F6F4] hover:text-[#141413] transition-colors tabular-nums"
+                className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg hover:bg-[#F2F1EB] hover:text-[#202124] transition-colors tabular-nums"
               >
                 <Quote className="h-3.5 w-3.5" />
                 <span>{thought.quotesCount}</span>
@@ -533,7 +536,7 @@ export function ThoughtCard({
                 aria-label="Bookmark thought"
                 title="Bookmark"
                 className={`p-1.5 rounded-lg hover:bg-[#EEF5F2] transition-colors ${
-                  thought.isBookmarked ? 'text-[#1B4D3E]' : 'hover:text-[#1B4D3E]'
+                  thought.isBookmarked ? 'text-[#7057F5]' : 'hover:text-[#7057F5]'
                 }`}
               >
                 <Bookmark className={`h-4 w-4 ${thought.isBookmarked ? 'fill-current' : ''}`} />
@@ -553,7 +556,7 @@ export function ThoughtCard({
                 }}
                 aria-label="Save to collection"
                 title="Save to collection"
-                className="p-1.5 rounded-lg hover:bg-[#F6F6F4] hover:text-[#141413] transition-colors"
+                className="p-1.5 rounded-lg hover:bg-[#F2F1EB] hover:text-[#202124] transition-colors"
               >
                 <FolderPlus className="h-4 w-4" />
               </button>
@@ -563,10 +566,29 @@ export function ThoughtCard({
                 onClick={handleShare}
                 aria-label="Share thought"
                 title="Copy share snippet"
-                className="p-1.5 rounded-lg hover:bg-[#F6F6F4] hover:text-[#141413] transition-colors"
+                className="p-1.5 rounded-lg hover:bg-[#F2F1EB] hover:text-[#202124] transition-colors"
               >
                 <Share2 className="h-4 w-4" />
               </button>
+
+              {onAskAi && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onAskAi({
+                      title: `Thought by @${thought.author.username}`,
+                      content: thought.body,
+                      defaultMode: 'breakdown',
+                    });
+                  }}
+                  aria-label="Explore with Mindra AI"
+                  title="Explore with Mindra AI"
+                  className="p-1.5 rounded-lg hover:bg-[#7057F5]/10 hover:text-[#7057F5] transition-colors"
+                >
+                  <BrainCircuit className="h-4 w-4" />
+                </button>
+              )}
 
               {canDelete ? (
                 <button
@@ -588,7 +610,7 @@ export function ThoughtCard({
                   }}
                   aria-label="Report thought"
                   title="Report"
-                  className="p-1.5 rounded-lg hover:bg-[#F6F6F4] hover:text-[#141413] transition-colors"
+                  className="p-1.5 rounded-lg hover:bg-[#F2F1EB] hover:text-[#202124] transition-colors"
                 >
                   <Flag className="h-3.5 w-3.5" />
                 </button>
@@ -603,11 +625,11 @@ export function ThoughtCard({
                 value={reportReason}
                 onChange={(e) => setReportReason(e.target.value)}
                 placeholder="Reason for reporting..."
-                className="flex-1 px-3 py-1.5 text-xs border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#1B4D3E]"
+                className="flex-1 px-3 py-1.5 text-xs border border-[#E6E4DB] rounded-lg focus:outline-none focus:border-[#7057F5]"
               />
               <button
                 type="submit"
-                className="px-3 py-1.5 text-xs font-medium text-white bg-[#141413] rounded-lg"
+                className="px-3 py-1.5 text-xs font-medium text-white bg-[#202124] rounded-lg"
               >
                 Submit
               </button>

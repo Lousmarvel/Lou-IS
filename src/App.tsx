@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { AdminView } from './components/AdminView';
+import { AppShell } from './components/AppShell';
 import { AuthModal } from './components/AuthModal';
 import { BrainstormView } from './components/BrainstormView';
 import { CollectionsView } from './components/CollectionsView';
 import { CommunitiesView } from './components/CommunitiesView';
-import { Header } from './components/Header';
+import { CreatePostModal } from './components/CreatePostModal';
+import { GamesView } from './components/GamesView';
 import { HomeView } from './components/HomeView';
+import { MessagesView } from './components/MessagesView';
+import { MindraAIPanel } from './components/MindraAIPanel';
 import { NotificationsView } from './components/NotificationsView';
 import { PinCard } from './components/PinCard';
 import { PinDetailModal } from './components/PinDetailModal';
@@ -17,7 +21,18 @@ import { SaveBoardModal } from './components/SaveBoardModal';
 import { ThoughtsView } from './components/ThoughtsView';
 import { UploadView } from './components/UploadView';
 import { api, setAuthToken } from './lib/api';
-import type { AppView, Category, Pin, PublicUser, SaveTarget, Thought } from './types';
+import { realtime } from './lib/realtime';
+import { applyTheme, getGuestTheme, getInitialTheme, getStoredUserTheme } from './lib/theme';
+import type {
+  AppView,
+  Category,
+  MindraAiContext,
+  Pin,
+  PublicUser,
+  SaveTarget,
+  ThemeMode,
+  Thought,
+} from './types';
 
 export default function App() {
   const [user, setUser] = useState<PublicUser | null>(null);
@@ -37,18 +52,64 @@ export default function App() {
   const [feedError, setFeedError] = useState<string | null>(null);
 
   const [unreadCount, setUnreadCount] = useState(0);
+  const [unreadMessages, setUnreadMessages] = useState(0);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createTab, setCreateTab] = useState<'thought' | 'visual' | 'question' | 'brainstorm'>('thought');
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [activePinId, setActivePinId] = useState<string | null>(null);
   const [saveTarget, setSaveTarget] = useState<SaveTarget | null>(null);
   const [quoteTarget, setQuoteTarget] = useState<Thought | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiContext, setAiContext] = useState<MindraAiContext | null>(null);
+  const [onlineUserIds, setOnlineUserIds] = useState<Set<string>>(() => new Set());
 
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const lastUserIdRef = useRef<string | null>(null);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
   }, []);
+
+  useEffect(() => {
+    applyTheme(theme, { userId: user?.id ?? null, saveGuest: !user });
+  }, [theme, user?.id]);
+
+  // Apply each user's saved theme preference whenever switching accounts
+  useEffect(() => {
+    const nextUserId = user?.id ?? null;
+    if (nextUserId === lastUserIdRef.current) return;
+    lastUserIdRef.current = nextUserId;
+    if (user) {
+      const preferred = user.themePreference ?? getStoredUserTheme(user.id) ?? getGuestTheme();
+      setTheme(preferred);
+    } else {
+      setTheme(getGuestTheme());
+    }
+  }, [user]);
+
+  const handleSetTheme = useCallback(
+    async (next: ThemeMode) => {
+      setTheme(next);
+      applyTheme(next, { userId: user?.id ?? null, saveGuest: !user });
+      if (!user) return;
+      if (user.themePreference === next) return;
+      setUser((prev) => (prev ? { ...prev, themePreference: next } : prev));
+      try {
+        const { user: updated } = await api.updateProfile({ themePreference: next });
+        setUser(updated);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Could not save theme preference.');
+      }
+    },
+    [user, showToast]
+  );
+
+  const handleToggleTheme = useCallback(() => {
+    void handleSetTheme(theme === 'dark' ? 'light' : 'dark');
+  }, [theme, handleSetTheme]);
 
   useEffect(() => {
     if (!toast) return;
@@ -69,14 +130,42 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const unsubPresence = realtime.onPresence((ids) => {
+      setOnlineUserIds(new Set(ids));
+    });
     if (!user) {
       setUnreadCount(0);
-      return;
+      setUnreadMessages(0);
+      realtime.disconnect();
+      return () => {
+        unsubPresence();
+      };
     }
+    realtime.connect();
     api
       .listNotifications()
       .then((res) => setUnreadCount(res.unreadCount))
       .catch(() => {});
+    api
+      .listConversations()
+      .then((res) => setUnreadMessages(res.unreadTotal))
+      .catch(() => {});
+
+    const unsubNotif = realtime.on('notification:new', () => {
+      setUnreadCount((prev) => prev + 1);
+    });
+    const unsubDm = realtime.on('dm:message', () => {
+      api
+        .listConversations()
+        .then((res) => setUnreadMessages(res.unreadTotal))
+        .catch(() => {});
+    });
+
+    return () => {
+      unsubPresence();
+      unsubNotif();
+      unsubDm();
+    };
   }, [user]);
 
   useEffect(() => {
@@ -211,31 +300,47 @@ export default function App() {
 
   const openProfile = (username: string) => navigate({ kind: 'profile', username });
 
-  return (
-    <div className="min-h-screen flex flex-col bg-white text-[#141413]">
-      <Header
-        view={view}
-        user={user}
-        unreadCount={unreadCount}
-        onNavigate={navigate}
-        onOpenAuth={openAuth}
-      />
+  const openCreate = (tab: 'thought' | 'visual' | 'question' | 'brainstorm' = 'thought') => {
+    setCreateTab(tab);
+    setCreateOpen(true);
+  };
 
-      <main className="flex-1">
-        {view.kind === 'home' && (
-          <HomeView
-            user={user}
-            categories={categories}
-            onNavigate={navigate}
-            onOpenPin={(id) => setActivePinId(id)}
-            onOpenSave={(target) => (user ? setSaveTarget(target) : openAuth('login'))}
-            onToggleLikePin={handleToggleLike}
-            onQuoteThought={(th) => (user ? setQuoteTarget(th) : openAuth('login'))}
-            onOpenProfile={openProfile}
-            onRequireAuth={() => openAuth('login')}
-            onToast={showToast}
-          />
-        )}
+  const handleOpenAi = useCallback((ctx?: MindraAiContext) => {
+    if (ctx) {
+      setAiContext(ctx);
+    }
+    setAiOpen(true);
+  }, []);
+
+  return (
+    <AppShell
+      view={view}
+      user={user}
+      unreadNotifications={unreadCount}
+      unreadMessages={unreadMessages}
+      theme={theme}
+      onToggleTheme={handleToggleTheme}
+      onNavigate={navigate}
+      onOpenAuth={openAuth}
+      onOpenCreate={openCreate}
+      onOpenAi={() => handleOpenAi()}
+    >
+      {(view.kind === 'home' || view.kind === 'following') && (
+        <HomeView
+          user={user}
+          categories={categories}
+          initialFilter={view.kind === 'following' ? 'following' : 'for_you'}
+          onNavigate={navigate}
+          onOpenPin={(id) => setActivePinId(id)}
+          onOpenSave={(target) => (user ? setSaveTarget(target) : openAuth('login'))}
+          onToggleLikePin={handleToggleLike}
+          onQuoteThought={(th) => (user ? setQuoteTarget(th) : openAuth('login'))}
+          onOpenProfile={openProfile}
+          onAskAi={handleOpenAi}
+          onRequireAuth={() => openAuth('login')}
+          onToast={showToast}
+        />
+      )}
 
         {(view.kind === 'thoughts' || view.kind === 'thought') && (
           <ThoughtsView
@@ -260,45 +365,45 @@ export default function App() {
             <section className="space-y-6">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div className="max-w-xl">
-                  <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#141413] leading-[1.1]">
-                    Visual Discovery Archive
+                  <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#202124] leading-[1.1]">
+                    Visual Discovery
                   </h1>
-                  <p className="mt-2 text-sm sm:text-base text-[#575753]">
-                    Explore photographs, diagrams, study plates, and design references across twelve disciplines.
+                  <p className="mt-1.5 text-sm text-[#5C5F66]">
+                    Photographs, scientific diagrams, reference plates, and field studies.
                   </p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
                   <div className="relative flex-1 sm:w-80">
-                    <Search className="h-4 w-4 text-[#7A7A74] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Search className="h-4 w-4 text-[#5C5F66] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="search"
                       value={searchInput}
                       onChange={(e) => setSearchInput(e.target.value)}
-                      placeholder="Search images, tags, or creators..."
+                      placeholder="Search visuals, tags, or creators..."
                       aria-label="Search images, tags, or creators"
-                      className="w-full pl-10 pr-9 py-2.5 text-sm bg-[#F6F6F4] border border-transparent focus:border-[#1B4D3E] focus:bg-white rounded-xl focus:outline-none transition-colors"
+                      className="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-[#E6E4DB] focus:border-[#7057F5] rounded-full focus:outline-none focus:ring-2 focus:ring-[#7057F5]/20 transition-colors"
                     />
                     {searchInput && (
                       <button
                         type="button"
                         onClick={() => setSearchInput('')}
                         aria-label="Clear search"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#7A7A74] hover:text-[#141413]"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#5C5F66] hover:text-[#202124]"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1 p-1 bg-[#F6F6F4] rounded-xl shrink-0">
+                  <div className="flex items-center gap-1 p-1 bg-[#F2F1EB] rounded-full shrink-0">
                     <button
                       type="button"
                       onClick={() => setSort('trending')}
-                      className={`flex-1 sm:flex-none px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
+                      className={`flex-1 sm:flex-none px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap ${
                         sort === 'trending'
-                          ? 'bg-white text-[#141413] shadow-sm'
-                          : 'text-[#575753] hover:text-[#141413]'
+                          ? 'bg-white text-[#202124] shadow-sm'
+                          : 'text-[#5C5F66] hover:text-[#202124]'
                       }`}
                     >
                       Trending
@@ -306,10 +411,10 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setSort('latest')}
-                      className={`flex-1 sm:flex-none px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
+                      className={`flex-1 sm:flex-none px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap ${
                         sort === 'latest'
-                          ? 'bg-white text-[#141413] shadow-sm'
-                          : 'text-[#575753] hover:text-[#141413]'
+                          ? 'bg-white text-[#202124] shadow-sm'
+                          : 'text-[#5C5F66] hover:text-[#202124]'
                       }`}
                     >
                       Latest
@@ -319,7 +424,7 @@ export default function App() {
               </div>
 
               <div
-                className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-[#E6E6E2]"
+                className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-[#E6E4DB]"
                 role="tablist"
                 aria-label="Filter by category"
               >
@@ -328,10 +433,10 @@ export default function App() {
                   role="tab"
                   aria-selected={activeCategory === 'all'}
                   onClick={() => setActiveCategory('all')}
-                  className={`pb-3 px-1 mr-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     activeCategory === 'all'
-                      ? 'border-[#1B4D3E] text-[#141413]'
-                      : 'border-transparent text-[#575753] hover:text-[#141413]'
+                      ? 'bg-[#202124] text-[#FAFAF7]'
+                      : 'bg-[#F2F1EB] text-[#5C5F66] hover:text-[#202124]'
                   }`}
                 >
                   All
@@ -343,10 +448,10 @@ export default function App() {
                     role="tab"
                     aria-selected={activeCategory === cat.slug}
                     onClick={() => setActiveCategory(cat.slug)}
-                    className={`pb-3 px-1 mr-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                       activeCategory === cat.slug
-                        ? 'border-[#1B4D3E] text-[#141413]'
-                        : 'border-transparent text-[#575753] hover:text-[#141413]'
+                        ? 'bg-[#202124] text-[#FAFAF7]'
+                        : 'bg-[#F2F1EB] text-[#5C5F66] hover:text-[#202124]'
                     }`}
                   >
                     {cat.name}
@@ -370,7 +475,7 @@ export default function App() {
                     setSearchInput('');
                     setActiveCategory('all');
                   }}
-                  className="font-medium text-[#1B4D3E] hover:underline"
+                  className="font-semibold text-[#7057F5] hover:underline"
                 >
                   Reset filters
                 </button>
@@ -394,7 +499,7 @@ export default function App() {
               </div>
             ) : pins.length === 0 ? (
               <div className="py-20 text-center space-y-3">
-                <p className="font-display text-2xl font-semibold text-[#141413]">
+                <p className="font-display text-2xl font-bold text-[#202124]">
                   No matching inspiration found
                 </p>
                 <button
@@ -403,7 +508,7 @@ export default function App() {
                     setSearchInput('');
                     setActiveCategory('all');
                   }}
-                  className="mt-2 px-4 py-2 text-sm font-medium text-white bg-[#1B4D3E] rounded-lg hover:bg-[#143B2F]"
+                  className="mt-2 px-4 py-2 text-sm font-semibold text-white bg-[#7057F5] rounded-xl hover:bg-[#5A40E6]"
                 >
                   Browse All
                 </button>
@@ -429,7 +534,7 @@ export default function App() {
                       type="button"
                       disabled={loadingMore}
                       onClick={() => void fetchPins(page + 1, true)}
-                      className="px-6 py-2.5 text-sm font-medium text-[#141413] bg-[#F6F6F4] hover:bg-[#ECECE7] border border-[#E6E6E2] rounded-lg transition-colors"
+                      className="px-6 py-2.5 text-sm font-semibold text-[#202124] bg-[#F2F1EB] hover:bg-[#E6E4DB] border border-[#E6E4DB] rounded-xl transition-colors"
                     >
                       {loadingMore ? 'Loading more...' : 'Load More'}
                     </button>
@@ -455,6 +560,7 @@ export default function App() {
             onOpenProfile={openProfile}
             onOpenCommunity={(slug) => navigate({ kind: 'community', slug })}
             onOpenSave={(target) => (user ? setSaveTarget(target) : openAuth('login'))}
+            onAskAi={handleOpenAi}
             onRequireAuth={() => openAuth('login')}
             onToast={showToast}
           />
@@ -470,6 +576,7 @@ export default function App() {
             }
             onOpenProfile={openProfile}
             onOpenSave={(target) => (user ? setSaveTarget(target) : openAuth('login'))}
+            onAskAi={handleOpenAi}
             onRequireAuth={() => openAuth('login')}
             onToast={showToast}
           />
@@ -535,10 +642,36 @@ export default function App() {
           />
         )}
 
+        {view.kind === 'messages' && (
+          <MessagesView
+            user={user}
+            initialPartnerId={view.partnerId}
+            initialGroupId={view.groupId}
+            onlineUserIds={onlineUserIds}
+            onNavigateProfile={openProfile}
+            onOpenGame={(roomId) => navigate({ kind: 'games', roomId })}
+            onRequireAuth={() => openAuth('login')}
+            onUnreadChange={setUnreadMessages}
+            onToast={showToast}
+          />
+        )}
+
+        {view.kind === 'games' && (
+          <GamesView
+            user={user}
+            initialRoomId={view.roomId}
+            initialGameType={view.gameType}
+            onNavigate={navigate}
+            onRequireAuth={() => openAuth('login')}
+          />
+        )}
+
         {view.kind === 'profile' && (
           <ProfileView
             username={view.username}
             currentUser={user}
+            theme={theme}
+            onSetTheme={(mode) => void handleSetTheme(mode)}
             onUserUpdated={setUser}
             onSignOut={handleSignOut}
             onOpenPin={(id) => setActivePinId(id)}
@@ -546,10 +679,12 @@ export default function App() {
             onOpenTopic={(topic) => navigate({ kind: 'thoughts', topic })}
             onOpenQuestion={(id) => navigate({ kind: 'question', id })}
             onOpenBrainstorm={(id) => navigate({ kind: 'brainstorm-session', id })}
+            onOpenCommunity={(slug) => navigate({ kind: 'community', slug })}
             onToggleLike={handleToggleLike}
             onOpenSave={handleOpenSavePin}
             onOpenProfile={openProfile}
             onOpenBoard={(boardId) => navigate({ kind: 'collection', id: boardId })}
+            onMessageUser={(partnerId) => navigate({ kind: 'messages', partnerId })}
             onOpenAdmin={() => navigate({ kind: 'admin' })}
             onRequireAuth={() => openAuth('login')}
             onToast={showToast}
@@ -567,37 +702,6 @@ export default function App() {
             onToast={showToast}
           />
         )}
-      </main>
-
-      <footer className="border-t border-[#E6E6E2] bg-white">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#575753]">
-          <span className="font-display text-sm font-semibold text-[#141413]">VISTARA</span>
-          <div className="flex flex-wrap items-center justify-center gap-5">
-            <button type="button" onClick={() => navigate({ kind: 'home' })} className="hover:text-[#141413]">
-              Home
-            </button>
-            <button type="button" onClick={() => navigate({ kind: 'thoughts' })} className="hover:text-[#141413]">
-              Thoughts
-            </button>
-            <button type="button" onClick={() => navigate({ kind: 'explore' })} className="hover:text-[#141413]">
-              Explore
-            </button>
-            <button type="button" onClick={() => navigate({ kind: 'questions' })} className="hover:text-[#141413]">
-              Questions
-            </button>
-            <button type="button" onClick={() => navigate({ kind: 'brainstorm' })} className="hover:text-[#141413]">
-              Brainstorm
-            </button>
-            <button type="button" onClick={() => navigate({ kind: 'communities' })} className="hover:text-[#141413]">
-              Communities
-            </button>
-            <button type="button" onClick={() => navigate({ kind: 'admin' })} className="hover:text-[#141413]">
-              Admin
-            </button>
-          </div>
-          <span>Visual discovery, thoughts &amp; collaborative learning</span>
-        </div>
-      </footer>
 
       <AuthModal
         open={authModalOpen}
@@ -606,6 +710,21 @@ export default function App() {
         onAuthenticated={(signedInUser) => {
           setUser(signedInUser);
           showToast(`Welcome, ${signedInUser.displayName}.`);
+        }}
+      />
+
+      <CreatePostModal
+        open={createOpen}
+        initialTab={createTab}
+        user={user}
+        categories={categories}
+        onClose={() => setCreateOpen(false)}
+        onNavigate={navigate}
+        onRequireAuth={() => openAuth('login')}
+        onToast={showToast}
+        onThoughtCreated={(created) => {
+          showToast('Thought published.');
+          navigate({ kind: 'thought', id: created.id });
         }}
       />
 
@@ -645,14 +764,23 @@ export default function App() {
         onToast={showToast}
       />
 
+      <MindraAIPanel
+        open={aiOpen}
+        onClose={() => setAiOpen(false)}
+        context={aiContext}
+        onClearContext={() => setAiContext(null)}
+        user={user}
+        onRequireAuth={() => openAuth('login')}
+      />
+
       {toast && (
         <div
           role="status"
-          className="fixed bottom-5 right-5 z-50 px-4 py-2.5 bg-[#141413] text-white text-xs font-medium rounded-xl shadow-lg animate-fade-in"
+          className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-[#202124] text-[#FAFAF7] text-xs font-semibold rounded-xl shadow-lg animate-fade-in"
         >
           {toast}
         </div>
       )}
-    </div>
+    </AppShell>
   );
 }

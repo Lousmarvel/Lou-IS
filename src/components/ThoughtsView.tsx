@@ -71,7 +71,7 @@ function NestedReplyBranch({
     <div className={depth > 0 ? 'pl-4 sm:pl-8 mt-3 relative' : 'mt-4'}>
       {depth > 0 && (
         <div
-          className="absolute left-1.5 sm:left-3.5 top-0 bottom-4 w-px bg-[#E6E6E2]"
+          className="absolute left-1.5 sm:left-3.5 top-0 bottom-4 w-px bg-[#E6E4DB]"
           aria-hidden="true"
         />
       )}
@@ -98,7 +98,7 @@ function NestedReplyBranch({
               if (!currentUser) return onRequireAuth();
               setReplyingToId(replyingToId === localThought.id ? null : localThought.id);
             }}
-            className="text-xs font-medium text-[#1B4D3E] hover:underline"
+            className="text-xs font-medium text-[#7057F5] hover:underline"
           >
             {replyingToId === localThought.id ? 'Cancel reply' : 'Reply to this branch'}
           </button>
@@ -291,16 +291,16 @@ export function ThoughtsView({
         <button
           type="button"
           onClick={() => onSelectThought(null)}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#575753] hover:text-[#141413]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5C5F66] hover:text-[#202124]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Thoughts
         </button>
 
         {loadingThread ? (
-          <p className="text-sm text-[#575753] py-12 text-center">Loading conversation thread...</p>
+          <p className="text-sm text-[#5C5F66] py-12 text-center">Loading conversation thread...</p>
         ) : !threadDetail ? (
-          <p className="text-sm text-[#575753] py-12 text-center">Thought thread not found.</p>
+          <p className="text-sm text-[#5C5F66] py-12 text-center">Thought thread not found.</p>
         ) : (
           <div className="space-y-4">
             {/* Ancestors for nested hierarchy context */}
@@ -372,11 +372,11 @@ export function ThoughtsView({
 
             {/* Nested Threaded Replies */}
             <section className="pt-4 space-y-2">
-              <h2 className="font-display text-xl font-semibold text-[#141413]">
+              <h2 className="font-display text-xl font-semibold text-[#202124]">
                 Conversation Thread ({threadDetail.thought.repliesCount})
               </h2>
               {threadDetail.replies.length === 0 ? (
-                <p className="text-sm text-[#575753] py-8 text-center bg-[#FAFAF8] border border-[#E6E6E2] rounded-2xl">
+                <p className="text-sm text-[#5C5F66] py-8 text-center bg-[#FAFAF8] border border-[#E6E4DB] rounded-2xl">
                   No replies yet. Start the discussion above.
                 </p>
               ) : (
@@ -420,10 +420,10 @@ export function ThoughtsView({
         <div className="lg:col-span-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#141413]">
+              <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#202124]">
                 Thoughts
               </h1>
-              <p className="mt-1 text-sm text-[#575753]">
+              <p className="mt-1 text-sm text-[#5C5F66]">
                 Short observations, equations, code notes, polls, and threaded intellectual conversations.
               </p>
             </div>
@@ -435,14 +435,14 @@ export function ThoughtsView({
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search thoughts or #topics..."
                 aria-label="Search thoughts"
-                className="w-full pl-9 pr-8 py-2 text-xs bg-[#F6F6F4] border border-transparent focus:border-[#1B4D3E] focus:bg-white rounded-xl focus:outline-none"
+                className="w-full pl-9 pr-8 py-2 text-xs bg-[#F2F1EB] border border-transparent focus:border-[#7057F5] focus:bg-white rounded-xl focus:outline-none"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => setSearchInput('')}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#7A7A74] hover:text-[#141413]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#7A7A74] hover:text-[#202124]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -465,7 +465,7 @@ export function ThoughtsView({
 
           {/* Feed Mode & Subject Tabs */}
           <div className="space-y-3">
-            <div className="flex items-center gap-1 p-1 bg-[#F6F6F4] rounded-xl overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-1 p-1 bg-[#F2F1EB] rounded-xl overflow-x-auto no-scrollbar">
               {(
                 [
                   ['for_you', 'For You'],
@@ -485,8 +485,8 @@ export function ThoughtsView({
                   }}
                   className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                     feedMode === mode
-                      ? 'bg-white text-[#141413] shadow-sm'
-                      : 'text-[#575753] hover:text-[#141413]'
+                      ? 'bg-white text-[#202124] shadow-sm'
+                      : 'text-[#5C5F66] hover:text-[#202124]'
                   }`}
                 >
                   {label}
@@ -494,14 +494,14 @@ export function ThoughtsView({
               ))}
             </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-[#E6E6E2] pb-1">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-[#E6E4DB] pb-1">
               <button
                 type="button"
                 onClick={() => setActiveCategory('all')}
                 className={`pb-2 px-1 mr-2 text-xs font-medium border-b-2 whitespace-nowrap shrink-0 ${
                   activeCategory === 'all'
-                    ? 'border-[#1B4D3E] text-[#141413]'
-                    : 'border-transparent text-[#575753] hover:text-[#141413]'
+                    ? 'border-[#7057F5] text-[#202124]'
+                    : 'border-transparent text-[#5C5F66] hover:text-[#202124]'
                 }`}
               >
                 All Subjects
@@ -513,8 +513,8 @@ export function ThoughtsView({
                   onClick={() => setActiveCategory(cat.slug)}
                   className={`pb-2 px-1 mr-2 text-xs font-medium border-b-2 whitespace-nowrap shrink-0 ${
                     activeCategory === cat.slug
-                      ? 'border-[#1B4D3E] text-[#141413]'
-                      : 'border-transparent text-[#575753] hover:text-[#141413]'
+                      ? 'border-[#7057F5] text-[#202124]'
+                      : 'border-transparent text-[#5C5F66] hover:text-[#202124]'
                   }`}
                 >
                   {cat.name}
@@ -525,8 +525,8 @@ export function ThoughtsView({
 
           {/* Active Topic Filter Bar */}
           {activeTopic && (
-            <div className="flex items-center justify-between gap-4 px-4 py-3 bg-[#FAFAF8] border border-[#E6E6E2] rounded-xl">
-              <div className="text-sm text-[#141413]">
+            <div className="flex items-center justify-between gap-4 px-4 py-3 bg-[#FAFAF8] border border-[#E6E4DB] rounded-xl">
+              <div className="text-sm text-[#202124]">
                 Topic stream: <strong className="font-semibold">#{activeTopic}</strong>
               </div>
               <div className="flex items-center gap-2">
@@ -535,8 +535,8 @@ export function ThoughtsView({
                   onClick={() => void handleToggleTopic(activeTopic)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
                     isFollowingActiveTopic
-                      ? 'bg-[#EEF5F2] text-[#1B4D3E] border border-[#C7DDD4]'
-                      : 'bg-[#1B4D3E] text-white hover:bg-[#143B2F]'
+                      ? 'bg-[#EEF5F2] text-[#7057F5] border border-[#C7DDD4]'
+                      : 'bg-[#7057F5] text-white hover:bg-[#5A40E6]'
                   }`}
                 >
                   {isFollowingActiveTopic ? 'Following topic' : 'Follow topic'}
@@ -547,7 +547,7 @@ export function ThoughtsView({
                     setActiveTopic(undefined);
                     onSelectTopic(undefined);
                   }}
-                  className="text-xs text-[#575753] hover:text-[#141413]"
+                  className="text-xs text-[#5C5F66] hover:text-[#202124]"
                 >
                   Clear
                 </button>
@@ -557,13 +557,13 @@ export function ThoughtsView({
 
           {/* Thoughts Stream */}
           {loading ? (
-            <div className="py-12 text-center text-sm text-[#575753]">Loading thoughts...</div>
+            <div className="py-12 text-center text-sm text-[#5C5F66]">Loading thoughts...</div>
           ) : thoughts.length === 0 ? (
-            <div className="py-14 px-6 text-center bg-[#FAFAF8] border border-[#E6E6E2] rounded-2xl space-y-2">
-              <p className="font-display text-xl font-semibold text-[#141413]">
+            <div className="py-14 px-6 text-center bg-[#FAFAF8] border border-[#E6E4DB] rounded-2xl space-y-2">
+              <p className="font-display text-xl font-semibold text-[#202124]">
                 No matching thoughts yet
               </p>
-              <p className="text-xs text-[#575753]">
+              <p className="text-xs text-[#5C5F66]">
                 {feedMode === 'following'
                   ? 'Follow more authors or topics in the discovery rail to personalize this stream.'
                   : feedMode === 'bookmarked'
@@ -602,11 +602,11 @@ export function ThoughtsView({
         {/* Right Discovery Rail */}
         <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
           {/* Trending Topics */}
-          <section className="p-5 bg-[#FAFAF8] border border-[#E6E6E2] rounded-2xl space-y-4">
-            <h2 className="font-display text-lg font-semibold text-[#141413]">
+          <section className="p-5 bg-[#FAFAF8] border border-[#E6E4DB] rounded-2xl space-y-4">
+            <h2 className="font-display text-lg font-semibold text-[#202124]">
               Trending Topics
             </h2>
-            <div className="divide-y divide-[#E6E6E2]">
+            <div className="divide-y divide-[#E6E4DB]">
               {trendingTopics.map((item) => (
                 <div key={item.topic} className="py-2.5 flex items-center justify-between gap-3">
                   <button
@@ -614,7 +614,7 @@ export function ThoughtsView({
                     onClick={() => handleOpenTopic(item.topic)}
                     className="text-left min-w-0 group"
                   >
-                    <p className="text-sm font-medium text-[#141413] group-hover:text-[#1B4D3E] truncate">
+                    <p className="text-sm font-medium text-[#202124] group-hover:text-[#7057F5] truncate">
                       #{item.topic}
                     </p>
                     <p className="text-[11px] text-[#7A7A74] tabular-nums">
@@ -626,8 +626,8 @@ export function ThoughtsView({
                     onClick={() => void handleToggleTopic(item.topic)}
                     className={`px-2.5 py-1 text-[11px] font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                       item.isFollowing
-                        ? 'bg-white text-[#1B4D3E] border border-[#C7DDD4]'
-                        : 'text-[#1B4D3E] hover:bg-[#EEF5F2]'
+                        ? 'bg-white text-[#7057F5] border border-[#C7DDD4]'
+                        : 'text-[#7057F5] hover:bg-[#EEF5F2]'
                     }`}
                   >
                     {item.isFollowing ? 'Following' : 'Follow'}
@@ -639,15 +639,15 @@ export function ThoughtsView({
 
           {/* Followed Topics Personalization */}
           {user && followedTopics.length > 0 && (
-            <section className="p-5 bg-white border border-[#E6E6E2] rounded-2xl space-y-3">
-              <h2 className="text-sm font-semibold text-[#141413]">Topics You Follow</h2>
+            <section className="p-5 bg-white border border-[#E6E4DB] rounded-2xl space-y-3">
+              <h2 className="text-sm font-semibold text-[#202124]">Topics You Follow</h2>
               <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs">
                 {followedTopics.map((tp) => (
                   <button
                     key={tp}
                     type="button"
                     onClick={() => handleOpenTopic(tp)}
-                    className="text-[#1B4D3E] hover:underline font-medium"
+                    className="text-[#7057F5] hover:underline font-medium"
                   >
                     #{tp}
                   </button>
@@ -657,8 +657,8 @@ export function ThoughtsView({
           )}
 
           {/* Recommended Thinkers */}
-          <section className="p-5 bg-white border border-[#E6E6E2] rounded-2xl space-y-4">
-            <h2 className="font-display text-lg font-semibold text-[#141413]">
+          <section className="p-5 bg-white border border-[#E6E4DB] rounded-2xl space-y-4">
+            <h2 className="font-display text-lg font-semibold text-[#202124]">
               Recommended Scholars
             </h2>
             <div className="space-y-3.5">
@@ -671,7 +671,7 @@ export function ThoughtsView({
                   >
                     <Avatar src={person.avatarUrl} name={person.displayName} size="sm" />
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-[#141413] group-hover:text-[#1B4D3E] truncate">
+                      <p className="text-sm font-medium text-[#202124] group-hover:text-[#7057F5] truncate">
                         {person.displayName}
                       </p>
                       <p className="text-[11px] text-[#7A7A74] truncate tabular-nums">
@@ -684,8 +684,8 @@ export function ThoughtsView({
                     onClick={() => void handleFollowRecommended(person)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                       person.isFollowing
-                        ? 'bg-[#F6F6F4] text-[#141413] border border-[#E6E6E2]'
-                        : 'bg-[#1B4D3E] text-white hover:bg-[#143B2F]'
+                        ? 'bg-[#F2F1EB] text-[#202124] border border-[#E6E4DB]'
+                        : 'bg-[#7057F5] text-white hover:bg-[#5A40E6]'
                     }`}
                   >
                     {person.isFollowing ? 'Following' : 'Follow'}

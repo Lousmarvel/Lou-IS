@@ -7,11 +7,17 @@ import {
   createThoughtsSeedData,
   type BrainstormApproach,
   type DatabaseState,
+  type GameType,
+  type StoredAnnouncement,
   type StoredAttachment,
   type StoredBoard,
   type StoredCategory,
+  type StoredGameInvite,
+  type StoredGameRecord,
+  type StoredGroupChat,
   type StoredNotificationType,
   type StoredPin,
+  type StoredPollItem,
   type StoredSavedItem,
   type StoredThought,
   type StoredThoughtCode,
@@ -19,6 +25,7 @@ import {
   type StoredThoughtLink,
   type StoredUser,
 } from './seed.ts';
+import { createNetworkExpansionSeed } from './networkSeed.ts';
 import {
   generateOpaqueToken,
   generateResetCode,
@@ -43,6 +50,17 @@ const ALLOWED_DOC_MIME = new Map<string, string>([
   ['text/plain', '.txt'],
   ['text/markdown', '.md'],
   ['text/csv', '.csv'],
+]);
+const ALLOWED_AUDIO_MIME = new Map<string, string>([
+  ['audio/webm', '.webm'],
+  ['audio/ogg', '.ogg'],
+  ['audio/mp4', '.mp4'],
+  ['audio/mpeg', '.mp3'],
+  ['audio/mp3', '.mp3'],
+  ['audio/wav', '.wav'],
+  ['audio/x-wav', '.wav'],
+  ['audio/m4a', '.m4a'],
+  ['audio/x-m4a', '.m4a'],
 ]);
 
 function ensureDirectories() {
@@ -122,6 +140,218 @@ function migrateState(parsed: DatabaseState): { state: DatabaseState; changed: b
     }
   }
 
+  if (!Array.isArray(parsed.messages)) {
+    parsed.messages = [];
+    changed = true;
+  }
+
+  // Non-destructive expansion seed: add 36 realistic fictional demo accounts + 100+ posts
+  const ORIGINAL_DEMO_IDS = new Set(['u-clara', 'u-amara', 'u-kenji', 'u-mateo', 'u-sofia', 'u-henrik']);
+  const ORIGINAL_COVERS: Record<string, string> = {
+    'u-clara': '/covers/cov_1.svg',
+    'u-amara': '/covers/cov_2.svg',
+    'u-kenji': '/covers/cov_3.svg',
+    'u-mateo': '/covers/cov_4.svg',
+    'u-sofia': '/covers/cov_5.svg',
+    'u-henrik': '/covers/cov_6.svg',
+  };
+  for (const user of parsed.users) {
+    if (ORIGINAL_DEMO_IDS.has(user.id)) {
+      if (!user.isDemo) {
+        user.isDemo = true;
+        changed = true;
+      }
+      if (!user.coverUrl && ORIGINAL_COVERS[user.id]) {
+        user.coverUrl = ORIGINAL_COVERS[user.id];
+        changed = true;
+      }
+    }
+  }
+
+  if (parsed.networkSeedVersion !== 2) {
+    const exp = createNetworkExpansionSeed();
+    const catSlugs = new Set(parsed.categories.map((c) => c.slug));
+    for (const c of exp.categories) {
+      if (!catSlugs.has(c.slug)) {
+        parsed.categories.push(c);
+        catSlugs.add(c.slug);
+      }
+    }
+    const userIds = new Set(parsed.users.map((u) => u.id));
+    const userEmails = new Set(parsed.users.map((u) => u.email.toLowerCase()));
+    const userNames = new Set(parsed.users.map((u) => u.username.toLowerCase()));
+    for (const u of exp.users) {
+      if (!userIds.has(u.id) && !userEmails.has(u.email.toLowerCase()) && !userNames.has(u.username.toLowerCase())) {
+        parsed.users.push(u);
+        userIds.add(u.id);
+        userEmails.add(u.email.toLowerCase());
+        userNames.add(u.username.toLowerCase());
+      }
+    }
+    const pinIds = new Set(parsed.pins.map((p) => p.id));
+    for (const p of exp.pins) {
+      if (!pinIds.has(p.id)) parsed.pins.push(p);
+    }
+    const likeKeys = new Set(parsed.likes.map((l) => `${l.userId}:${l.pinId}`));
+    for (const l of exp.likes) {
+      const k = `${l.userId}:${l.pinId}`;
+      if (!likeKeys.has(k)) parsed.likes.push(l);
+    }
+    const commentIds = new Set(parsed.comments.map((c) => c.id));
+    for (const c of exp.comments) {
+      if (!commentIds.has(c.id)) parsed.comments.push(c);
+    }
+    const boardIds = new Set(parsed.boards.map((b) => b.id));
+    for (const b of exp.boards) {
+      if (!boardIds.has(b.id)) parsed.boards.push(b);
+    }
+    const followKeys = new Set(parsed.follows.map((f) => `${f.followerId}->${f.followingId}`));
+    for (const f of exp.follows) {
+      const k = `${f.followerId}->${f.followingId}`;
+      if (!followKeys.has(k)) parsed.follows.push(f);
+    }
+    const qArr = (parsed.questions = Array.isArray(parsed.questions) ? parsed.questions : []);
+    const qIds = new Set(qArr.map((q) => q.id));
+    for (const q of exp.questions) if (!qIds.has(q.id)) qArr.push(q);
+
+    const aArr = (parsed.answers = Array.isArray(parsed.answers) ? parsed.answers : []);
+    const aIds = new Set(aArr.map((a) => a.id));
+    for (const a of exp.answers) if (!aIds.has(a.id)) aArr.push(a);
+
+    const tcArr = (parsed.threadComments = Array.isArray(parsed.threadComments) ? parsed.threadComments : []);
+    const tcIds = new Set(tcArr.map((tc) => tc.id));
+    for (const tc of exp.threadComments) if (!tcIds.has(tc.id)) tcArr.push(tc);
+
+    const vArr = (parsed.votes = Array.isArray(parsed.votes) ? parsed.votes : []);
+    const vKeys = new Set(vArr.map((v) => `${v.userId}:${v.targetType}:${v.targetId}`));
+    for (const v of exp.votes) {
+      const k = `${v.userId}:${v.targetType}:${v.targetId}`;
+      if (!vKeys.has(k)) vArr.push(v);
+    }
+
+    const bsArr = (parsed.brainstormSessions = Array.isArray(parsed.brainstormSessions) ? parsed.brainstormSessions : []);
+    const bsIds = new Set(bsArr.map((s) => s.id));
+    for (const s of exp.brainstormSessions) if (!bsIds.has(s.id)) bsArr.push(s);
+
+    const biArr = (parsed.brainstormIdeas = Array.isArray(parsed.brainstormIdeas) ? parsed.brainstormIdeas : []);
+    const biIds = new Set(biArr.map((i) => i.id));
+    for (const i of exp.brainstormIdeas) if (!biIds.has(i.id)) biArr.push(i);
+
+    const brArr = (parsed.brainstormReplies = Array.isArray(parsed.brainstormReplies) ? parsed.brainstormReplies : []);
+    const brIds = new Set(brArr.map((r) => r.id));
+    for (const r of exp.brainstormReplies) if (!brIds.has(r.id)) brArr.push(r);
+
+    const cArr = (parsed.communities = Array.isArray(parsed.communities) ? parsed.communities : []);
+    const cIds = new Set(cArr.map((c) => c.id));
+    for (const c of exp.communities) if (!cIds.has(c.id)) cArr.push(c);
+
+    const cmArr = (parsed.communityMembers = Array.isArray(parsed.communityMembers) ? parsed.communityMembers : []);
+    const cmKeys = new Set(cmArr.map((m) => `${m.communityId}:${m.userId}`));
+    for (const m of exp.communityMembers) {
+      const k = `${m.communityId}:${m.userId}`;
+      if (!cmKeys.has(k)) cmArr.push(m);
+    }
+
+    const cpArr = (parsed.communityPosts = Array.isArray(parsed.communityPosts) ? parsed.communityPosts : []);
+    const cpIds = new Set(cpArr.map((p) => p.id));
+    for (const p of exp.communityPosts) if (!cpIds.has(p.id)) cpArr.push(p);
+
+    const thArr = (parsed.thoughts = Array.isArray(parsed.thoughts) ? parsed.thoughts : []);
+    const thIds = new Set(thArr.map((t) => t.id));
+    for (const t of exp.thoughts) if (!thIds.has(t.id)) thArr.push(t);
+
+    const tlArr = (parsed.thoughtLikes = Array.isArray(parsed.thoughtLikes) ? parsed.thoughtLikes : []);
+    const tlKeys = new Set(tlArr.map((l) => `${l.userId}:${l.thoughtId}`));
+    for (const l of exp.thoughtLikes) {
+      const k = `${l.userId}:${l.thoughtId}`;
+      if (!tlKeys.has(k)) tlArr.push(l);
+    }
+
+    const trArr = (parsed.thoughtReposts = Array.isArray(parsed.thoughtReposts) ? parsed.thoughtReposts : []);
+    const trKeys = new Set(trArr.map((r) => `${r.userId}:${r.thoughtId}`));
+    for (const r of exp.thoughtReposts) {
+      const k = `${r.userId}:${r.thoughtId}`;
+      if (!trKeys.has(k)) trArr.push(r);
+    }
+
+    const tbArr = (parsed.thoughtBookmarks = Array.isArray(parsed.thoughtBookmarks) ? parsed.thoughtBookmarks : []);
+    const tbKeys = new Set(tbArr.map((b) => `${b.userId}:${b.thoughtId}`));
+    for (const b of exp.thoughtBookmarks) {
+      const k = `${b.userId}:${b.thoughtId}`;
+      if (!tbKeys.has(k)) tbArr.push(b);
+    }
+
+    const pvArr = (parsed.pollVotes = Array.isArray(parsed.pollVotes) ? parsed.pollVotes : []);
+    const pvKeys = new Set(pvArr.map((v) => `${v.userId}:${v.thoughtId}`));
+    for (const v of exp.pollVotes) {
+      const k = `${v.userId}:${v.thoughtId}`;
+      if (!pvKeys.has(k)) pvArr.push(v);
+    }
+
+    const tfArr = (parsed.topicFollows = Array.isArray(parsed.topicFollows) ? parsed.topicFollows : []);
+    const tfKeys = new Set(tfArr.map((t) => `${t.userId}:${t.topic}`));
+    for (const t of exp.topicFollows) {
+      const k = `${t.userId}:${t.topic}`;
+      if (!tfKeys.has(k)) tfArr.push(t);
+    }
+
+    const msgArr = (parsed.messages = Array.isArray(parsed.messages) ? parsed.messages : []);
+    const msgIds = new Set(msgArr.map((m) => m.id));
+    for (const m of exp.messages) if (!msgIds.has(m.id)) msgArr.push(m);
+
+    parsed.networkSeedVersion = 2;
+    changed = true;
+  }
+
+  if (!Array.isArray(parsed.groupChats)) {
+    parsed.groupChats = [];
+    changed = true;
+  }
+  if (!Array.isArray(parsed.gameRecords)) {
+    parsed.gameRecords = [];
+    changed = true;
+  }
+
+  // Ensure core subject communities exist non-destructively
+  const comArr = (parsed.communities = Array.isArray(parsed.communities) ? parsed.communities : []);
+  const coreSubjects: Array<{ slug: string; name: string; categorySlug: string; description: string }> = [
+    { slug: 'physics', name: 'Physics', categorySlug: 'science', description: 'Classical mechanics, quantum foundations, relativity, and experimental thought problems.' },
+    { slug: 'mathematics', name: 'Mathematics', categorySlug: 'mathematics', description: 'Proofs, number theory, topology, probability, and elegant visual intuition.' },
+    { slug: 'computer-science', name: 'Computer Science', categorySlug: 'technology', description: 'Algorithms, systems architecture, distributed computing, and theoretical CS.' },
+    { slug: 'engineering', name: 'Engineering', categorySlug: 'engineering', description: 'Structural, electrical, mechanical, and materials design discussions.' },
+    { slug: 'medicine', name: 'Medicine', categorySlug: 'science', description: 'Biomedical research, public health, clinical reasoning, and life sciences.' },
+    { slug: 'philosophy', name: 'Philosophy', categorySlug: 'philosophy', description: 'Epistemology, ethics, logic, philosophy of mind, and great debates.' },
+    { slug: 'economics', name: 'Economics', categorySlug: 'economics', description: 'Incentives, game theory, macroeconomics, markets, and policy trade-offs.' },
+    { slug: 'design', name: 'Design', categorySlug: 'design', description: 'Industrial, typographic, architectural, and human-centered interface craft.' },
+    { slug: 'humanities', name: 'Humanities', categorySlug: 'literature', description: 'History, literature, linguistics, art history, and cultural inquiry.' },
+  ];
+  const existingComSlugs = new Set(comArr.map((c) => c.slug.toLowerCase()));
+  const existingComNames = new Set(comArr.map((c) => c.name.toLowerCase()));
+  const defaultCreatorId = parsed.users[0]?.id ?? 'u-clara';
+  const availableCatSlugs = new Set(parsed.categories.map((c) => c.slug));
+  for (const subj of coreSubjects) {
+    if (!existingComSlugs.has(subj.slug) && !existingComNames.has(subj.name.toLowerCase())) {
+      const catSlug = availableCatSlugs.has(subj.categorySlug)
+        ? subj.categorySlug
+        : parsed.categories[0]?.slug ?? 'science';
+      comArr.push({
+        id: `com-core-${subj.slug}`,
+        slug: subj.slug,
+        name: subj.name,
+        description: subj.description,
+        categorySlug: catSlug,
+        creatorId: defaultCreatorId,
+        guidelines: 'Be curious, cite reasoning or sources, and challenge ideas constructively.',
+        announcements: [],
+        polls: [],
+        createdAt: new Date().toISOString(),
+      });
+      existingComSlugs.add(subj.slug);
+      existingComNames.add(subj.name.toLowerCase());
+      changed = true;
+    }
+  }
+
   return { state: parsed, changed };
 }
 
@@ -129,8 +359,9 @@ function loadState(): DatabaseState {
   ensureDirectories();
   if (!fs.existsSync(DB_FILE)) {
     const seeded = createSeedState();
-    saveState(seeded);
-    return seeded;
+    const { state } = migrateState(seeded);
+    saveState(state);
+    return state;
   }
   try {
     const raw = fs.readFileSync(DB_FILE, 'utf8');
@@ -227,6 +458,18 @@ function tfList() {
 function cpList() {
   if (!db.communityPosts) db.communityPosts = [];
   return db.communityPosts;
+}
+function msgList() {
+  if (!db.messages) db.messages = [];
+  return db.messages;
+}
+function gcList() {
+  if (!db.groupChats) db.groupChats = [];
+  return db.groupChats;
+}
+function grList() {
+  if (!db.gameRecords) db.gameRecords = [];
+  return db.gameRecords;
 }
 
 function adjustReputation(userId: string, delta: number) {
@@ -346,8 +589,36 @@ export function saveUploadedAttachmentDataUrl(dataUrl: string, originalName: str
   };
 }
 
+export function saveUploadedAudioDataUrl(dataUrl: string, durationSec?: number): { url: string; durationSec: number } {
+  ensureDirectories();
+  if (typeof dataUrl !== 'string') {
+    throw new Error('Invalid audio payload.');
+  }
+  const match = dataUrl.match(/^data:([^;,]+)(?:;[^,]*)?;base64,([A-Za-z0-9+/=]+)$/);
+  if (!match) {
+    throw new Error('Unsupported voice recording format.');
+  }
+  const mime = match[1].toLowerCase().trim();
+  const ext = ALLOWED_AUDIO_MIME.get(mime);
+  if (!ext) {
+    throw new Error('Unsupported audio format. Please record WebM, OGG, MP4, MP3, or WAV.');
+  }
+  const buffer = Buffer.from(match[2], 'base64');
+  if (buffer.length === 0 || buffer.length > MAX_UPLOAD_BYTES) {
+    throw new Error('Voice message must be smaller than 8 MB.');
+  }
+  const filename = `${crypto.randomUUID()}${ext}`;
+  const targetPath = path.resolve(UPLOADS_DIR, filename);
+  if (!targetPath.startsWith(UPLOADS_DIR + path.sep)) {
+    throw new Error('Invalid upload target path.');
+  }
+  fs.writeFileSync(targetPath, buffer);
+  const safeDuration = Math.max(1, Math.min(300, Math.round(Number(durationSec) || 1)));
+  return { url: `/api/uploads/${filename}`, durationSec: safeDuration };
+}
+
 export function resolveSafeUploadPath(filename: string): string | null {
-  if (!/^[a-f0-9-]+\.(jpg|png|webp|gif|pdf|txt|md|csv)$/i.test(filename)) {
+  if (!/^[a-f0-9-]+\.(jpg|png|webp|gif|pdf|txt|md|csv|webm|ogg|mp4|mp3|m4a|wav)$/i.test(filename)) {
     return null;
   }
   const resolved = path.resolve(UPLOADS_DIR, filename);
@@ -366,6 +637,8 @@ export function isSafeAssetUrl(url: string | null | undefined): boolean {
   if (
     url.startsWith('/src/assets/images/') ||
     url.startsWith('/artwork/') ||
+    url.startsWith('/avatars/') ||
+    url.startsWith('/covers/') ||
     url.startsWith('/api/uploads/')
   ) {
     return !url.includes('..');
@@ -398,6 +671,7 @@ function compactUser(u?: StoredUser) {
       displayName: 'Creator',
       avatarUrl: null,
       reputation: 0,
+      isDemo: false,
     };
   }
   return {
@@ -406,6 +680,7 @@ function compactUser(u?: StoredUser) {
     displayName: u.displayName,
     avatarUrl: isSafeAssetUrl(u.avatarUrl) ? u.avatarUrl : null,
     reputation: u.reputation ?? 0,
+    isDemo: Boolean(u.isDemo),
   };
 }
 
@@ -434,10 +709,15 @@ export function toPublicUser(user: StoredUser, viewerId?: string | null) {
     displayName: user.displayName,
     bio: user.bio,
     avatarUrl: isSafeAssetUrl(user.avatarUrl) ? user.avatarUrl : null,
+    coverUrl: isSafeAssetUrl(user.coverUrl) ? user.coverUrl : null,
     role: user.role,
     suspended: user.suspended,
     reputation: user.reputation ?? 0,
     academicInterests: user.academicInterests ?? [],
+    isDemo: Boolean(user.isDemo),
+    ...(user.themePreference === 'dark' || user.themePreference === 'light'
+      ? { themePreference: user.themePreference }
+      : {}),
     followersCount,
     followingCount,
     pinsCount,
@@ -482,6 +762,7 @@ export function toPinDto(pin: StoredPin, viewerId?: string | null) {
     savesCount,
     isLiked,
     savedBoardIds,
+    isDemo: Boolean(pin.isDemo),
     createdAt: pin.createdAt,
     updatedAt: pin.updatedAt,
   };
@@ -734,6 +1015,7 @@ export function updateProfile(
     bio?: string;
     avatarUrl?: string | null;
     academicInterests?: string[];
+    themePreference?: 'light' | 'dark';
   }
 ) {
   const user = db.users.find((u) => u.id === userId);
@@ -769,6 +1051,9 @@ export function updateProfile(
     user.avatarUrl = null;
   } else if (typeof input.avatarUrl === 'string' && isSafeAssetUrl(input.avatarUrl)) {
     user.avatarUrl = input.avatarUrl;
+  }
+  if (input.themePreference === 'light' || input.themePreference === 'dark') {
+    user.themePreference = input.themePreference;
   }
 
   persist();
@@ -1241,6 +1526,7 @@ function toQuestionDto(q: NonNullable<DatabaseState['questions']>[number], viewe
     voteScore: votes.score,
     userVote: votes.userVote,
     savedBoardIds: savedBoardIdsForItem('question', q.id, viewerId),
+    isDemo: Boolean(q.isDemo),
     createdAt: q.createdAt,
     updatedAt: q.updatedAt,
   };
@@ -1635,6 +1921,29 @@ export function castVote(
 
 /* ---------- Brainstorm Sessions ---------- */
 
+function toPollDto(poll: StoredPollItem, viewerId?: string | null) {
+  const userMap = getUserMap();
+  const totalVotes = poll.options.reduce((sum, o) => sum + o.voterIds.length, 0);
+  const userOptionId = viewerId
+    ? poll.options.find((o) => o.voterIds.includes(viewerId))?.id ?? null
+    : null;
+  return {
+    id: poll.id,
+    question: poll.question,
+    authorId: poll.authorId,
+    author: compactUser(userMap.get(poll.authorId)),
+    totalVotes,
+    userOptionId,
+    options: poll.options.map((o) => ({
+      id: o.id,
+      text: o.text,
+      votesCount: o.voterIds.length,
+      percentage: totalVotes > 0 ? Math.round((o.voterIds.length / totalVotes) * 100) : 0,
+    })),
+    createdAt: poll.createdAt,
+  };
+}
+
 function toBrainstormSummary(
   session: NonNullable<DatabaseState['brainstormSessions']>[number],
   viewerId?: string | null
@@ -1646,8 +1955,11 @@ function toBrainstormSummary(
   const participantIds = new Set<string>([session.authorId]);
   for (const idea of ideas) participantIds.add(idea.authorId);
   for (const r of brList().filter((x) => x.sessionId === session.id)) participantIds.add(r.authorId);
+  const invitedUserIds = Array.isArray(session.invitedUserIds) ? session.invitedUserIds : [];
+  for (const uid of invitedUserIds) participantIds.add(uid);
 
   const community = session.communityId ? comMap.get(session.communityId) : null;
+  const pinnedIdeaIds = Array.isArray(session.pinnedIdeaIds) ? session.pinnedIdeaIds : [];
 
   return {
     id: session.id,
@@ -1663,7 +1975,14 @@ function toBrainstormSummary(
     status: session.status,
     ideasCount: ideas.length,
     participantsCount: participantIds.size,
+    invitedUserIds,
+    invitedUsers: invitedUserIds.map((uid) => compactUser(userMap.get(uid))).filter((u) => u.id !== 'deleted'),
+    attachments: (session.attachments ?? []).filter((a) => isSafeAssetUrl(a.url)),
+    pinnedIdeaIds,
+    pinnedCount: pinnedIdeaIds.length,
+    pollsCount: (session.polls ?? []).length,
     savedBoardIds: savedBoardIdsForItem('brainstorm', session.id, viewerId),
+    isDemo: Boolean(session.isDemo),
     createdAt: session.createdAt,
     updatedAt: session.updatedAt,
   };
@@ -1694,6 +2013,7 @@ export function getBrainstormDetail(sessionId: string, viewerId?: string | null)
   const session = bsList().find((s) => s.id === sessionId);
   if (!session) return null;
   const userMap = getUserMap();
+  const pinnedSet = new Set(session.pinnedIdeaIds ?? []);
   const ideas = biList()
     .filter((i) => i.sessionId === sessionId)
     .map((i) => {
@@ -1712,17 +2032,28 @@ export function getBrainstormDetail(sessionId: string, viewerId?: string | null)
         }));
       return {
         ...i,
+        attachments: (i.attachments ?? []).filter((a) => isSafeAssetUrl(a.url)),
+        isPinned: pinnedSet.has(i.id),
         author: compactUser(userMap.get(i.authorId)),
         voteScore: votes.score,
         userVote: votes.userVote,
         replies,
       };
     })
-    .sort((a, b) => b.voteScore - a.voteScore || new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    .sort((a, b) => {
+      if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+      return b.voteScore - a.voteScore || new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
+
+  const polls = (session.polls ?? [])
+    .slice()
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .map((p) => toPollDto(p, viewerId));
 
   return {
     session: toBrainstormSummary(session, viewerId),
     ideas,
+    polls,
   };
 }
 
@@ -1734,6 +2065,8 @@ export function createBrainstormSession(
     categorySlug: string;
     tags?: string[];
     communityId?: string | null;
+    attachments?: StoredAttachment[];
+    invitedUserIds?: string[];
   }
 ) {
   const title = input.title.trim().slice(0, 160);
@@ -1747,6 +2080,13 @@ export function createBrainstormSession(
     : [];
   const communityId =
     input.communityId && cList().some((c) => c.id === input.communityId) ? input.communityId : null;
+  const attachments = Array.isArray(input.attachments)
+    ? input.attachments.filter((a) => a && isSafeAssetUrl(a.url)).slice(0, 6)
+    : [];
+  const validUserIds = new Set(db.users.map((u) => u.id));
+  const invitedUserIds = Array.isArray(input.invitedUserIds)
+    ? Array.from(new Set(input.invitedUserIds.filter((id) => validUserIds.has(id) && id !== authorId))).slice(0, 20)
+    : [];
   const now = new Date().toISOString();
   const session = {
     id: `bs-${crypto.randomUUID().slice(0, 8)}`,
@@ -1757,11 +2097,26 @@ export function createBrainstormSession(
     communityId,
     authorId,
     status: 'open' as const,
+    attachments,
+    invitedUserIds,
+    pinnedIdeaIds: [],
+    polls: [],
     createdAt: now,
     updatedAt: now,
   };
   bsList().unshift(session);
   adjustReputation(authorId, 3);
+  const actor = db.users.find((u) => u.id === authorId);
+  for (const uid of invitedUserIds) {
+    addNotification({
+      recipientId: uid,
+      actorId: authorId,
+      type: 'brainstorm',
+      targetType: 'brainstorm',
+      targetId: session.id,
+      message: `${actor?.displayName || 'Someone'} invited you to Thinkspace "${session.title}"`,
+    });
+  }
   persist();
   return toBrainstormSummary(session, authorId);
 }
@@ -1789,10 +2144,103 @@ export function deleteBrainstormSession(sessionId: string, actorId: string, isAd
   return { ok: true };
 }
 
+export function inviteToThinkspace(sessionId: string, actorId: string, targetUserId: string) {
+  const session = bsList().find((s) => s.id === sessionId);
+  if (!session) throw new Error('Thinkspace session not found.');
+  const target = db.users.find((u) => u.id === targetUserId && !u.suspended);
+  if (!target) throw new Error('Member not found.');
+  if (!Array.isArray(session.invitedUserIds)) session.invitedUserIds = [];
+  if (!session.invitedUserIds.includes(targetUserId) && targetUserId !== session.authorId) {
+    session.invitedUserIds.push(targetUserId);
+    session.updatedAt = new Date().toISOString();
+    const actor = db.users.find((u) => u.id === actorId);
+    addNotification({
+      recipientId: targetUserId,
+      actorId,
+      type: 'brainstorm',
+      targetType: 'brainstorm',
+      targetId: session.id,
+      message: `${actor?.displayName || 'Someone'} invited you to Thinkspace "${session.title}"`,
+    });
+    persist();
+  }
+  return toBrainstormSummary(session, actorId);
+}
+
+export function createThinkspacePoll(
+  sessionId: string,
+  authorId: string,
+  input: { question: string; options: string[] }
+) {
+  const session = bsList().find((s) => s.id === sessionId);
+  if (!session) throw new Error('Thinkspace session not found.');
+  const question = input.question.trim().slice(0, 200);
+  if (question.length < 4) throw new Error('Poll question must be at least 4 characters.');
+  const opts = (input.options ?? [])
+    .map((o) => String(o).trim().slice(0, 100))
+    .filter(Boolean)
+    .slice(0, 6);
+  if (opts.length < 2) throw new Error('Please provide at least two poll options.');
+  const poll: StoredPollItem = {
+    id: `tsp-${crypto.randomUUID().slice(0, 8)}`,
+    question,
+    authorId,
+    options: opts.map((text, idx) => ({ id: `opt-${idx + 1}`, text, voterIds: [] })),
+    createdAt: new Date().toISOString(),
+  };
+  if (!Array.isArray(session.polls)) session.polls = [];
+  session.polls.unshift(poll);
+  session.updatedAt = poll.createdAt;
+  persist();
+  return toPollDto(poll, authorId);
+}
+
+export function voteThinkspacePoll(sessionId: string, pollId: string, optionId: string, userId: string) {
+  const session = bsList().find((s) => s.id === sessionId);
+  if (!session) throw new Error('Thinkspace session not found.');
+  const poll = (session.polls ?? []).find((p) => p.id === pollId);
+  if (!poll) throw new Error('Poll not found.');
+  const option = poll.options.find((o) => o.id === optionId);
+  if (!option) throw new Error('Option not found.');
+  for (const o of poll.options) {
+    o.voterIds = o.voterIds.filter((id) => id !== userId);
+  }
+  option.voterIds.push(userId);
+  persist();
+  return toPollDto(poll, userId);
+}
+
+export function togglePinThinkspaceFinding(
+  sessionId: string,
+  ideaId: string,
+  actorId: string,
+  isAdmin: boolean
+) {
+  const session = bsList().find((s) => s.id === sessionId);
+  if (!session) throw new Error('Thinkspace session not found.');
+  const isInvited = (session.invitedUserIds ?? []).includes(actorId);
+  if (session.authorId !== actorId && !isAdmin && !isInvited) {
+    throw new Error('Only the session host or invited members can pin findings.');
+  }
+  const idea = biList().find((i) => i.id === ideaId && i.sessionId === sessionId);
+  if (!idea) throw new Error('Idea not found.');
+  if (!Array.isArray(session.pinnedIdeaIds)) session.pinnedIdeaIds = [];
+  let isPinned = false;
+  if (session.pinnedIdeaIds.includes(ideaId)) {
+    session.pinnedIdeaIds = session.pinnedIdeaIds.filter((id) => id !== ideaId);
+  } else {
+    session.pinnedIdeaIds.push(ideaId);
+    isPinned = true;
+  }
+  session.updatedAt = new Date().toISOString();
+  persist();
+  return { isPinned, pinnedIdeaIds: session.pinnedIdeaIds };
+}
+
 export function addBrainstormIdea(
   sessionId: string,
   authorId: string,
-  input: { title: string; body: string; approach: BrainstormApproach }
+  input: { title: string; body: string; approach: BrainstormApproach; attachments?: StoredAttachment[] }
 ) {
   const session = bsList().find((s) => s.id === sessionId);
   if (!session) throw new Error('Session not found.');
@@ -1803,6 +2251,9 @@ export function addBrainstormIdea(
   }
   const allowedApproaches: BrainstormApproach[] = ['proposal', 'evidence', 'critique', 'synthesis'];
   const approach = allowedApproaches.includes(input.approach) ? input.approach : 'proposal';
+  const attachments = Array.isArray(input.attachments)
+    ? input.attachments.filter((a) => a && isSafeAssetUrl(a.url)).slice(0, 5)
+    : [];
   const now = new Date().toISOString();
   const idea = {
     id: `bi-${crypto.randomUUID().slice(0, 8)}`,
@@ -1811,6 +2262,7 @@ export function addBrainstormIdea(
     approach,
     title,
     body,
+    attachments,
     createdAt: now,
   };
   biList().unshift(idea);
@@ -1827,6 +2279,7 @@ export function addBrainstormIdea(
   persist();
   return {
     ...idea,
+    isPinned: false,
     author: compactUser(actor),
     voteScore: 0,
     userVote: 0,
@@ -1913,6 +2366,20 @@ export function getCommunityDetail(slugOrId: string, viewerId?: string | null) {
   const members = cmList()
     .filter((m) => m.communityId === com.id)
     .map((m) => compactUser(userMap.get(m.userId)));
+  const announcements = (com.announcements ?? [])
+    .slice()
+    .sort((a, b) => {
+      if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    })
+    .map((a) => ({
+      ...a,
+      author: compactUser(userMap.get(a.authorId)),
+    }));
+  const polls = (com.polls ?? [])
+    .slice()
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .map((p) => toPollDto(p, viewerId));
 
   return {
     community: toCommunityDto(com, viewerId),
@@ -1920,6 +2387,8 @@ export function getCommunityDetail(slugOrId: string, viewerId?: string | null) {
     questions,
     brainstorms,
     members,
+    announcements,
+    polls,
   };
 }
 
@@ -1946,6 +2415,8 @@ export function createCommunity(
     categorySlug: cat ? cat.slug : db.categories[0]?.slug ?? 'architecture',
     creatorId,
     guidelines: (input.guidelines || 'Be constructive, cite sources, and welcome follow-up questions.').trim().slice(0, 300),
+    announcements: [],
+    polls: [],
     createdAt: new Date().toISOString(),
   };
   cList().push(com);
@@ -1998,13 +2469,102 @@ export function createCommunityPost(
     createdAt: new Date().toISOString(),
   };
   cpList().unshift(post);
-  // Ensure poster is a member
   if (!cmList().some((m) => m.communityId === communityId && m.userId === authorId)) {
     cmList().push({ communityId, userId: authorId, joinedAt: new Date().toISOString() });
   }
   persist();
   const userMap = getUserMap();
   return { ...post, author: compactUser(userMap.get(authorId)) };
+}
+
+export function deleteCommunityPost(communityId: string, postId: string, actorId: string, isAdmin: boolean) {
+  const com = cList().find((c) => c.id === communityId);
+  if (!com) throw new Error('Community not found.');
+  const post = cpList().find((p) => p.id === postId && p.communityId === communityId);
+  if (!post) throw new Error('Post not found.');
+  if (post.authorId !== actorId && com.creatorId !== actorId && !isAdmin) {
+    throw new Error('Not authorized to delete this community post.');
+  }
+  db.communityPosts = cpList().filter((p) => p.id !== postId);
+  persist();
+  return { ok: true };
+}
+
+export function createCommunityAnnouncement(
+  communityId: string,
+  authorId: string,
+  isAdmin: boolean,
+  input: { title: string; body: string; pinned?: boolean }
+) {
+  const com = cList().find((c) => c.id === communityId);
+  if (!com) throw new Error('Community not found.');
+  const isMember = cmList().some((m) => m.communityId === communityId && m.userId === authorId);
+  if (com.creatorId !== authorId && !isAdmin && !isMember) {
+    throw new Error('Join the community to post announcements.');
+  }
+  const title = input.title.trim().slice(0, 140);
+  const body = input.body.trim().slice(0, 1200);
+  if (title.length < 3 || body.length < 5) {
+    throw new Error('Announcement title and body are required.');
+  }
+  const item: StoredAnnouncement = {
+    id: `ann-${crypto.randomUUID().slice(0, 8)}`,
+    authorId,
+    title,
+    body,
+    pinned: Boolean(input.pinned && (com.creatorId === authorId || isAdmin)),
+    createdAt: new Date().toISOString(),
+  };
+  if (!Array.isArray(com.announcements)) com.announcements = [];
+  com.announcements.unshift(item);
+  persist();
+  const userMap = getUserMap();
+  return { ...item, author: compactUser(userMap.get(authorId)) };
+}
+
+export function createCommunityPoll(
+  communityId: string,
+  authorId: string,
+  input: { question: string; options: string[] }
+) {
+  const com = cList().find((c) => c.id === communityId);
+  if (!com) throw new Error('Community not found.');
+  const question = input.question.trim().slice(0, 200);
+  if (question.length < 4) throw new Error('Poll question must be at least 4 characters.');
+  const opts = (input.options ?? [])
+    .map((o) => String(o).trim().slice(0, 100))
+    .filter(Boolean)
+    .slice(0, 6);
+  if (opts.length < 2) throw new Error('Please provide at least two poll options.');
+  const poll: StoredPollItem = {
+    id: `cmp-${crypto.randomUUID().slice(0, 8)}`,
+    question,
+    authorId,
+    options: opts.map((text, idx) => ({ id: `opt-${idx + 1}`, text, voterIds: [] })),
+    createdAt: new Date().toISOString(),
+  };
+  if (!Array.isArray(com.polls)) com.polls = [];
+  com.polls.unshift(poll);
+  if (!cmList().some((m) => m.communityId === communityId && m.userId === authorId)) {
+    cmList().push({ communityId, userId: authorId, joinedAt: new Date().toISOString() });
+  }
+  persist();
+  return toPollDto(poll, authorId);
+}
+
+export function voteCommunityPoll(communityId: string, pollId: string, optionId: string, userId: string) {
+  const com = cList().find((c) => c.id === communityId);
+  if (!com) throw new Error('Community not found.');
+  const poll = (com.polls ?? []).find((p) => p.id === pollId);
+  if (!poll) throw new Error('Poll not found.');
+  const option = poll.options.find((o) => o.id === optionId);
+  if (!option) throw new Error('Option not found.');
+  for (const o of poll.options) {
+    o.voterIds = o.voterIds.filter((id) => id !== userId);
+  }
+  option.voterIds.push(userId);
+  persist();
+  return toPollDto(poll, userId);
 }
 
 /* ---------- Collections / Boards (Pins + Learning Items) ---------- */
@@ -2371,6 +2931,7 @@ export function toThoughtDto(thought: StoredThought, viewerId?: string | null) {
     isBookmarked,
     isFollowingAuthor,
     savedBoardIds,
+    isDemo: Boolean(thought.isDemo),
     createdAt: thought.createdAt,
     updatedAt: thought.updatedAt,
   };
@@ -2879,8 +3440,8 @@ export function getHomeFeed(viewerId?: string | null) {
   );
   const followedTopics = getFollowedTopics(viewerId);
 
-  const visualHighlights = listPins({ viewerId, sort: 'trending', limit: 8 }).items;
-  const thoughts = listThoughts({ feed: 'for_you', viewerId, limit: 8 });
+  const visualHighlights = listPins({ viewerId, sort: 'trending', limit: 24 }).items;
+  const thoughts = listThoughts({ feed: 'for_you', viewerId, limit: 24 });
   const questions = listQuestions({ viewerId, sort: 'popular' })
     .sort((a, b) => {
       const boostA =
@@ -2891,10 +3452,10 @@ export function getHomeFeed(viewerId?: string | null) {
         (b.communityId && joinedCommunityIds.has(b.communityId) ? 5 : 0);
       return boostB + b.voteScore - (boostA + a.voteScore);
     })
-    .slice(0, 6);
+    .slice(0, 12);
 
-  const brainstorms = listBrainstormSessions({ viewerId }).slice(0, 3);
-  const communities = listCommunities(viewerId).slice(0, 4);
+  const brainstorms = listBrainstormSessions({ viewerId }).slice(0, 6);
+  const communities = listCommunities(viewerId).slice(0, 6);
   const trendingTopics = getTrendingTopics(viewerId);
   const recommendedUsers = getRecommendedUsers(viewerId);
 
@@ -2974,6 +3535,70 @@ export function getPublicProfile(usernameRaw: string, viewerId?: string | null) 
     .filter((s) => s.authorId === user.id)
     .map((s) => toBrainstormSummary(s, viewerId));
 
+  const joinedCommunityIds = new Set(
+    cmList().filter((m) => m.userId === user.id).map((m) => m.communityId)
+  );
+  const communities = cList()
+    .filter((c) => joinedCommunityIds.has(c.id))
+    .map((c) => toCommunityDto(c, viewerId));
+
+  const userGames = grList().filter((g) => g.playerIds.includes(user.id));
+  const gameWins = userGames.filter((g) => g.winnerId === user.id).length;
+  const acceptedCount = answers.filter((a) => a.isAccepted).length;
+  const ideasCount = biList().filter((i) => i.authorId === user.id).length;
+
+  const achievements: Array<{ id: string; title: string; description: string; earned: boolean; icon: string }> = [
+    {
+      id: 'first-voice',
+      title: 'Curious Voice',
+      description: 'Published visual discoveries or intellectual thoughts',
+      earned: pins.length + thoughts.length >= 1,
+      icon: 'sparkles',
+    },
+    {
+      id: 'scholar',
+      title: 'Scholar',
+      description: 'Shared 3+ thoughts, questions, or visual studies',
+      earned: pins.length + thoughts.length + questions.length >= 3,
+      icon: 'book',
+    },
+    {
+      id: 'problem-solver',
+      title: 'Problem Solver',
+      description: 'Answered community questions',
+      earned: answers.length >= 1,
+      icon: 'lightbulb',
+    },
+    {
+      id: 'accepted-mind',
+      title: 'Accepted Mind',
+      description: 'Earned an accepted answer',
+      earned: acceptedCount >= 1,
+      icon: 'check',
+    },
+    {
+      id: 'thinkspace-builder',
+      title: 'Thinkspace Builder',
+      description: 'Hosted or contributed ideas in Thinkspace',
+      earned: brainstorms.length + ideasCount >= 1,
+      icon: 'compass',
+    },
+    {
+      id: 'community-anchor',
+      title: 'Community Anchor',
+      description: 'Joined 2+ subject communities',
+      earned: communities.length >= 2,
+      icon: 'users',
+    },
+    {
+      id: 'strategist',
+      title: 'Strategist',
+      description: 'Won a match in MINDRA Games',
+      earned: gameWins >= 1,
+      icon: 'trophy',
+    },
+  ];
+
   return {
     user: toPublicUser(user, viewerId),
     pins,
@@ -2983,6 +3608,8 @@ export function getPublicProfile(usernameRaw: string, viewerId?: string | null) 
     questions,
     answers,
     brainstorms,
+    communities,
+    achievements,
   };
 }
 
@@ -3218,3 +3845,495 @@ export function resolveReportByAdmin(reportId: string, action: 'resolve' | 'dism
   persist();
   return { ok: true };
 }
+
+/* ---------- Direct Messages & User Directory ---------- */
+
+export function listUsersDirectory(qRaw: string | undefined, viewerId?: string | null) {
+  const q = (qRaw || '').trim().toLowerCase();
+  return db.users
+    .filter((u) => {
+      if (u.suspended) return false;
+      if (!q) return true;
+      return `${u.displayName} ${u.username} ${u.bio} ${(u.academicInterests ?? []).join(' ')}`
+        .toLowerCase()
+        .includes(q);
+    })
+    .slice(0, 48)
+    .map((u) => toPublicUser(u, viewerId));
+}
+
+function toRichMessageDto(
+  m: NonNullable<DatabaseState['messages']>[number],
+  userMap: Map<string, StoredUser>,
+  msgMap: Map<string, NonNullable<DatabaseState['messages']>[number]>
+) {
+  const replyRaw = m.replyToId ? msgMap.get(m.replyToId) : null;
+  const replyAuthor = replyRaw ? userMap.get(replyRaw.senderId) : undefined;
+  return {
+    id: m.id,
+    senderId: m.senderId,
+    recipientId: m.recipientId,
+    groupId: m.groupId ?? null,
+    body: m.body,
+    replyToId: m.replyToId ?? null,
+    replyToPreview: replyRaw
+      ? {
+          id: replyRaw.id,
+          senderName: replyAuthor?.displayName || 'Member',
+          body: replyRaw.audioUrl ? 'Voice message' : replyRaw.body.slice(0, 120),
+        }
+      : null,
+    attachments: (m.attachments ?? []).filter((a) => isSafeAssetUrl(a.url)),
+    audioUrl: m.audioUrl && isSafeAssetUrl(m.audioUrl) ? m.audioUrl : null,
+    audioDurationSec: m.audioDurationSec ?? null,
+    reactions: m.reactions ?? {},
+    gameInvite: m.gameInvite ?? null,
+    read: m.read,
+    createdAt: m.createdAt,
+    sender: compactUser(userMap.get(m.senderId)),
+  };
+}
+
+export function getUnreadMessagesCount(userId: string): number {
+  return msgList().filter((m) => !m.groupId && m.recipientId === userId && !m.read).length;
+}
+
+export function listConversations(userId: string) {
+  const userMap = getUserMap();
+  const threads = new Map<
+    string,
+    {
+      partnerId: string;
+      lastMessage: { id: string; senderId: string; body: string; createdAt: string };
+      unreadCount: number;
+    }
+  >();
+
+  const mine = msgList()
+    .filter((m) => !m.groupId && (m.senderId === userId || m.recipientId === userId))
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+  for (const m of mine) {
+    const partnerId = m.senderId === userId ? m.recipientId : m.senderId;
+    const existing = threads.get(partnerId);
+    const isUnread = m.recipientId === userId && !m.read;
+    const previewBody = m.audioUrl
+      ? 'Voice message'
+      : m.gameInvite
+        ? `Game invite: ${m.gameInvite.title}`
+        : m.body || ((m.attachments ?? []).length > 0 ? 'Shared an attachment' : '');
+    if (!existing) {
+      threads.set(partnerId, {
+        partnerId,
+        lastMessage: { id: m.id, senderId: m.senderId, body: previewBody, createdAt: m.createdAt },
+        unreadCount: isUnread ? 1 : 0,
+      });
+    } else if (isUnread) {
+      existing.unreadCount += 1;
+    }
+  }
+
+  const items = Array.from(threads.values()).map((t) => ({
+    partner: compactUser(userMap.get(t.partnerId)),
+    lastMessage: t.lastMessage,
+    unreadCount: t.unreadCount,
+  }));
+
+  return {
+    items,
+    unreadTotal: getUnreadMessagesCount(userId),
+  };
+}
+
+export function getConversationMessages(userId: string, partnerId: string) {
+  const partner = db.users.find((u) => u.id === partnerId);
+  if (!partner) return null;
+  const userMap = getUserMap();
+  const msgMap = new Map(msgList().map((x) => [x.id, x]));
+  let markedAny = false;
+  const messages = msgList()
+    .filter(
+      (m) =>
+        !m.groupId &&
+        ((m.senderId === userId && m.recipientId === partnerId) ||
+          (m.senderId === partnerId && m.recipientId === userId))
+    )
+    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
+    .map((m) => {
+      if (m.recipientId === userId && !m.read) {
+        m.read = true;
+        markedAny = true;
+      }
+      return toRichMessageDto(m, userMap, msgMap);
+    });
+
+  if (markedAny) persist();
+  return {
+    partner: toPublicUser(partner, userId),
+    messages,
+  };
+}
+
+export function sendDirectMessage(
+  senderId: string,
+  recipientId: string,
+  bodyRaw: string,
+  extras?: {
+    replyToId?: string | null;
+    attachments?: StoredAttachment[];
+    audioUrl?: string | null;
+    audioDurationSec?: number | null;
+    gameInvite?: StoredGameInvite | null;
+  }
+) {
+  if (senderId === recipientId) {
+    throw new Error('You cannot message yourself.');
+  }
+  const recipient = db.users.find((u) => u.id === recipientId && !u.suspended);
+  if (!recipient) {
+    throw new Error('Recipient not found.');
+  }
+  const attachments = Array.isArray(extras?.attachments)
+    ? extras!.attachments.filter((a) => a && isSafeAssetUrl(a.url)).slice(0, 5)
+    : [];
+  const audioUrl = extras?.audioUrl && isSafeAssetUrl(extras.audioUrl) ? extras.audioUrl : null;
+  const audioDurationSec = audioUrl ? Math.max(1, Math.min(300, Math.round(Number(extras?.audioDurationSec) || 1))) : null;
+  const gameInvite = extras?.gameInvite && extras.gameInvite.roomId ? extras.gameInvite : null;
+  const body = (bodyRaw || '').trim().slice(0, 1200);
+  if (!body && attachments.length === 0 && !audioUrl && !gameInvite) {
+    throw new Error('Message cannot be empty.');
+  }
+  const replyToId =
+    extras?.replyToId && msgList().some((m) => m.id === extras.replyToId) ? extras.replyToId : null;
+  const message = {
+    id: `dm-${crypto.randomUUID().slice(0, 8)}`,
+    senderId,
+    recipientId,
+    groupId: null,
+    body,
+    replyToId,
+    attachments,
+    audioUrl,
+    audioDurationSec,
+    reactions: {},
+    gameInvite,
+    read: false,
+    createdAt: new Date().toISOString(),
+  };
+  msgList().push(message);
+  persist();
+  const userMap = getUserMap();
+  const msgMap = new Map(msgList().map((x) => [x.id, x]));
+  return toRichMessageDto(message, userMap, msgMap);
+}
+
+export function getMessageById(messageId: string) {
+  return msgList().find((m) => m.id === messageId) ?? null;
+}
+
+export function toggleMessageReaction(messageId: string, userId: string, emojiRaw: string) {
+  const m = msgList().find((x) => x.id === messageId);
+  if (!m) throw new Error('Message not found.');
+  if (m.groupId) {
+    const grp = gcList().find((g) => g.id === m.groupId);
+    if (!grp || !grp.memberIds.includes(userId)) {
+      throw new Error('Not authorized to react to this message.');
+    }
+  } else if (m.senderId !== userId && m.recipientId !== userId) {
+    throw new Error('Not authorized to react to this message.');
+  }
+  const allowedEmojis = new Set(['👍', '❤️', '😂', '🔥', '💡', '👏', '😮', '🎯']);
+  const emoji = emojiRaw.trim();
+  if (!allowedEmojis.has(emoji)) throw new Error('Unsupported reaction.');
+  if (!m.reactions) m.reactions = {};
+  const list = Array.isArray(m.reactions[emoji]) ? m.reactions[emoji] : [];
+  if (list.includes(userId)) {
+    m.reactions[emoji] = list.filter((id) => id !== userId);
+    if (m.reactions[emoji].length === 0) delete m.reactions[emoji];
+  } else {
+    m.reactions[emoji] = [...list, userId];
+  }
+  persist();
+  return { messageId: m.id, groupId: m.groupId ?? null, senderId: m.senderId, recipientId: m.recipientId, reactions: m.reactions };
+}
+
+export function searchMessages(userId: string, queryRaw: string) {
+  const q = (queryRaw || '').trim().toLowerCase();
+  if (!q) return [];
+  const userMap = getUserMap();
+  const groupIds = new Set(gcList().filter((g) => g.memberIds.includes(userId)).map((g) => g.id));
+  const msgMap = new Map(msgList().map((x) => [x.id, x]));
+  return msgList()
+    .filter((m) => {
+      const accessible = m.groupId ? groupIds.has(m.groupId) : m.senderId === userId || m.recipientId === userId;
+      if (!accessible) return false;
+      return m.body.toLowerCase().includes(q) || (m.gameInvite?.title || '').toLowerCase().includes(q);
+    })
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 30)
+    .map((m) => {
+      const dto = toRichMessageDto(m, userMap, msgMap);
+      const partnerId = !m.groupId ? (m.senderId === userId ? m.recipientId : m.senderId) : null;
+      const partner = partnerId ? compactUser(userMap.get(partnerId)) : null;
+      const grp = m.groupId ? gcList().find((g) => g.id === m.groupId) : null;
+      return { ...dto, partner, groupName: grp?.name ?? null };
+    });
+}
+
+/* ---------- Group Chats ---------- */
+
+function toGroupChatSummary(g: StoredGroupChat, viewerId: string) {
+  const userMap = getUserMap();
+  const lastRaw = msgList()
+    .filter((m) => m.groupId === g.id)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0];
+  return {
+    id: g.id,
+    name: g.name,
+    description: g.description,
+    creatorId: g.creatorId,
+    memberIds: g.memberIds,
+    members: g.memberIds.map((uid) => compactUser(userMap.get(uid))).filter((u) => u.id !== 'deleted'),
+    isMember: g.memberIds.includes(viewerId),
+    lastMessage: lastRaw
+      ? {
+          id: lastRaw.id,
+          senderId: lastRaw.senderId,
+          senderName: userMap.get(lastRaw.senderId)?.displayName || 'Member',
+          body: lastRaw.audioUrl
+            ? 'Voice message'
+            : lastRaw.gameInvite
+              ? `Game invite: ${lastRaw.gameInvite.title}`
+              : lastRaw.body || 'Attachment',
+          createdAt: lastRaw.createdAt,
+        }
+      : null,
+    createdAt: g.createdAt,
+    updatedAt: g.updatedAt,
+  };
+}
+
+export function getGroupChatById(groupId: string) {
+  return gcList().find((g) => g.id === groupId) ?? null;
+}
+
+export function listGroupChats(userId: string) {
+  return gcList()
+    .filter((g) => g.memberIds.includes(userId))
+    .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+    .map((g) => toGroupChatSummary(g, userId));
+}
+
+export function createGroupChat(
+  creatorId: string,
+  input: { name: string; description?: string; memberIds: string[] }
+) {
+  const name = input.name.trim().slice(0, 80);
+  if (name.length < 2) throw new Error('Group name must be at least 2 characters.');
+  const description = (input.description || '').trim().slice(0, 240);
+  const validUserIds = new Set(db.users.filter((u) => !u.suspended).map((u) => u.id));
+  const members = Array.from(
+    new Set([creatorId, ...(input.memberIds ?? []).filter((id) => validUserIds.has(id))])
+  ).slice(0, 40);
+  if (members.length < 2) throw new Error('Add at least one member to create a group chat.');
+  const now = new Date().toISOString();
+  const group: StoredGroupChat = {
+    id: `grp-${crypto.randomUUID().slice(0, 8)}`,
+    name,
+    description,
+    creatorId,
+    memberIds: members,
+    createdAt: now,
+    updatedAt: now,
+  };
+  gcList().unshift(group);
+  persist();
+  return toGroupChatSummary(group, creatorId);
+}
+
+export function getGroupMessages(userId: string, groupId: string) {
+  const group = gcList().find((g) => g.id === groupId);
+  if (!group) return null;
+  if (!group.memberIds.includes(userId)) {
+    throw new Error('You are not a member of this group chat.');
+  }
+  const userMap = getUserMap();
+  const msgMap = new Map(msgList().map((x) => [x.id, x]));
+  const messages = msgList()
+    .filter((m) => m.groupId === groupId)
+    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
+    .map((m) => toRichMessageDto(m, userMap, msgMap));
+  return {
+    group: toGroupChatSummary(group, userId),
+    messages,
+  };
+}
+
+export function sendGroupMessage(
+  senderId: string,
+  groupId: string,
+  bodyRaw: string,
+  extras?: {
+    replyToId?: string | null;
+    attachments?: StoredAttachment[];
+    audioUrl?: string | null;
+    audioDurationSec?: number | null;
+    gameInvite?: StoredGameInvite | null;
+  }
+) {
+  const group = gcList().find((g) => g.id === groupId);
+  if (!group) throw new Error('Group chat not found.');
+  if (!group.memberIds.includes(senderId)) {
+    throw new Error('You are not a member of this group chat.');
+  }
+  const attachments = Array.isArray(extras?.attachments)
+    ? extras!.attachments.filter((a) => a && isSafeAssetUrl(a.url)).slice(0, 5)
+    : [];
+  const audioUrl = extras?.audioUrl && isSafeAssetUrl(extras.audioUrl) ? extras.audioUrl : null;
+  const audioDurationSec = audioUrl ? Math.max(1, Math.min(300, Math.round(Number(extras?.audioDurationSec) || 1))) : null;
+  const gameInvite = extras?.gameInvite && extras.gameInvite.roomId ? extras.gameInvite : null;
+  const body = (bodyRaw || '').trim().slice(0, 1200);
+  if (!body && attachments.length === 0 && !audioUrl && !gameInvite) {
+    throw new Error('Message cannot be empty.');
+  }
+  const replyToId =
+    extras?.replyToId && msgList().some((m) => m.id === extras.replyToId) ? extras.replyToId : null;
+  const now = new Date().toISOString();
+  const message = {
+    id: `gm-${crypto.randomUUID().slice(0, 8)}`,
+    senderId,
+    recipientId: groupId,
+    groupId,
+    body,
+    replyToId,
+    attachments,
+    audioUrl,
+    audioDurationSec,
+    reactions: {},
+    gameInvite,
+    read: true,
+    createdAt: now,
+  };
+  msgList().push(message);
+  group.updatedAt = now;
+  persist();
+  const userMap = getUserMap();
+  const msgMap = new Map(msgList().map((x) => [x.id, x]));
+  return { message: toRichMessageDto(message, userMap, msgMap), memberIds: group.memberIds };
+}
+
+export function addGroupMember(actorId: string, groupId: string, targetUserId: string) {
+  const group = gcList().find((g) => g.id === groupId);
+  if (!group) throw new Error('Group chat not found.');
+  if (!group.memberIds.includes(actorId)) {
+    throw new Error('Only group members can add new participants.');
+  }
+  const target = db.users.find((u) => u.id === targetUserId && !u.suspended);
+  if (!target) throw new Error('User not found.');
+  if (!group.memberIds.includes(targetUserId)) {
+    group.memberIds.push(targetUserId);
+    group.updatedAt = new Date().toISOString();
+    persist();
+  }
+  return toGroupChatSummary(group, actorId);
+}
+
+/* ---------- Games History & Leaderboards ---------- */
+
+export function recordGameFinished(record: Omit<StoredGameRecord, 'id' | 'finishedAt'>) {
+  const entry: StoredGameRecord = {
+    ...record,
+    id: `gr-${crypto.randomUUID().slice(0, 8)}`,
+    finishedAt: new Date().toISOString(),
+  };
+  grList().unshift(entry);
+  if (grList().length > 500) {
+    db.gameRecords = grList().slice(0, 500);
+  }
+  if (entry.winnerId && !entry.winnerId.startsWith('bot-')) {
+    adjustReputation(entry.winnerId, entry.mode === 'multiplayer' ? 12 : 5);
+  }
+  persist();
+  return entry;
+}
+
+export function listGameHistory(userId?: string | null, limit = 40) {
+  const userMap = getUserMap();
+  return grList()
+    .filter((g) => !userId || g.playerIds.includes(userId))
+    .slice(0, limit)
+    .map((g) => ({
+      ...g,
+      players: g.playerIds.map((pid) =>
+        pid.startsWith('bot-')
+          ? { id: pid, username: 'mindra-bot', displayName: 'Mindra Bot', avatarUrl: null, reputation: 0, isDemo: false }
+          : compactUser(userMap.get(pid))
+      ),
+      winner:
+        !g.winnerId
+          ? null
+          : g.winnerId.startsWith('bot-')
+            ? { id: g.winnerId, username: 'mindra-bot', displayName: 'Mindra Bot', avatarUrl: null, reputation: 0, isDemo: false }
+            : compactUser(userMap.get(g.winnerId)),
+    }));
+}
+
+export function getGamesLeaderboard() {
+  const userMap = getUserMap();
+  const stats = new Map<
+    string,
+    {
+      userId: string;
+      wins: number;
+      losses: number;
+      draws: number;
+      gamesPlayed: number;
+      points: number;
+      byGame: Record<GameType, number>;
+    }
+  >();
+  const ensure = (uid: string) => {
+    let s = stats.get(uid);
+    if (!s) {
+      s = {
+        userId: uid,
+        wins: 0,
+        losses: 0,
+        draws: 0,
+        gamesPlayed: 0,
+        points: 0,
+        byGame: { whot: 0, chess: 0, ludo: 0, checkers: 0, scrabble: 0 },
+      };
+      stats.set(uid, s);
+    }
+    return s;
+  };
+  for (const g of grList()) {
+    for (const pid of g.playerIds) {
+      if (pid.startsWith('bot-')) continue;
+      if (!userMap.has(pid)) continue;
+      const s = ensure(pid);
+      s.gamesPlayed += 1;
+      if (g.winnerId === null) {
+        s.draws += 1;
+        s.points += 1;
+      } else if (g.winnerId === pid) {
+        s.wins += 1;
+        s.points += g.mode === 'multiplayer' ? 3 : 2;
+        s.byGame[g.gameType] = (s.byGame[g.gameType] ?? 0) + 1;
+      } else {
+        s.losses += 1;
+      }
+    }
+  }
+  return Array.from(stats.values())
+    .map((s) => ({
+      ...s,
+      winRate: s.gamesPlayed > 0 ? Math.round((s.wins / s.gamesPlayed) * 100) : 0,
+      user: compactUser(userMap.get(s.userId)),
+    }))
+    .sort((a, b) => b.points - a.points || b.wins - a.wins || b.winRate - a.winRate)
+    .slice(0, 25);
+}
+
+
